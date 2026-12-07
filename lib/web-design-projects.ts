@@ -2,6 +2,27 @@ export type WebProject = { name: string; type: string; description: string; href
 
 export const recentWebProjects: WebProject[] = [
   {
+    "name": "JCM Servicios Mecánicos",
+    "type": "Mecánica y servicios hidráulicos",
+    "href": "https://jcmserviciosmecanicos.cl/",
+    "image": "/projects/jcm-servicios-mecanicos.webp",
+    "description": "Mecánica, climatización y soluciones hidráulicas para maquinaria minera y flotas."
+  },
+  {
+    "name": "GM Especialistas",
+    "type": "Calibración y seguridad industrial",
+    "href": "https://gmespecialistas.cl/",
+    "image": "/projects/gm-especialistas.webp",
+    "description": "Calibración, arriendo de detectores y respaldo técnico para operaciones industriales."
+  },
+  {
+    "name": "BVP Servicios",
+    "type": "Arriendo de maquinaria pesada",
+    "href": "https://bvpservicios.com/",
+    "image": "/projects/bvp-servicios.webp",
+    "description": "Maquinaria pesada y experiencia minera presentadas para obras y proyectos."
+  },
+  {
     "name": "PROMAQ",
     "type": "Izaje y servicios industriales",
     "href": "https://promaqserviciosindustriales.cl/",
@@ -220,13 +241,6 @@ export const moreWebProjects: WebProject[] = [
     "description": "Sitio corporativo sobrio y claro para servicios funerarios y atención familiar.",
     "href": "https://funerariasagradocorazondejesus.cl/",
     "image": "/portfolio/mockup_sitio_web_lote2_01_600x310.webp"
-  },
-  {
-    "name": "GM Especialistas",
-    "type": "Especialistas técnicos",
-    "description": "Sitio para presentar servicios especializados, experiencia y contacto profesional.",
-    "href": "https://gmespecialistas.cl/",
-    "image": "/portfolio/mockup_sitio_web_lote2_02_600x310.webp"
   },
   {
     "name": "GSPECO Lavados Industriales",
