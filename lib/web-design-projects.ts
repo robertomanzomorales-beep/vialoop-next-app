@@ -5,14 +5,14 @@ export const recentWebProjects: WebProject[] = [
     "name": "JCM Servicios Mecánicos",
     "type": "Mecánica y servicios hidráulicos",
     "href": "https://jcmserviciosmecanicos.cl/",
-    "image": "/projects/jcm-servicios-mecanicos.webp",
+    "image": "/projects/jcm-servicios-mecanicos-portada-v2.webp",
     "description": "Mecánica, climatización y soluciones hidráulicas para maquinaria minera y flotas."
   },
   {
     "name": "GM Especialistas",
     "type": "Calibración y seguridad industrial",
     "href": "https://gmespecialistas.cl/",
-    "image": "/projects/gm-especialistas.webp",
+    "image": "/projects/gm-especialistas-portada-v2.webp",
     "description": "Calibración, arriendo de detectores y respaldo técnico para operaciones industriales."
   },
   {
