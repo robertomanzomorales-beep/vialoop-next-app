@@ -2,6 +2,13 @@ export type WebProject = { name: string; type: string; description: string; href
 
 export const recentWebProjects: WebProject[] = [
   {
+    "name": "SyM Solar Chile",
+    "type": "Catálogo solar y multicotizador",
+    "href": "https://www.symsolarchile.cl/",
+    "image": "/projects/sym-solar-portada.webp",
+    "description": "Catálogo autoadministrable de kits y equipos solares, comparador y multicotizador con solicitudes por WhatsApp y correo."
+  },
+  {
     "name": "JCM Servicios Mecánicos",
     "type": "Mecánica y servicios hidráulicos",
     "href": "https://jcmserviciosmecanicos.cl/",
@@ -192,13 +199,6 @@ export const moreWebProjects: WebProject[] = [
     "description": "Sitio profesional para presentar servicios técnicos, experiencia y soluciones de ingeniería.",
     "href": "https://rohueringenieria.cl/",
     "image": "/portfolio/mockup_sitio_web_03_600x310.webp"
-  },
-  {
-    "name": "SYM Solar Chile",
-    "type": "Energía solar",
-    "description": "Web empresarial para soluciones solares, eficiencia energética y servicios especializados.",
-    "href": "https://www.symsolarchile.cl/",
-    "image": "/portfolio/mockup_sitio_web_04_600x310.webp"
   },
   {
     "name": "Transilver",
