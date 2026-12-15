@@ -2,6 +2,12 @@ import LandingReveal from "./web-design/LandingReveal";
 import BrandMarquee from "./BrandMarquee";
 import styles from "./ClientsLoop.module.css";
 
+const symSolar = {
+  src: "/software/sym-solar-logo.webp",
+  width: 237, height: 237,
+  name: "SyM Solar Chile",
+};
+
 const clientLogos = [
   {
     src: "/logo-carrusel-afuen-v2.webp",
@@ -82,7 +88,7 @@ const clientLogos = [
 
 export default function ClientsLoop({ appearance = "default", showProof = true }: { appearance?: "default" | "landing"; showProof?: boolean }) {
   if (appearance === "landing") {
-    const marks = [0, 3, 8, 5, 2, 10, 4, 11].map(index => clientLogos[index]);
+    const marks = [clientLogos[0], symSolar, ...[3, 8, 5, 2, 10, 4, 11].map(index => clientLogos[index])];
     return <section id="clientes" className={`${styles.section} ${styles.landing}`} aria-labelledby="clientes-vialoop">
       <div className={styles.container}>
         <LandingReveal><h2 id="clientes-vialoop" className={styles.trustTitle}>Empresas que ya dieron el paso con Vialoop.</h2></LandingReveal>
@@ -114,7 +120,7 @@ export default function ClientsLoop({ appearance = "default", showProof = true }
         </LandingReveal>
         <LandingReveal delay={100}><BrandMarquee variant="clients" label="Logos de clientes" rows={[
           clientLogos.slice(0, 8),
-          clientLogos.slice(8),
+          [symSolar, ...clientLogos.slice(8)],
         ]} /></LandingReveal>
       </div>
     </section>

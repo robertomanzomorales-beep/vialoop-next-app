@@ -3,7 +3,7 @@
   margin: 0;
   min-width: 0;
 }
-.web { --device-light: #b79463; }
+.web { --device-light: #59c3be; }
 .software { --device-light: #668fd9; }
 .stage {
   position: relative;
@@ -92,8 +92,17 @@
   border-radius: 13px;
   background: #f2f3f5;
 }
-.web .mobileScreen { aspect-ratio: 528 / 826; background: #112536; }
 .mobileImage { object-fit: contain; object-position: top center; }
+/* Frame the public quote's product column and collapse the desktop navigation. */
+.web .mobileScreen { aspect-ratio: 540 / 773; background: white; }
+.web .mobileImage { object-fit: cover; object-position: 8.5% top; }
+.web .mobileScreen::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 40%;
+  height: 9%;
+  background: linear-gradient(#081f33 20%, transparent 20% 40%, #081f33 40% 60%, transparent 60% 80%, #081f33 80%) right 10% center / 10% 32% no-repeat white;
+}
 .speaker {
   position: absolute;
   top: 5px;

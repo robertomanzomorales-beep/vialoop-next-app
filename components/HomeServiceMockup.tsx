@@ -42,7 +42,9 @@ export default function HomeServiceMockup({
                 src={mobile}
                 alt={mobileAlt}
                 fill
-                sizes="(max-width: 700px) 24vw, (max-width: 1100px) 13vw, 145px"
+                sizes={variant === "web"
+                  ? "(max-width: 700px) 58vw, (max-width: 1100px) 31vw, 350px"
+                  : "(max-width: 700px) 24vw, (max-width: 1100px) 13vw, 145px"}
                 className={styles.mobileImage}
               />
             </div>
