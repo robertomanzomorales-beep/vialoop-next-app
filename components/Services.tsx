@@ -14,11 +14,11 @@ const services = [
     link: "Ver sitios web",
     icon: "web",
     preview: {
-      src: "/projects/ryf.webp",
-      alt: "Sitio web desarrollado para R&F, con la presentación de sus servicios mineros e industriales",
-      caption: "R&F · Sitio web",
-      mobile: "/projects/ryf-movil.webp",
-      mobileAlt: "Sitio web de R&F en celular, con la presentación de su equipo",
+      src: "/projects/sym-solar-portada.webp",
+      alt: "Portada de SyM Solar Chile con kits solares para hogares y empresas",
+      caption: "SyM Solar Chile · Sitio web con multicotizador",
+      mobile: "/software/capturas/sym-solar-multicotizador.webp",
+      mobileAlt: "Selección de dos kits solares y subtotal de la cotización en SyM Solar Chile",
     },
   },
   {

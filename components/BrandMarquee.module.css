@@ -34,6 +34,7 @@
 }
 
 .clients[data-color] .mark img,.clients[data-color] .mark:hover img { filter:none; mix-blend-mode:normal; opacity:1; }
+.clients[data-color] .mark[data-brand="SyM Solar Chile"] img { filter: invert(1) hue-rotate(180deg); }
 
 .integrations .rows { gap: 28px; padding: 20px 0 12px; }
 .integrations .list { gap: 52px; padding-right: 52px; }
