@@ -13,7 +13,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Desarrollo de software a medida para empresas",
-  description: "Creamos software a medida para conectar procesos, equipos y datos. Conoce nuestros proyectos de gestión y reservas en línea.",
+  description: "Creamos software a medida para conectar procesos, equipos y datos. Conoce nuestros proyectos de gestión, cotizaciones y reservas en línea.",
   alternates: { canonical: "/software-a-medida" },
   openGraph: {
     title: "Software que se adapta a tu empresa | Vialoop",
@@ -125,7 +125,7 @@ export default function SoftwarePage() {
       <div className={styles.container}>
         <LandingReveal className={styles.sectionHeading}>
           <div><p className={styles.eyebrow}>PROYECTOS A MEDIDA</p><h2 id="projects-title">Distintas necesidades.<br /><em>Soluciones propias.</em></h2></div>
-          <p>Desde la gestión de servicios hasta las reservas en línea, cada proyecto nace de una forma particular de trabajar.</p>
+          <p>Gestión de servicios, reservas en línea y cotizaciones conectadas al catálogo: cada proyecto nace de una forma particular de trabajar.</p>
         </LandingReveal>
         <p className={styles.swipeHint}>Desliza para conocer los proyectos</p>
         <p className={styles.previewNote}>Software diseñado para acompañar el trabajo en computador y celular.</p>

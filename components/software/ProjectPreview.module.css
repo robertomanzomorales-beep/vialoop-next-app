@@ -1,6 +1,10 @@
 .stage { --light: #3f9b9d; position: relative; isolation: isolate; display: grid; align-items: end; min-width: 0; min-height: 260px; padding: 37px 8px 31px; }
 .laboratory { --light: #497de3; }
 .reservations { --light: #a78761; }
+.quotations { --light: #6acb9d; }
+.quotations .devices { padding-right: 0; }
+.quotations .laptop { width: 96%; margin-inline: auto; }
+.quotations .laptopScreen { aspect-ratio: 1280 / 773; }
 .vialoop { --light: #528dee; min-height: 390px; padding: 58px 22px 43px; }
 .halo { position: absolute; z-index: -1; inset: 4% 0 0; background: radial-gradient(ellipse at 50% 63%, color-mix(in srgb, var(--light) 26%, transparent), transparent 66%); filter: blur(7px); pointer-events: none; }
 .devices { position: relative; width: 100%; max-width: 690px; margin: auto; padding: 0 5% 0 0; }

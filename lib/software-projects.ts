@@ -1,4 +1,4 @@
-export type SoftwareVariant = "operations" | "laboratory" | "reservations";
+export type SoftwareVariant = "operations" | "laboratory" | "reservations" | "quotations";
 
 type SoftwareProject = {
   id: string; name: string; category: string; title: string;
@@ -69,5 +69,27 @@ export const softwareProjects: SoftwareProject[] = [
     logoWidth: 256,
     logoHeight: 256,
     website: "https://www.transferatacamachile.cl/",
+  },
+  {
+    id: "sym-solar",
+    variant: "quotations",
+    name: "SyM Solar Chile",
+    category: "Catálogo y gestión de cotizaciones",
+    title: "Del catálogo a la cotización, con la gestión conectada.",
+    description:
+      "Una solución que conecta el sitio web de SyM Solar con un multicotizador y un panel de administración. El cliente reúne kits y equipos en una solicitud, mientras la empresa administra su catálogo y gestiona las cotizaciones desde su entorno interno.",
+    focus:
+      "Conectar la selección de productos, las solicitudes por WhatsApp y correo y la gestión interna de cotizaciones en una misma solución.",
+    capabilities: [
+      "Catálogo autoadministrable de kits y productos",
+      "Multicotizador con selección de equipos y cantidades",
+      "Solicitudes por WhatsApp y correo con confirmación automática",
+      "Panel de administración y gestión interna de cotizaciones",
+    ],
+    tags: ["Multicotizador", "Catálogo", "Administración"],
+    logo: "/software/sym-solar-logo.webp",
+    logoWidth: 237,
+    logoHeight: 237,
+    website: "https://www.symsolarchile.cl/",
   },
 ];
