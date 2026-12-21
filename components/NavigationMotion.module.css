@@ -1,0 +1,44 @@
+.curtain {
+  position: fixed;
+  z-index: 105;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 42%, #0e213e 0, #081526 48%, #060e1b 92%);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 380ms cubic-bezier(.22,.64,.27,1), visibility 0s 380ms;
+}
+
+.curtain[data-cover] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 175ms cubic-bezier(.42,0,.55,1);
+}
+
+.curtain[data-cover="menu"] { transition: none; }
+
+/* Only a perceptible wait deserves the brand mark. Fast routes just dissolve. */
+.loop {
+  width: 68px;
+  color: #a3c9ff;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.curtain[data-cover] .loop {
+  opacity: 1;
+  transition-delay: 420ms;
+}
+.trace {
+  stroke-dasharray: 26 74;
+  animation: trace 1.45s linear infinite paused;
+}
+.curtain[data-cover] .trace { animation-play-state: running; }
+@keyframes trace { to { stroke-dashoffset: -100; } }
+
+@media (prefers-reduced-motion: reduce), print {
+  .curtain, .curtain[data-cover] { display: none; transition: none; }
+  .curtain[data-cover] .trace { animation: none; }
+}

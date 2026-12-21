@@ -1,3 +1,4 @@
+import Link from "@/components/NavigationMotion";
 import type { Metadata } from "next";
 import { ArrowDownIcon, ArrowRightIcon } from "lucide-react";
 import HomeAtmosphere from "@/components/HomeAtmosphere";
@@ -41,8 +42,8 @@ export default function WebDesignPage() {
           <h1 data-scroll-reveal data-scroll-delay="60" id="web-design-title">Tu sitio web, <em>a la medida de tu empresa.</em></h1>
           <p data-scroll-reveal data-scroll-delay="120" className={styles.heroLead}>Diseñamos sitios corporativos, catálogos y cotizadores para que tus clientes conozcan tu oferta y puedan pedir un presupuesto. <strong>Hosting y dominio incluidos.</strong></p>
           <div data-scroll-reveal data-scroll-delay="180" className={styles.actions}>
-            <a href="#contacto" className={styles.primary}>Cotizar mi sitio web <ArrowRightIcon size={16} aria-hidden="true" /></a>
-            <a href="#portafolio-completo" className={styles.portfolioLink}>Ver los {webProjects.length} sitios web <ArrowDownIcon size={15} aria-hidden="true" /></a>
+            <Link href="#contacto" className={styles.primary}>Cotizar mi sitio web <ArrowRightIcon size={16} aria-hidden="true" /></Link>
+            <Link href="#portafolio-completo" className={styles.portfolioLink}>Ver los {webProjects.length} sitios web <ArrowDownIcon size={15} aria-hidden="true" /></Link>
           </div>
         </RevealGroup>
       </div>
@@ -54,7 +55,7 @@ export default function WebDesignPage() {
     <MobileWebShowcase />
     <section className={styles.section} aria-labelledby="web-faq-title">
       <div className={`${styles.container} ${styles.faqLayout}`}>
-        <LandingReveal className={styles.faqIntro}><p className={styles.eyebrow}>ANTES DE DAR EL PASO</p><h2 id="web-faq-title">Preguntas sobre<br /><em>tu sitio web.</em></h2><p>Qué incluye el proyecto, cómo lo revisamos contigo y qué necesitamos para empezar.</p><a href="/diseno-web#contacto" className={styles.secondary}>Tengo otra consulta</a></LandingReveal>
+        <LandingReveal className={styles.faqIntro}><p className={styles.eyebrow}>ANTES DE DAR EL PASO</p><h2 id="web-faq-title">Preguntas sobre<br /><em>tu sitio web.</em></h2><p>Qué incluye el proyecto, cómo lo revisamos contigo y qué necesitamos para empezar.</p><Link href="/diseno-web#contacto" className={styles.secondary}>Tengo otra consulta</Link></LandingReveal>
         <LandingReveal motion="right" delay={120} className={styles.faqList}>{questions.map(item => <details key={item.q} name="web-faq"><summary>{item.q}<span className={styles.plus} aria-hidden="true" /></summary><p>{item.a}</p></details>)}</LandingReveal>
       </div>
     </section>

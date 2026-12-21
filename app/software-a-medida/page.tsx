@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/NavigationMotion";
 import HomeAtmosphere from "@/components/HomeAtmosphere";
 import ContactForm from "@/components/contact/ContactForm";
 import ConnectionStudio from "@/components/software/ConnectionStudio";
@@ -136,17 +136,17 @@ export default function SoftwarePage() {
           <h1 data-scroll-reveal data-scroll-delay="60" id="software-title">Software que se adapta<br /><em>a tu forma de trabajar.</em></h1>
           <p data-scroll-reveal data-scroll-delay="120" className={styles.heroLead}>Reúne cotizaciones, reservas y órdenes de trabajo en un solo sistema. Tu equipo puede ver qué falta y quién está a cargo, desde el computador o el celular.</p>
           <div data-scroll-reveal data-scroll-delay="180" className={styles.actions}>
-            <a href="/software-a-medida#contacto" className={styles.primary}>Cotizar mi software <ArrowRightIcon size={15} aria-hidden="true" /></a>
-            <a href="/software-a-medida#soluciones" className={styles.secondary}>Ver proyectos <ArrowDownIcon size={15} aria-hidden="true" /></a>
+            <Link href="/software-a-medida#contacto" className={styles.primary}>Cotizar mi software <ArrowRightIcon size={15} aria-hidden="true" /></Link>
+            <Link href="/software-a-medida#soluciones" className={styles.secondary}>Ver proyectos <ArrowDownIcon size={15} aria-hidden="true" /></Link>
           </div>
-          <p data-scroll-reveal data-scroll-delay="220" className={styles.heroNote}>¿Creaste tu sistema con IA? <a href="#seguridad">Conoce nuestra revisión de seguridad</a></p>
+          <p data-scroll-reveal data-scroll-delay="220" className={styles.heroNote}>¿Creaste tu sistema con IA? <Link href="#seguridad">Conoce nuestra revisión de seguridad</Link></p>
         </RevealGroup>
         <Reveal delay={200}>
           <nav className={styles.heroStrip} aria-label="Áreas de desarrollo">
             <a href="#como-ayudamos">Gestión de procesos</a>
             <a href="#explora">Automatización</a>
-            <a href="#martin-atacama-transfers">Reservas y pagos</a>
-            <a href="/software-a-medida#integraciones">Integraciones</a>
+            <Link href="#martin-atacama-transfers">Reservas y pagos</Link>
+            <Link href="/software-a-medida#integraciones">Integraciones</Link>
           </nav>
         </Reveal>
       </div>
@@ -249,7 +249,7 @@ export default function SoftwarePage() {
                   </div>
                 </details>
                 <div className={styles.caseActions}>
-                  <a href="#contacto">Cotizar un sistema similar <ArrowRightIcon aria-hidden="true" size={14} /></a>
+                  <Link href="#contacto">Cotizar un sistema similar <ArrowRightIcon aria-hidden="true" size={14} /></Link>
                   {project.website && <a href={project.website} aria-label={`Visitar el sitio de ${project.name} (abre en otra pestaña)`} target="_blank" rel="noopener noreferrer">Visitar sitio web <ArrowRightIcon aria-hidden="true" size={14} /></a>}
                 </div>
               </div>
@@ -300,7 +300,7 @@ export default function SoftwarePage() {
 
     <section className={styles.section} aria-labelledby="faq-title">
       <div className={styles.container + " " + styles.faqLayout}>
-        <LandingReveal className={styles.faqIntro}><p className={styles.eyebrow}>ANTES DE COMENZAR</p><h2 id="faq-title">Hablemos con<br /><em>las cosas claras.</em></h2><p>Algunas preguntas para dar el primer paso hacia tu software.</p><a href="/software-a-medida#contacto" className={styles.secondary}>Tengo otra consulta</a></LandingReveal>
+        <LandingReveal className={styles.faqIntro}><p className={styles.eyebrow}>ANTES DE COMENZAR</p><h2 id="faq-title">Hablemos con<br /><em>las cosas claras.</em></h2><p>Algunas preguntas para dar el primer paso hacia tu software.</p><Link href="/software-a-medida#contacto" className={styles.secondary}>Tengo otra consulta</Link></LandingReveal>
         <LandingReveal motion="right" delay={100} className={styles.faqList}>{questions.map(item => <details key={item.q} name="software-faq"><summary>{item.q}<span className={styles.plus} aria-hidden="true" /></summary><p>{item.a}</p></details>)}</LandingReveal>
       </div>
     </section>

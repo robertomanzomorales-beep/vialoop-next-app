@@ -10,7 +10,7 @@ import {
   UsersRoundIcon,
 } from "lucide-react";
 
-import Link from "next/link";
+import Link from "@/components/NavigationMotion";
 import { useEffect, useRef, type CSSProperties } from "react";
 import useScrollReveal from "./useScrollReveal";
 import styles from "./SystemsSection.module.css";

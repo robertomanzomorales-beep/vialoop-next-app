@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/NavigationMotion";
 import { ArrowRight, ArrowUp, Instagram } from "lucide-react";
 import CookieSettingsButton from "@/components/privacy/CookieSettingsButton";
 import { webProjects } from "@/lib/web-design-projects";
@@ -54,7 +54,7 @@ export default function Footer() {
 
           <nav aria-label="Proyectos y clientes" data-scroll-reveal data-scroll-delay="90">
             <h2>Portafolio</h2>
-            <a href="/diseno-web#portafolio-completo">{webProjects.length} sitios web</a>
+            <Link href="/diseno-web#portafolio-completo">{webProjects.length} sitios web</Link>
             {studio.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           </nav>
 
@@ -75,7 +75,7 @@ export default function Footer() {
             {policies.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
             <CookieSettingsButton />
           </nav>
-          <a className={styles.top} href="#main-content">Volver arriba <ArrowUp size={15} aria-hidden="true" /></a>
+          <Link className={styles.top} href="#main-content">Volver arriba <ArrowUp size={15} aria-hidden="true" /></Link>
         </div>
       </div>
     </footer>

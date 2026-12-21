@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { NavigationMotion } from "@/components/NavigationMotion";
 import Footer from "@/components/Footer";
 import MainMenu from "@/components/MainMenu";
 import { webProjects } from "@/lib/web-design-projects";
@@ -53,11 +54,13 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <a className="skip-link" href="#main-content">Saltar al contenido</a>
-        <MainMenu siteCount={webProjects.length} softwareCount={softwareProjects.length} featuredSite={webProjects[0].image} />
+        <NavigationMotion>
+          <MainMenu siteCount={webProjects.length} softwareCount={softwareProjects.length} featuredSite={webProjects[0].image} />
 
-        {children}
+          {children}
 
-        <Footer />
+          <Footer />
+        </NavigationMotion>
 
         <GoogleTagManager />
 

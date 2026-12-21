@@ -9,7 +9,7 @@ import {
   ChartNoAxesColumnIncreasingIcon,
 } from "lucide-react";
 
-import Link from "next/link";
+import Link from "@/components/NavigationMotion";
 import HomeServiceMockup from "./HomeServiceMockup";
 import { useRef } from "react";
 import useScrollReveal from "./useScrollReveal";

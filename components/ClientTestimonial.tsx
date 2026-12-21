@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "@/components/NavigationMotion";
 import { PauseIcon, PlayIcon, Volume2Icon, VolumeXIcon } from "lucide-react";
 
 import { useEffect, useRef, useState } from "react";
@@ -109,7 +110,7 @@ export default function ClientTestimonial() {
             <span className={styles.authorMark} aria-hidden="true">GM</span>
             <div><strong>Osvaldo</strong><span>GM Especialistas en Calibración</span></div>
           </div>
-          <a href="#contacto" className={styles.contactLink}>Conversemos de tu proyecto</a>
+          <Link href="#contacto" className={styles.contactLink}>Conversemos de tu proyecto</Link>
           <details className={styles.transcript}>
             <summary>Leer testimonio completo<span aria-hidden="true">+</span></summary>
             <div>

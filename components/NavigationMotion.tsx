@@ -1,0 +1,146 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useTransition, type ComponentProps, type ReactNode } from "react";
+import styles from "./NavigationMotion.module.css";
+
+type Trip = { url: URL; keyboard: boolean; smooth: boolean };
+type Navigate = (href: string, menu?: HTMLDialogElement | null) => void;
+const Motion = createContext<Navigate | null>(null);
+export function useSiteNavigation() {
+  const navigate = useContext(Motion);
+  if (!navigate) throw new Error("Missing NavigationMotion");
+  return navigate;
+}
+
+// Next handles prefetching, modifier keys, open-in-new-tab and pre-hydration links.
+export default function SiteLink({ href, ...props }: Omit<ComponentProps<typeof Link>, "href" | "onNavigate"> & { href: string }) {
+  const navigate = useSiteNavigation();
+  return <Link {...props} href={href} onNavigate={event => {
+    event.preventDefault();
+    navigate(href);
+  }} />;
+}
+
+function anchor(url: URL) {
+  return document.getElementById(url.hash.slice(1) || "main-content");
+}
+
+function position({ url, keyboard, smooth }: Trip) {
+  const target = anchor(url);
+  const behavior = smooth ? "smooth" : "instant";
+  if (!url.hash || !target || target.id === "main-content") window.scrollTo({ top: 0, behavior });
+  else target.scrollIntoView({ behavior, block: "start" });
+
+  if (!target) return;
+  const focus = keyboard ? target.querySelector<HTMLElement>("h1,h2,h3") ?? target : target;
+  if (!focus.hasAttribute("tabindex")) {
+    focus.tabIndex = -1;
+    focus.addEventListener("blur", () => focus.removeAttribute("tabindex"), { once: true });
+  }
+  focus.focus({ preventScroll: true });
+}
+
+// The curtain lives alongside the pages, below the persistent header. A trip is
+// current only until another click, browser history navigation or unmount.
+export function NavigationMotion({ children }: { children: ReactNode }) {
+  const router = useRouter();
+  const curtain = useRef<HTMLDivElement>(null);
+  const current = useRef<Trip | null>(null);
+  const rescue = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [pending, startTransition] = useTransition();
+  const [arrival, setArrival] = useState<Trip | null>(null);
+
+  const clear = useCallback(() => {
+    if (rescue.current) clearTimeout(rescue.current);
+    current.current = null;
+    curtain.current?.removeAttribute("data-cover");
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener("popstate", clear);
+    window.addEventListener("pagehide", clear);
+    return () => {
+      window.removeEventListener("popstate", clear);
+      window.removeEventListener("pagehide", clear);
+      clear();
+    };
+  }, [clear]);
+
+  useLayoutEffect(() => {
+    if (!arrival || pending || current.current !== arrival) return;
+    // Let the destination mount its hash-dependent content (e.g. the full
+    // portfolio), position it once, then dissolve on the next painted frame.
+    let frame = requestAnimationFrame(() => {
+      if (current.current !== arrival) return;
+      position(arrival);
+      frame = requestAnimationFrame(() => {
+        if (current.current === arrival) clear();
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [arrival, pending, clear]);
+
+  const navigate = useCallback<Navigate>((href, menu) => {
+    const layer = curtain.current;
+    const url = new URL(href, window.location.href);
+    if (!layer || url.origin !== window.location.origin) return;
+    const here = new URL(window.location.href);
+    const samePage = here.pathname === url.pathname && (here.search === url.search || !url.search);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const distance = samePage ? Math.abs((url.hash ? anchor(url)?.getBoundingClientRect().top : -window.scrollY) ?? 0) : Infinity;
+    const smooth = !reduced && !menu && samePage && distance < window.innerHeight * 2.5;
+    const trip = { url, smooth, keyboard: !!document.activeElement?.matches(":focus-visible") };
+    if (rescue.current) clearTimeout(rescue.current);
+    current.current = trip;
+    // A stalled request must never trap visitors behind the loading surface.
+    rescue.current = setTimeout(() => layer.removeAttribute("data-cover"), 6500);
+
+    function visit() {
+      if (current.current !== trip) return;
+      if (samePage) {
+        // Retain campaign parameters or the pre-selected service on local jumps.
+        url.search = here.search;
+        if (here.href !== url.href) {
+          window.history.pushState(null, "", url);
+          window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL: here.href, newURL: url.href }));
+        }
+        setArrival(trip);
+      } else {
+        startTransition(() => {
+          router.push(url.pathname + url.search + url.hash, { scroll: false });
+          setArrival(trip);
+        });
+      }
+    }
+
+    if (menu?.open) {
+      // The full-screen menu already covers the page. Fade it into the same
+      // surface and wait for the browser to unlock scroll / restore focus.
+      if (!reduced) layer.dataset.cover = "menu";
+      menu.addEventListener("close", visit, { once: true });
+    } else if (smooth || reduced) {
+      layer.removeAttribute("data-cover");
+      visit();
+    } else {
+      layer.dataset.cover = "page";
+      const fade = layer.getAnimations?.()[0];
+      if (fade) void fade.finished.then(visit, visit);
+      else visit();
+    }
+  }, [router]);
+
+  return <Motion.Provider value={navigate}>
+    {children}
+    <div ref={curtain} aria-hidden="true" className={styles.curtain}>
+      <svg className={styles.loop} viewBox="0 0 112 50" fill="none" strokeWidth="2.4" strokeLinecap="round">
+        <defs>
+          <path id="via-loop" pathLength="100" d="M56 25C45 13 37 4 25 4a21 21 0 1 0 0 42c12 0 20-9 31-21S75 4 87 4a21 21 0 1 1 0 42C75 46 67 37 56 25Z" />
+        </defs>
+        <use href="#via-loop" stroke="#253f65" />
+        <use href="#via-loop" stroke="currentColor" className={styles.trace} />
+      </svg>
+    </div>
+  </Motion.Provider>;
+}

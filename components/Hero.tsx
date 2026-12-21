@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "@/components/NavigationMotion";
 import { useRef } from "react";
 import useScrollReveal from "./useScrollReveal";
 import styles from "./Hero.module.css";
@@ -32,8 +33,8 @@ export default function Hero() {
           </h1>
           <p data-scroll-reveal data-scroll-delay="120" className={styles.description}>Creamos experiencias digitales que presentan tu negocio y simplifican tu operación. Con diseño cuidado y acompañamiento cercano.</p>
           <div data-scroll-reveal data-scroll-delay="180" className={styles.actions}>
-            <a href="#contacto" className={styles.primaryButton}>Hablemos de tu proyecto</a>
-            <a href="#servicios" className={styles.secondaryButton}>Explorar soluciones</a>
+            <Link href="#contacto" className={styles.primaryButton}>Hablemos de tu proyecto</Link>
+            <Link href="#servicios" className={styles.secondaryButton}>Explorar soluciones</Link>
           </div>
         </div>
 

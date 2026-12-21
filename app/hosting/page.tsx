@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/NavigationMotion";
 import LegalPage from "@/components/legal/LegalPage";
 import styles from "@/components/legal/LegalPage.module.css";
 

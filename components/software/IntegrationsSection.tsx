@@ -1,3 +1,4 @@
+import Link from "@/components/NavigationMotion";
 import BrandMarquee, { type BrandMark } from "@/components/BrandMarquee";
 import LandingReveal from "@/components/web-design/LandingReveal";
 import styles from "./IntegrationsSection.module.css";
@@ -30,7 +31,7 @@ export default function IntegrationsSection() {
 
       <LandingReveal className={styles.footer}>
         <p>También evaluamos conexiones con ERP, CRM, correo y planillas. Para documentos tributarios, trabajamos mediante un proveedor de facturación compatible con SII. El alcance y los accesos se definen en cada proyecto.</p>
-        <a href="/software-a-medida#contacto">Conversemos sobre tus integraciones</a>
+        <Link href="/software-a-medida#contacto">Conversemos sobre tus integraciones</Link>
       </LandingReveal>
       <p className={styles.brandNote}>Las marcas mostradas pertenecen a sus respectivos titulares.</p>
     </div>

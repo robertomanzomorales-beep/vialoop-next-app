@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/NavigationMotion";
 import type { ReactNode } from "react";
 import Reveal, { RevealGroup } from "../Reveal";
 import styles from "./LegalPage.module.css";

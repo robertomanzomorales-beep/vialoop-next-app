@@ -1,3 +1,4 @@
+import Link from "@/components/NavigationMotion";
 import Image from "next/image";
 import { ArrowRightIcon, GalleryHorizontalEndIcon, ListFilterIcon, MessageSquareTextIcon } from "lucide-react";
 import LandingReveal from "./LandingReveal";
@@ -102,9 +103,9 @@ export default function WebDesignStory() {
               <h3>Hosting y dominio incluidos</h3>
               <p>Te ayudamos a elegir un nombre disponible y configuramos el alojamiento de tu sitio web.</p>
             </div>
-            <a href="#contacto" className={styles.cta}>
+            <Link href="#contacto" className={styles.cta}>
               Cotizar mi sitio web <ArrowRightIcon size={16} aria-hidden="true" />
-            </a>
+            </Link>
           </LandingReveal>
         </div>
       </section>

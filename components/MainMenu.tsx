@@ -3,11 +3,11 @@
 import { ArrowRight, ChevronDown, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { useSiteNavigation } from "./NavigationMotion";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import styles from "./MainMenu.module.css";
 
-type HomeScroll = { target: "inicio" | "servicios" | "clientes" | "testimonios"; behavior: ScrollBehavior };
 const navigation = [
   { href: "/", label: "Inicio" },
   { href: "/#servicios", label: "Servicios" },
@@ -52,19 +52,17 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
       window.removeEventListener("resize", dismiss);
     };
   }, [portfolioOpen]);
-  const router = useRouter();
+  const navigate = useSiteNavigation();
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [closing, setClosing] = useState(false);
-  const [homeScroll, setHomeScroll] = useState<HomeScroll | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closingRef = useRef(false);
   const restoreFocus = useRef(true);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const pendingNavigation = useRef<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const sentinelRef = useRef<HTMLSpanElement>(null);
 
@@ -109,7 +107,7 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
       "experiencia-clientes": "#testimonios", "sistemas-para-empresas": "#servicios",
       testimonios: "#testimonios", contacto: "#contacto",
     } : pathname === "/software-a-medida" ? {
-      seguridad: "#seguridad", auditoria: "#seguridad",
+      seguridad: "#seguridad", auditoria: "#seguridad", soluciones: "#soluciones",
     } : {};
     const sections = Object.keys(anchors)
       .map(id => document.getElementById(id))
@@ -154,45 +152,6 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
   }, [pathname]);
 
   useEffect(() => {
-    if (pathname !== "/" || !homeScroll) return;
-    let frame = 0;
-
-    const scrollToTarget = () => {
-      const target = document.getElementById(homeScroll.target);
-      if (!target) return false;
-      frame = requestAnimationFrame(() => {
-        const href = `/${window.location.search}${homeScroll.target === "inicio" ? "" : `#${homeScroll.target}`}`;
-        // Normalize after a route commit, including cached home entries with an old hash.
-        window.history.replaceState(null, "", href);
-        setActiveSection(homeScroll.target === "inicio" ? "" : `#${homeScroll.target}`);
-        // A custom anchor jump must move the keyboard's starting point too.
-        const heading = target.querySelector<HTMLElement>("h1,h2");
-        if (heading && document.activeElement?.matches(":focus-visible")) {
-          if (!heading.hasAttribute("tabindex")) {
-            heading.tabIndex = -1;
-            heading.addEventListener("blur", () => heading.removeAttribute("tabindex"), { once: true });
-          }
-          heading.focus({ preventScroll: true });
-        }
-        if (homeScroll.target === "inicio") {
-          window.scrollTo({ top: 0, behavior: homeScroll.behavior });
-        } else {
-          target.scrollIntoView({ block: "start", behavior: homeScroll.behavior });
-        }
-        setHomeScroll(null);
-      });
-      return true;
-    };
-
-    // Wait for the home content if a route segment is still arriving.
-    const observer = new MutationObserver(() => {
-      if (scrollToTarget()) observer.disconnect();
-    });
-    if (!scrollToTarget()) observer.observe(document.body, { childList: true, subtree: true });
-    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
-  }, [pathname, homeScroll]);
-
-  useEffect(() => {
     const dialog = dialogRef.current;
     if (!mobileOpen || !dialog) return;
     const previousOverflow = document.body.style.overflow;
@@ -219,47 +178,14 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
     : navigation.find(item => item.href === pathname + activeSection)?.href ?? pathname;
   const isActive = (href: string) => href === activeHref;
 
-  function navigateTo(href: string) {
-    if (pathname === "/diseno-web" && href === "/diseno-web#portafolio-completo") {
-      if (window.location.hash !== "#portafolio-completo") window.location.assign("#portafolio-completo");
-      else document.getElementById("portafolio-completo")?.scrollIntoView();
-      return;
-    }
-    const target = href === "/" ? "inicio" : href === "/#servicios" ? "servicios" : href === "/#clientes" ? "clientes" : href === "/#testimonios" ? "testimonios" : null;
-    if (target) {
-      setActiveSection(target !== "inicio" ? `#${target}` : "");
-      const smooth = pathname === "/" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      setHomeScroll({ target, behavior: smooth ? "smooth" : "instant" });
-      // Same-page anchors need no route transition; the scroll effect owns positioning.
-      if (pathname === "/") {
-        const current = window.location.pathname + window.location.search + window.location.hash;
-        const destination = `/${window.location.search}${target === "inicio" ? "" : `#${target}`}`;
-        if (current !== destination) window.history.pushState(null, "", destination);
-      } else {
-        router.push("/", { scroll: false });
-      }
-    } else {
-      setHomeScroll(null);
-      router.push(href);
-    }
-  }
-
   function followLink(event: { preventDefault: () => void }, href: string) {
+    event.preventDefault();
     setPortfolioOpen(false);
-    // A Next.js navigation between anchors on the same page can skip hashchange.
-    if (pathname === "/software-a-medida" && href.split("#")[0] === pathname) {
-      setActiveSection(href.slice(pathname.length));
-    }
-    if (dialogRef.current?.open) {
-      event.preventDefault();
-      pendingNavigation.current = href;
+    const menu = dialogRef.current?.open ? dialogRef.current : null;
+    navigate(href, menu);
+    if (menu) {
       restoreFocus.current = false;
       requestClose();
-    } else if (href === "/" || href.startsWith("/#")) {
-      event.preventDefault();
-      navigateTo(href);
-    } else {
-      setHomeScroll(null);
     }
   }
 
@@ -285,7 +211,7 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
     </Link>
   );
 
-  function showcaseLinks(mobile = false) {
+  function showcaseLinks() {
     return <>
       <div className={styles.showcases}>
         {showcases.map(item => {
@@ -294,10 +220,7 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
             <span className={styles.projectLabel}>{item.title}<small>{item.hint}</small></span>
             <ArrowRight size={15} aria-hidden="true" />
           </>;
-          // The gallery listens for a native hashchange, including on the design page itself.
-          return !mobile && pathname === "/diseno-web" && item.href.startsWith("/diseno-web#")
-            ? <a key={item.href} href="#portafolio-completo" onClick={() => setPortfolioOpen(false)}>{content}</a>
-            : <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)}>{content}</Link>;
+          return <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)}>{content}</Link>;
         })}
       </div>
       <div className={styles.references}>
@@ -339,10 +262,7 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
       onCancel={event => { event.preventDefault(); requestClose(); }}
       onTransitionEnd={event => { if (event.target === event.currentTarget && event.propertyName === "opacity" && !event.nativeEvent.pseudoElement && closingRef.current) finishClose(); }}
       onClose={() => {
-        const href = pendingNavigation.current;
-        pendingNavigation.current = null;
-        if (href) navigateTo(href);
-        else if (restoreFocus.current) toggleRef.current?.focus({ preventScroll: true });
+        if (restoreFocus.current) toggleRef.current?.focus({ preventScroll: true });
       }}>
       <div className={styles.mobileTop}>
         <Link href="/" aria-label="Ir al inicio de Vialoop" onNavigate={event => followLink(event, "/")}><Brand /></Link>
@@ -358,7 +278,7 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
             <span>{item.label}</span>
           </Link>)}
           <p className={styles.menuEyebrow}>Portafolio</p>
-          {showcaseLinks(true)}
+          {showcaseLinks()}
         </nav>
         <div className={styles.mobileBottom}>
           {quote(true)}
