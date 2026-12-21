@@ -24,6 +24,7 @@ import LandingReveal from "@/components/web-design/LandingReveal";
 import Reveal, { RevealGroup } from "@/components/Reveal";
 import { softwareProjects } from "@/lib/software-projects";
 import homeStyles from "@/app/page.module.css";
+import ProjectGallery from "./ProjectGallery";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -225,8 +226,7 @@ export default function SoftwarePage() {
           <div><p className={styles.eyebrow}>PORTAFOLIO DE SOFTWARE</p><h2 id="projects-title">Del taller de Calama<br /><em>a las rutas de Atacama.</em></h2></div>
           <p>Así diseñamos cada sistema para una tarea concreta: seguir el recorrido de materiales, consultar una calibración, reservar un traslado o cotizar un kit solar.</p>
         </LandingReveal>
-        <p className={styles.swipeHint}>Desliza para conocer los proyectos</p>
-        <div className={styles.caseGrid} role="region" aria-label="Proyectos de software">
+        <ProjectGallery names={softwareProjects.map(project => project.name)}>
           {softwareProjects.map((project, index) => <LandingReveal key={project.id} delay={index * 80} className={styles.caseWrap}>
             <article id={project.id} className={styles.case} aria-labelledby={project.id + "-title"}>
               <div className={styles.caseVisual}>
@@ -255,7 +255,7 @@ export default function SoftwarePage() {
               </div>
             </article>
           </LandingReveal>)}
-        </div>
+        </ProjectGallery>
       </div>
     </section>
 

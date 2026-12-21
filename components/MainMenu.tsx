@@ -320,7 +320,7 @@ export default function MainMenu({ featuredSite }: MenuProps) {
       <div className={styles.showcases}>
         {showcases.map(item => {
           const content = <>
-            {!compact && <span className={styles.preview}><Image src={item.image} alt="" fill sizes="90px" /></span>}
+            <span className={styles.preview}><Image src={item.image} alt="" fill sizes={compact ? "64px" : "90px"} /></span>
             <span className={styles.projectLabel}>{item.title}<small>{item.hint}</small></span>
             <ArrowRight size={15} aria-hidden="true" />
           </>;
@@ -330,7 +330,7 @@ export default function MainMenu({ featuredSite }: MenuProps) {
       </div>
       <div className={styles.references}>
         {references.map(item => <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "location" : undefined}
-          onNavigate={event => followLink(event, item.href)}>{item.label}<ArrowRight size={14} aria-hidden="true" /></Link>)}
+          onNavigate={event => followLink(event, item.href)}>{item.label}{!compact && <ArrowRight size={14} aria-hidden="true" />}</Link>)}
       </div>
     </>;
   }
@@ -393,7 +393,6 @@ export default function MainMenu({ featuredSite }: MenuProps) {
               className={styles.mobileLink} style={{ "--link-index": index } as CSSProperties}
               aria-current={!workActive && isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>
               <span>{item.label}</span>
-              <ArrowRight size={19} aria-hidden="true" />
             </Link>)}
           </div>
           <div>
