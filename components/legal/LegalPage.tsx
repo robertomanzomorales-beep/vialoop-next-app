@@ -23,7 +23,7 @@ export default function LegalPage({ current, title, description, sections, navig
   updated?: boolean;
   eyebrow?: string;
 }) {
-  return <main className={styles.page}>
+  return <main id="main-content" tabIndex={-1} className={`${styles.page} main-content`}>
     <div className={styles.container}>
       <header className={styles.header}>
         <RevealGroup>

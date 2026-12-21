@@ -25,7 +25,7 @@ const paymentEmailHref =
 
 export default function ServicioSuspendidoPage() {
   return (
-    <main className={styles.page}>
+    <main id="main-content" tabIndex={-1} className={`${styles.page} main-content`}>
       <section
         className={styles.hero}
         aria-labelledby="suspended-service-title"

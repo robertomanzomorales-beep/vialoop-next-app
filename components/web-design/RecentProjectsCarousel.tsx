@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, GalleryHorizontalIcon, LayoutGridIcon } from "lucide-react";
+import useScrollReveal from "../useScrollReveal";
 import styles from "./RecentProjectsCarousel.module.css";
 
 type Position = { index: number; count: number; end: boolean };
@@ -22,6 +23,7 @@ export default function RecentProjectsCarousel({ children, names }: { children: 
   const targetIndexRef = useRef<number | null>(null);
   const frameRef = useRef(0);
   const expanded = useSyncExternalStore(subscribeToView, allSites, initialView);
+  useScrollReveal(trackRef, "[data-scroll-reveal]", Number(expanded));
   const [position, setPosition] = useState<Position>({ index: 0, count: 1, end: false });
 
   const measure = useCallback(() => {
@@ -122,9 +124,9 @@ export default function RecentProjectsCarousel({ children, names }: { children: 
   const first = expanded ? 1 : position.index + 1;
   const last = expanded ? names.length : Math.min(names.length, position.index + position.count);
   return <div className={styles.carousel} role="region" aria-roledescription={expanded ? undefined : "carrusel"} aria-label="Portafolio de diseño web">
-    <div className={styles.toolbar}>
+    <div className={expanded ? `${styles.toolbar} ${styles.pinned}` : styles.toolbar}>
       <a className={styles.mode} href={expanded ? "#trabajos" : "#portafolio-completo"}
-        aria-controls="web-projects-list" onClick={() => {
+        aria-controls="web-projects-list" aria-expanded={expanded} onClick={() => {
           targetIndexRef.current = null;
           suppressClick.current = false;
         }}>
@@ -139,7 +141,9 @@ export default function RecentProjectsCarousel({ children, names }: { children: 
       </div>
     </div>
     <ul id="web-projects-list" ref={trackRef} className={expanded ? styles.grid : styles.track} tabIndex={expanded ? undefined : 0} aria-label={expanded ? "Sitios web realizados" : "Sitios web realizados; usa las flechas del teclado para recorrerlos"} onKeyDown={keyboard} onWheel={() => { targetIndexRef.current = null; }} onPointerDown={expanded ? undefined : pointerDown} onPointerMove={pointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag} onDragStart={event => event.preventDefault()} onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
-      {children.map((child, index) => <li key={names[index]} className={styles.slide} aria-label={`${names[index]}, proyecto ${index + 1} de ${names.length}`}>{child}</li>)}
+      {children.map((child, index) => <li key={names[index]} className={styles.slide}
+        data-scroll-reveal={expanded && index >= 3 ? "" : undefined}
+        aria-label={`${names[index]}, proyecto ${index + 1} de ${names.length}`}>{child}</li>)}
     </ul>
     {expanded ? <a className={styles.return} href="#trabajos">Volver al carrusel</a> : <div className={styles.progress} aria-hidden="true"><span style={{ width: `${100 * last / names.length}%` }} /></div>}
   </div>;

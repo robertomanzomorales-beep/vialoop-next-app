@@ -1,7 +1,10 @@
 .marquee { text-align: center; }
 .rows { display: grid; gap: 15px; padding: 14px 0 9px; }
 .row { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.track { display: flex; width: max-content; will-change: transform; animation: drift 58s linear infinite; animation-play-state: var(--ambient-play-state, running); }
+.track { display: flex; width: max-content; will-change: transform; animation: drift 58s linear infinite; animation-play-state: var(--ambient-play-state, paused); }
+@media (hover: hover) and (pointer: fine) {
+  .row:hover .track { animation-play-state: paused; }
+}
 .reverse { animation-direction: reverse; animation-duration: 65s; }
 .list { display: flex; flex-shrink: 0; align-items: center; gap: 46px; list-style: none; margin: 0; padding: 0 46px 0 0; }
 .mark { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 12px; min-width: 132px; min-height: 51px; color: #a9b8d0; font-size: 16px; font-weight: 480; line-height: 1.5; white-space: nowrap; transition: color 230ms ease; }

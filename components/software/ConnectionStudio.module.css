@@ -36,7 +36,7 @@
 .exampleDot { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: #58718f; margin-top: 7px; }
 .exampleList button[aria-pressed="true"] .exampleDot { background: #83b8ff; box-shadow: 0 0 10px #6ba8ff8c; }
 .exampleList strong { display: block; font-size: 13px; line-height: 1.5; font-weight: 500; }
-.exampleList small { display: block; color: #9db2cc; font-size: 11px; line-height: 1.6; margin-top: 3px; }
+.exampleList small { display: block; color: #a7bbd7; font-size: 12px; line-height: 1.6; margin-top: 3px; }
 .canvas { min-width: 0; position: relative; padding: 30px 33px 26px; background: radial-gradient(ellipse 70% 70% at 50% 56%, #1e56932b, transparent 80%); }
 .canvasHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; }
 .canvasHead h3 { font-size: 20px; font-weight: 480; letter-spacing: -.025em; line-height: 1.4; margin: 7px 0 0; }
@@ -61,8 +61,8 @@
 .result { display: flex; flex-direction: column; align-items: flex-start; min-height: 114px; padding: 16px; border: 1px solid #9abbe136; border-radius: 9px; background: #0a1c31cc; }
 .result > span { font-size: 11px; letter-spacing: .1em; line-height: 1.5; color: #8aa8cd; }
 .result strong { margin-top: 9px; font-size: 13px; line-height: 1.5; font-weight: 500; color: #e4efff; }
-.result small { margin-top: 6px; color: #a2b8d3; font-size: 11px; line-height: 1.6; }
-.explanation { margin: 0; padding-top: 17px; border-top: 1px solid #a9c8ec1c; color: #a6b9d2; font-size: 12px; line-height: 1.8; }
+.result small { margin-top: 6px; color: #acc1db; font-size: 12px; line-height: 1.6; }
+.explanation { margin: 0; padding-top: 17px; border-top: 1px solid #a9c8ec1c; color: #b7cbe6; font-size: 13px; line-height: 1.75; text-wrap: pretty; }
 .footer { display: flex; justify-content: space-between; gap: 15px; padding: 16px 24px; border-top: 1px solid #a9c8ec1c; color: #a0b5cf; font-size: 11px; line-height: 1.6; }
 .studio button:focus-visible { outline: 2px solid #a9ceff; outline-offset: 3px; }
 @keyframes signal { 0% { left: 0; opacity: 0; } 20% { opacity: 1; } 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
@@ -73,7 +73,7 @@
 }
 @media (max-width: 760px) {
   .topbar { flex-wrap: wrap; padding: 17px; }
-  .content { grid-template-columns: 1fr; }
+  .content { grid-template-columns: minmax(0, 1fr); }
   .examples { border-right: 0; border-bottom: 1px solid #a9c8ec21; padding: 20px 15px; }
   .exampleList { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .exampleList button { padding: 10px 8px; gap: 7px; }
@@ -81,16 +81,17 @@
   .canvas { padding: 24px 19px; }
   .footer { padding: 15px 18px; }
 }
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .topbar { align-items: flex-start; }
   .modes { width: 100%; }
   .modes button { flex: 1; padding-inline: 5px; }
   .exampleList strong { font-size: 12px; }
   .exampleList { grid-template-columns: repeat(3, minmax(0,1fr)); }
-  .exampleList button { padding: 8px 3px; justify-content: center; text-align: center; min-height: 48px; }
+  .exampleList button { padding: 8px 3px; align-items: center; justify-content: center; text-align: center; min-height: 48px; }
   .exampleDot { display: none; }
   .canvasHead { flex-wrap: wrap; }
   .node { padding: 8px; gap: 7px; }
+  .modes button { min-height: 44px; }
   .canvasHead h3 { font-size: 18px; }
   .state { font-size: 11px; padding: 6px 8px; }
   .flow { grid-template-columns: minmax(0, 1fr) 20px 100px; gap: 0; margin: 25px 0 20px; }
@@ -103,11 +104,14 @@
 @media (max-width: 375px) {
   .examples { padding-inline: 8px; }
   .canvas { padding-inline: 12px; }
-  .exampleList { grid-template-columns: 1fr; }
   .flow { grid-template-columns: minmax(0,1fr) 14px 84px; }
-  .node { flex-direction: column; text-align: center; }
+  .node { padding-inline: 6px; gap: 5px; }
   .node > span { overflow-wrap: anywhere; }
   .sample { display: none; }
+}
+@media (max-width: 348px) {
+  .exampleList { grid-template-columns: 1fr; }
+  .node { flex-direction: column; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .linkLine i { animation: none; }

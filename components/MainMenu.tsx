@@ -25,11 +25,12 @@ function Brand() {
 export default function MainMenu() {
   const router = useRouter();
   const pathname = usePathname();
-  const [hash, setHash] = useState("");
+  const [activeSection, setActiveSection] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const [homeScroll, setHomeScroll] = useState<HomeScroll | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closingRef = useRef(false);
   const restoreFocus = useRef(true);
@@ -69,10 +70,58 @@ export default function MainMenu() {
   }, [finishClose]);
 
   useEffect(() => {
-    const syncHash = () => setHash(window.location.hash);
+    const syncHash = () => setActiveSection(window.location.hash);
     syncHash();
     window.addEventListener("hashchange", syncHash);
-    return () => window.removeEventListener("hashchange", syncHash);
+
+    // Track the part of the page under the sticky header without rewriting its URL.
+    const anchors: Record<string, string> = pathname === "/" ? {
+      inicio: "", clientes: "#clientes", servicios: "#servicios",
+      "experiencia-clientes": "#testimonios", "sistemas-para-empresas": "#servicios",
+      testimonios: "#testimonios", contacto: "#contacto",
+    } : pathname === "/software-a-medida" ? {
+      seguridad: "#seguridad", auditoria: "#seguridad",
+    } : {};
+    const sections = Object.keys(anchors)
+      .map(id => document.getElementById(id))
+      .filter(section => section !== null);
+    let observer: IntersectionObserver | undefined;
+    let settle: ReturnType<typeof setTimeout>;
+    let line = 0;
+    function syncPosition() {
+      clearTimeout(settle);
+      const current = sections.find(section => {
+        const { top, bottom } = section.getBoundingClientRect();
+        return top <= line && bottom > line;
+      });
+      setActiveSection(current ? anchors[current.id] : "");
+    }
+    function scheduleSync() {
+      clearTimeout(settle);
+      settle = setTimeout(syncPosition, 120);
+    }
+    function observeSections() {
+      observer?.disconnect();
+      const height = document.documentElement.clientHeight;
+      line = Math.max(110, Math.min(240, Math.round(height * .28)));
+      observer = new IntersectionObserver(scheduleSync, {
+        rootMargin: `-${line}px 0px ${line + 1 - height}px 0px`,
+      });
+      sections.forEach(section => observer?.observe(section));
+      syncPosition();
+    }
+    if (sections.length && "IntersectionObserver" in window) {
+      observeSections();
+      window.addEventListener("resize", observeSections);
+      document.addEventListener("scrollend", syncPosition);
+    }
+    return () => {
+      observer?.disconnect();
+      clearTimeout(settle);
+      document.removeEventListener("scrollend", syncPosition);
+      window.removeEventListener("resize", observeSections);
+      window.removeEventListener("hashchange", syncHash);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -86,7 +135,16 @@ export default function MainMenu() {
         const href = `/${window.location.search}${homeScroll.target === "inicio" ? "" : `#${homeScroll.target}`}`;
         // Normalize after a route commit, including cached home entries with an old hash.
         window.history.replaceState(null, "", href);
-        setHash(homeScroll.target === "inicio" ? "" : `#${homeScroll.target}`);
+        setActiveSection(homeScroll.target === "inicio" ? "" : `#${homeScroll.target}`);
+        // A custom anchor jump must move the keyboard's starting point too.
+        const heading = target.querySelector<HTMLElement>("h1,h2");
+        if (heading && document.activeElement?.matches(":focus-visible")) {
+          if (!heading.hasAttribute("tabindex")) {
+            heading.tabIndex = -1;
+            heading.addEventListener("blur", () => heading.removeAttribute("tabindex"), { once: true });
+          }
+          heading.focus({ preventScroll: true });
+        }
         if (homeScroll.target === "inicio") {
           window.scrollTo({ top: 0, behavior: homeScroll.behavior });
         } else {
@@ -110,6 +168,7 @@ export default function MainMenu() {
     if (!mobileOpen || !dialog) return;
     const previousOverflow = document.body.style.overflow;
     dialog.showModal();
+    closeRef.current?.focus({ preventScroll: true });
     dialog.scrollTop = 0;
     document.body.style.overflow = "hidden";
     return () => {
@@ -126,13 +185,15 @@ export default function MainMenu() {
     return () => desktop.removeEventListener("change", onResize);
   }, [finishClose]);
 
-  const activeHref = navigation.find(item => item.href === pathname + hash)?.href ?? pathname;
+  const activeHref = pathname === "/" && activeSection === "#contacto"
+    ? "/contacto"
+    : navigation.find(item => item.href === pathname + activeSection)?.href ?? pathname;
   const isActive = (href: string) => href === activeHref;
 
   function navigateTo(href: string) {
     const target = href === "/" ? "inicio" : href === "/#servicios" ? "servicios" : href === "/#clientes" ? "clientes" : href === "/#testimonios" ? "testimonios" : null;
     if (target) {
-      setHash(target !== "inicio" ? `#${target}` : "");
+      setActiveSection(target !== "inicio" ? `#${target}` : "");
       const smooth = pathname === "/" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       setHomeScroll({ target, behavior: smooth ? "smooth" : "instant" });
       // Same-page anchors need no route transition; the scroll effect owns positioning.
@@ -152,7 +213,7 @@ export default function MainMenu() {
   function followLink(event: { preventDefault: () => void }, href: string) {
     // A Next.js navigation between anchors on the same page can skip hashchange.
     if (pathname === "/software-a-medida" && href.split("#")[0] === pathname) {
-      setHash(href.slice(pathname.length));
+      setActiveSection(href.slice(pathname.length));
     }
     if (dialogRef.current?.open) {
       event.preventDefault();
@@ -189,7 +250,7 @@ export default function MainMenu() {
         if (href) navigateTo(href);
         else if (restoreFocus.current) toggleRef.current?.focus({ preventScroll: true });
       }}>
-      <div className={styles.mobileTop}><Link href="/" aria-label="Ir al inicio de Vialoop" onNavigate={event => followLink(event, "/")}><Brand /></Link><button type="button" autoFocus aria-label="Cerrar menú" onClick={requestClose} className={styles.close}><span aria-hidden="true">Cerrar</span><span className={styles.closeGlyph} aria-hidden="true"><i /><i /></span></button></div>
+      <div className={styles.mobileTop}><Link href="/" aria-label="Ir al inicio de Vialoop" onNavigate={event => followLink(event, "/")}><Brand /></Link><button ref={closeRef} type="button" aria-label="Cerrar menú" onClick={requestClose} className={styles.close}><span aria-hidden="true">Cerrar</span><span className={styles.closeGlyph} aria-hidden="true"><i /><i /></span></button></div>
       <div className={styles.mobilePanel}>
         <p className={styles.menuEyebrow}>VIALOOP <span aria-hidden="true" /> DISEÑO Y TECNOLOGÍA</p>
         <nav aria-label="Menú móvil" className={styles.mobileNav}>

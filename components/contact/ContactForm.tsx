@@ -164,15 +164,15 @@ export default function ContactForm({
             >
               <div data-scroll-reveal data-scroll-delay="80" className={styles.formHeading}>
                 <FormHeading>Escríbenos</FormHeading>
+                <p>* Campos obligatorios</p>
                 {initialService && (
                   <span className={styles.context}>
                     <ContactIcon name={securityReview ? "security" : "briefcase"} />
                     {serviceNames[initialService]}
                   </span>
                 )}
-                <p>* Campos obligatorios</p>
               </div>
-              <div data-scroll-reveal data-scroll-delay="160" className={styles.fields}>
+              <div data-scroll-reveal data-scroll-delay="120" className={styles.fields}>
                 <label htmlFor={`${id}-name`}>
                   <span className={styles.fieldLabel}>Tu nombre *</span>
                   <span className={styles.control}>
@@ -229,23 +229,28 @@ export default function ContactForm({
                       type="tel"
                       name="phone"
                       autoComplete="tel"
-                      placeholder="+56 9"
+                      placeholder="+56 9 1234 5678"
                       maxLength={40}
                     />
                   </span>
                 </label>
                 <label htmlFor={`${id}-message`} className={styles.full}>
                   <span className={styles.fieldLabel}>
-                    {securityReview ? "¿Qué necesitas revisar?" : "¿Qué te gustaría hacer?"} *
+                    <span id={`${id}-message-label`}>
+                      {securityReview ? "¿Qué necesitas revisar?" : "¿Qué te gustaría hacer?"} *
+                    </span>
+                    <small id={`${id}-message-hint`}>Mín. 10 caracteres</small>
                   </span>
                   <span className={styles.control}>
                     <ContactIcon name="message" />
                     <textarea
                       id={`${id}-message`}
+                      aria-labelledby={`${id}-message-label`}
+                      aria-describedby={`${id}-message-hint`}
                       name="message"
                       placeholder={securityReview
-                        ? "Por ejemplo: creamos un portal con IA y queremos comprobar que cada cliente solo pueda ver sus propios documentos."
-                        : "Una web, un software o una idea que quieras conversar…"}
+                        ? "Por ejemplo: creamos un portal con IA y queremos verificar que cada cliente vea solo sus documentos."
+                        : "Por ejemplo: queremos que nuestros clientes puedan cotizar desde el sitio web."}
                       rows={4}
                       minLength={10}
                       maxLength={2000}
@@ -258,7 +263,7 @@ export default function ContactForm({
                 Sitio web
                 <input name="website" tabIndex={-1} autoComplete="off" />
               </label>
-              <label data-scroll-reveal data-scroll-delay="200" className={styles.consent}>
+              <label data-scroll-reveal data-scroll-delay="80" className={styles.consent}>
                 <input type="checkbox" name="privacyAccepted" required />
                 <span>
                   He leído la{" "}
@@ -279,7 +284,7 @@ export default function ContactForm({
                   <span>{result.message}</span>
                 </p>
               )}
-              <div data-scroll-reveal data-scroll-delay="240" className={styles.submitRow}>
+              <div data-scroll-reveal data-scroll-delay="120" className={styles.submitRow}>
                 <button type="submit" disabled={result.status === "sending"}>
                   <ContactIcon
                     name={result.status === "sending" ? "loader" : "send"}

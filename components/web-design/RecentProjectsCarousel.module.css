@@ -34,7 +34,30 @@
   line-height: 1.5;
   text-decoration: none;
 }
-.mode:hover { background: var(--action-hover-background); }
+.mode { box-shadow: var(--action-shadow); transition: border-color .22s, box-shadow .22s; }
+.mode:hover { background: var(--action-hover-background); border-color: var(--action-hover-border); box-shadow: var(--action-hover-shadow); }
+.pinned {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 2;
+  padding: 12px 0;
+  border-bottom: 1px solid #a9c7ef30;
+  background: #081426;
+  box-shadow: 0 10px 20px -16px #020b20;
+}
+.pinned .mode { min-height: 44px; background: #142847; border-color: #8eb6f369; }
+.pinned .mode:hover { background: #1a365e; }
+/* Avoid compositing the entire gallery as a single animated layer. */
+[data-landing-reveal]:has(> .carousel > .grid) { animation: none; opacity: 1; }
+.pinned + .grid .slide { scroll-margin-top: 74px; }
+.pinned + .grid .slide a { scroll-margin-top: 74px; }
+@media (min-width: 1101px) {
+  .grid .slide:nth-child(3n + 2) { --entrance-delay: 60ms; }
+  .grid .slide:nth-child(3n) { --entrance-delay: 120ms; }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .grid .slide:nth-child(even) { --entrance-delay: 60ms; }
+}
 .mode:focus-visible, .return:focus-visible { outline: 2px solid #9fc4ff; outline-offset: 4px; }
 .return { display:flex; width:fit-content; margin:28px auto 0; color:#d2e4ff; background:transparent; border-color:#89aff266; }
 .return:hover { border-color: #b4d3ff; }
@@ -78,6 +101,9 @@
 @media (max-width: 470px) {
   .toolbar { flex-direction: column; align-items: stretch; gap: 12px; }
   .buttons p { margin-right: auto; }
-  .mode { width: 100%; font-size: 14px; }
+  .toolbar.pinned { flex-direction: row; align-items: center; padding-block: 8px; }
+  .pinned .mode { width: fit-content; padding-inline: 10px; font-size: 13px; }
+  .pinned p { font-size: 12px; }
+  .toolbar:not(.pinned) .mode { width: 100%; font-size: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .buttons button, .progress span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .buttons button, .progress span, .mode { transition: none; } }

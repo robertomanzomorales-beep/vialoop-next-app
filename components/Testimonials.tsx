@@ -33,20 +33,20 @@ function Card({
   quote: string;
 }) {
   return (
-    <article className="group relative flex h-full min-h-[300px] w-full min-w-0 flex-col overflow-hidden rounded-[26px] border border-[#a4bce524] bg-gradient-to-br from-[#14243c]/85 to-[#0b172a]/85 p-6 sm:p-7 shadow-[0_18px_52px_rgba(7,21,45,.065)] backdrop-blur transition-[transform,box-shadow,border-color,background-color] duration-700 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-[3px] hover:border-[#8fbaff57] hover:bg-[#142b44]/75 hover:shadow-[0_26px_70px_rgba(7,21,45,.11)]">
+    <article className="group relative flex h-full min-h-[276px] w-full min-w-0 flex-col overflow-hidden rounded-[13px] border border-[#a4bce524] bg-gradient-to-br from-[#14243c]/85 to-[#0b172a]/85 p-6 sm:p-7 transition-colors duration-300 hover:border-[#8fbaff57] motion-reduce:transition-none">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-400/[0.025] via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
 
-      <div className="absolute left-5 top-0 h-[3px] w-12 rounded-full bg-gradient-to-r from-[#07152d] via-[#2458f4] to-[#4f86ff] transition-[width] duration-700 group-hover:w-16" />
 
-      <div className="relative z-10 mb-6 flex items-start justify-between gap-5">
+
+      <div className="relative z-10 mb-4 flex items-center justify-between gap-5">
         <Rating />
 
-        <span className="select-none text-[38px] font-black leading-none text-[#7b9ac344]">
+        <span aria-hidden="true" className="select-none text-[30px] font-medium leading-none text-[#94b7ea88]">
           ”
         </span>
       </div>
 
-      <p className="relative z-10 text-[15px] sm:text-[14.5px] font-normal leading-[1.68] tracking-[-0.018em] text-[#e2ebfb]">
+      <p className="relative z-10 text-[15px] font-normal leading-[1.68] tracking-[-0.018em] text-[#e2ebfb]">
         “{quote}”
       </p>
 
@@ -57,7 +57,7 @@ function Card({
           {name}
         </strong>
 
-        <span className="mt-1 block text-[11.5px] font-normal leading-tight text-[#93a7c4]">
+        <span className="mt-1 block text-[12px] font-normal leading-tight text-[#93a7c4]">
           {detail}
         </span>
       </div>
@@ -74,6 +74,7 @@ export default function Testimonials() {
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [visibleCards, setVisibleCards] = useState(1);
   const [playing, setPlaying] = useState(true);
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -88,7 +89,7 @@ export default function Testimonials() {
     const track = trackRef.current;
     if (!track) return;
     const observer = new IntersectionObserver(([entry]) => {
-      visibleRef.current = entry.isIntersecting;
+      visibleRef.current = entry.isIntersecting && entry.intersectionRatio >= .35;
     }, { threshold: 0.35 });
     observer.observe(track);
     return () => observer.disconnect();
@@ -132,6 +133,7 @@ export default function Testimonials() {
     setActiveIndex(index);
     setAtStart(track.scrollLeft < 2);
     setAtEnd(maximum - track.scrollLeft < 2);
+    setVisibleCards(Math.max(1, Math.round((track.clientWidth + 16) / step)));
     setProgress(maximum > 0 ? track.scrollLeft / maximum : 1);
   }
 
@@ -168,9 +170,9 @@ export default function Testimonials() {
       ref={sectionRef}
       id="testimonios"
       aria-labelledby="testimonios-title"
-      className="relative overflow-hidden px-6 py-14 text-[#edf3fd] md:px-10 lg:py-16"
+      className="relative overflow-hidden px-5 py-[var(--section-space)] text-[#edf3fd] min-[701px]:px-7 min-[1101px]:px-10"
     >
-      <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-8">
+      <div className="mx-auto flex w-full max-w-[1192px] flex-col gap-8">
         <header
           data-scroll-reveal
           className="grid gap-7 lg:grid-cols-[1fr_260px] lg:items-end lg:gap-16"
@@ -178,26 +180,26 @@ export default function Testimonials() {
           <div>
             <div className="mb-3 flex items-center gap-3">
               <span className="h-px w-9 bg-[#8fb1e7]/60" />
-              <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#93a7c4]">
+              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#93a7c4]">
                 Testimonios
               </span>
             </div>
 
             <h2
               id="testimonios-title"
-              className="max-w-[660px] text-[length:var(--font-section-title)] font-semibold leading-[1.2] tracking-[-0.03em] text-[#e2ebfb]"
+              className="max-w-[660px] text-balance text-[length:var(--font-section-title)] font-medium leading-[1.24] tracking-[-0.035em] text-[#e2ebfb]"
             >
-              Empresas del norte de Chile ya confiaron en Vialoop.
+              Empresas del norte de Chile{" "}<em className="block font-[450] text-[#a1c2fc]">ya confiaron en Vialoop.</em>
             </h2>
 
-            <p className="mt-3 max-w-[610px] text-[13.5px] leading-6 text-[#a0b1c9]">
+            <p className="mt-3 max-w-[580px] text-[15px] leading-[1.75] text-[#aabedb]">
               Opiniones reales de clientes que necesitaban mejorar su presencia digital, ordenar su imagen y comunicar mejor sus servicios.
             </p>
           </div>
 
           <aside className="border-t border-[#a4bce529] pt-5 lg:border-l lg:border-t-0 lg:pb-1 lg:pl-7 lg:pt-0">
             <Rating />
-            <p className="mt-3 max-w-[310px] text-[12px] font-normal leading-[1.85] text-[#a0b1c9]">
+            <p className="mt-3 max-w-[310px] text-[13px] font-normal leading-[1.7] text-[#a0b1c9]">
               <strong className="font-medium text-[#d9e6fa]">Más de 250 proyectos</strong>{" "}
               desarrollados para empresas, comercios y servicios de distintos rubros.
             </p>
@@ -211,8 +213,8 @@ export default function Testimonials() {
           onPointerLeave={() => { hoveringRef.current = false; }}
           onFocusCapture={(event) => { if (!(event.target as HTMLElement).closest("[data-carousel-play]")) setPlaying(false); }}
         >
-          <div className="mb-4 flex items-center justify-between gap-4">
-            <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#9bacc6]">
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#9bacc6]">
               Reseñas destacadas
             </p>
 
@@ -252,7 +254,7 @@ export default function Testimonials() {
                 moveCarousel(event.key === "ArrowRight" ? "next" : "prev");
               }
             }}
-            className="grid auto-cols-[100%] grid-flow-col items-stretch gap-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory rounded-[26px] pb-2 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:auto-cols-[calc((100%-16px)/2)] lg:auto-cols-[calc((100%-32px)/3)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8fbaff]"
+            className="grid auto-cols-[100%] grid-flow-col items-stretch gap-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory rounded-[13px] pb-2 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:auto-cols-[calc((100%-16px)/2)] lg:auto-cols-[calc((100%-32px)/3)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8fbaff]"
           >
             {testimonials.map((item, index) => (
               <div key={item.name} role="group" aria-roledescription="diapositiva" aria-label={`${index + 1} de ${testimonials.length}`} className="min-w-0 snap-start snap-always">
@@ -261,16 +263,16 @@ export default function Testimonials() {
             ))}
           </div>
 
-          <div className="mt-5 flex items-center gap-5 text-[10px] tracking-[0.12em] text-[#93a7c4]">
+          <div className="mt-5 flex items-center gap-5 text-[11px] tracking-[0.12em] text-[#93a7c4]">
             <span className="shrink-0 tabular-nums" aria-live={playing ? "off" : "polite"} aria-atomic="true">
-              <span className="font-medium text-[#e2ebfb]">{String(activeIndex + 1).padStart(2, "0")}</span>
+              <span className="font-medium text-[#e2ebfb]">{activeIndex + 1}{visibleCards > 1 && `–${Math.min(testimonials.length, activeIndex + visibleCards)}`}</span>
               <span className="mx-2 text-[#526783]">/</span>
-              {String(testimonials.length).padStart(2, "0")}
+              {testimonials.length}
             </span>
             <div className="h-px flex-1 overflow-hidden bg-[#a4bce522]" aria-hidden="true">
-              <div className="h-full bg-[#699cff] transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${(1 / testimonials.length + progress * (1 - 1 / testimonials.length)) * 100}%` }} />
+              <div className="h-full bg-[#699cff] transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${(visibleCards + progress * (testimonials.length - visibleCards)) / testimonials.length * 100}%` }} />
             </div>
-            <span className="shrink-0 text-[10px] tracking-normal sm:hidden">Desliza para leer más</span>
+            <span className="shrink-0 text-[11px] tracking-normal sm:hidden">Desliza para leer más</span>
           </div>
         </div>
       </div>

@@ -40,7 +40,7 @@
 
 .header h2 {
   margin: 0;
-  font-size: clamp(31px, 3.1vw, 40px);
+  font-size: var(--font-section-title);
   font-weight: 500;
   line-height: 1.23;
   letter-spacing: -.04em;
@@ -297,7 +297,7 @@
   .section { padding: 40px 0 42px; }
   .container { width: calc(100% - 40px); }
   .header { max-width: 600px; margin-bottom: 20px; }
-  .header h2 { font-size: 33px; }
+  .header h2 { font-size: var(--font-section-title); }
   .flow { display: block; max-width: 560px; }
   .challenges { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(76px, auto); gap: 10px; }
   .challenge { padding: 12px 13px; gap: 11px; font-size: 14px; line-height: 1.45; }
@@ -314,12 +314,12 @@
 }
 
 @media (max-width: 480px) {
-  .header h2 { font-size: 29px; line-height: 1.25; }
-  .eyebrow { font-size: 12px; margin-bottom: 18px; }
+  .header h2 { font-size: var(--font-section-title); line-height: 1.25; }
+  .eyebrow { font-size: 11px; margin-bottom: 18px; }
   .challenges { grid-auto-rows: minmax(76px, auto); }
   .challenge { padding: 11px 10px; gap: 9px; font-size: 14px; }
   .solution { padding: 27px 20px 24px; border-radius: 18px; }
-  .solutionEyebrow { font-size: 9px; margin-bottom: 15px; }
+  .solutionEyebrow { font-size: 11px; margin-bottom: 15px; }
   .solution h3 { font-size: 26px; }
   .solutionText { margin: 16px 0 22px; font-size: 14px; line-height: 1.75; }
   .cta { min-height: 45px; padding-inline: 19px; font-size: 14px; }
@@ -327,7 +327,7 @@
 }
 
 @media (max-width: 360px) {
-  .header h2 { font-size: 26px; }
+  .header h2 { font-size: 25px; }
   .challenge { flex-direction: column; align-items: flex-start; justify-content: center; gap: 9px; padding: 12px; }
   .challenges { grid-auto-rows: minmax(105px, auto); }
 }
