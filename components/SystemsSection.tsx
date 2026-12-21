@@ -84,7 +84,7 @@ export default function SystemsSection() {
       <div className={styles.container}>
         <header data-scroll-reveal className={styles.header}>
           <p className={styles.eyebrow}><span aria-hidden="true" />Software a medida</p>
-          <h2 id="systems-title">¿Tu empresa necesita <em>trabajar más conectada?</em></h2>
+          <h2 id="systems-title">¿Cuántas veces registras <em>el mismo dato?</em></h2>
         </header>
 
         <div ref={diagramRef} className={styles.flow}>
@@ -104,10 +104,10 @@ export default function SystemsSection() {
           <div data-scroll-reveal data-scroll-delay="150" className={styles.solutionWrap}>
             <article className={styles.solution} aria-labelledby="software-solution-title">
               <p className={styles.solutionEyebrow}>Todo en un mismo flujo</p>
-              <h3 id="software-solution-title">Un software.<br /><em>Tu operación conectada.</em></h3>
-              <p className={styles.solutionText}>Unimos la información y simplificamos tus procesos con software hecho para tu empresa.</p>
-              <a href="#contacto" className={styles.cta}>Conversemos de tu software</a>
-              <span className={styles.solutionNote}>A tu medida. Con acompañamiento cercano.</span>
+              <h3 id="software-solution-title">Una sola fuente<br /><em>para todo tu equipo.</em></h3>
+              <p className={styles.solutionText}>Convierte una cotización aprobada en una orden de trabajo y sigue su avance hasta la facturación.</p>
+              <Link href="/contacto?servicio=sistema" className={styles.cta}>Cotizar mi software</Link>
+              <span className={styles.solutionNote}>Partimos por conocer tu proceso actual.</span>
             </article>
           </div>
         </div>

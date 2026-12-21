@@ -1,4 +1,5 @@
 import {
+  ArrowDownIcon,
   ArrowRightIcon,
   ChevronDownIcon,
   CodeXmlIcon,
@@ -41,18 +42,18 @@ export const metadata: Metadata = {
 
 const capabilities = [
   {
-    title: "Operación conectada",
-    text: "Organiza servicios, tareas, responsables y avances en un espacio construido alrededor de tu trabajo.",
+    title: "Responsables y plazos",
+    text: "Asigna cada servicio a una persona y revisa qué está pendiente antes de coordinar la siguiente tarea.",
     Icon: WorkflowIcon,
   },
   {
-    title: "Información a mano",
-    text: "Reúne antecedentes, documentos e historial para que cada área encuentre lo que necesita.",
+    title: "Historial por cliente",
+    text: "Encuentra la cotización, la orden de trabajo y sus documentos sin buscar en correos o carpetas distintas.",
     Icon: FoldersIcon,
   },
   {
-    title: "Procesos que avanzan",
-    text: "Automatiza pasos repetitivos y evalúa conexiones con las herramientas que tu empresa utiliza.",
+    title: "Menos tareas manuales",
+    text: "Automatiza confirmaciones y evalúa qué herramientas puedes conectar para evitar el doble registro.",
     Icon: ZapIcon,
   },
 ];
@@ -133,23 +134,28 @@ export default function SoftwarePage() {
         <RevealGroup className={styles.heroCopy}>
           <p data-scroll-reveal className={styles.eyebrow}><span className={styles.statusDot} /> SOFTWARE A MEDIDA · VIALOOP</p>
           <h1 data-scroll-reveal data-scroll-delay="60" id="software-title">Software que se adapta<br /><em>a tu forma de trabajar.</em></h1>
-          <p data-scroll-reveal data-scroll-delay="120" className={styles.heroLead}>Conecta reservas, cotizaciones y órdenes de trabajo en un sistema diseñado para tu equipo, en computador y celular.</p>
+          <p data-scroll-reveal data-scroll-delay="120" className={styles.heroLead}>Reúne cotizaciones, reservas y órdenes de trabajo en un solo sistema. Tu equipo puede ver qué falta y quién está a cargo, desde el computador o el celular.</p>
           <div data-scroll-reveal data-scroll-delay="180" className={styles.actions}>
-            <a href="/software-a-medida#contacto" className={styles.primary}>Conversemos de tu software</a>
-            <a href="/software-a-medida#soluciones" className={styles.secondary}>Conoce nuestros proyectos</a>
+            <a href="/software-a-medida#contacto" className={styles.primary}>Cotizar mi software <ArrowRightIcon size={15} aria-hidden="true" /></a>
+            <a href="/software-a-medida#soluciones" className={styles.secondary}>Ver proyectos <ArrowDownIcon size={15} aria-hidden="true" /></a>
           </div>
           <p data-scroll-reveal data-scroll-delay="220" className={styles.heroNote}>¿Creaste tu sistema con IA? <a href="#seguridad">Conoce nuestra revisión de seguridad</a></p>
         </RevealGroup>
-        <Reveal delay={200}><div className={styles.heroStrip} aria-label="Áreas de desarrollo">
-          <span>Gestión de procesos</span><span>Automatización</span><span>Reservas y pagos</span><a href="/software-a-medida#integraciones">Integraciones</a>
-        </div></Reveal>
+        <Reveal delay={200}>
+          <nav className={styles.heroStrip} aria-label="Áreas de desarrollo">
+            <a href="#como-ayudamos">Gestión de procesos</a>
+            <a href="#explora">Automatización</a>
+            <a href="#martin-atacama-transfers">Reservas y pagos</a>
+            <a href="/software-a-medida#integraciones">Integraciones</a>
+          </nav>
+        </Reveal>
       </div>
     </section>
 
     <section className={styles.softwareClients} aria-labelledby="software-clients-title">
       <div className={styles.container}>
         <LandingReveal className={styles.clientsInner}>
-          <div className={styles.clientsIntro}><p>CONFIARON EN VIALOOP</p><h2 id="software-clients-title">Empresas con su propia forma de trabajar.</h2></div>
+          <div className={styles.clientsIntro}><p>CONFIARON EN VIALOOP</p><h2 id="software-clients-title">Elige una empresa para ver su proyecto.</h2></div>
           <div className={styles.clientLogos}>
             {softwareProjects.map(project => <a key={project.id} href={`#${project.id}`} className={styles.clientLogo} aria-label={`Conocer el software de ${project.name}`}>
               <Image src={project.logo} alt={project.name} width={project.logoWidth} height={project.logoHeight} />
@@ -164,7 +170,7 @@ export default function SoftwarePage() {
       <div className={styles.container}>
         <LandingReveal className={styles.sectionHeading}>
           <div><p className={styles.eyebrow}>SOFTWARE PENSADO PARA TU EMPRESA</p><h2 id="capabilities-title">Tu operación tiene su propia lógica.<br /><em>Tu software también.</em></h2></div>
-          <p>Cada empresa trabaja distinto. Por eso comenzamos entendiendo lo que haces, para construir una herramienta que acompañe a tu equipo y evolucione contigo.</p>
+          <p>Antes de diseñar el sistema, seguimos el recorrido de una solicitud real: quién la recibe, qué datos necesita y cómo se entrega el trabajo.</p>
         </LandingReveal>
         <div className={styles.capabilities}>
           {capabilities.map((item, index) => <LandingReveal key={item.title} delay={index * 80}>
@@ -216,27 +222,37 @@ export default function SoftwarePage() {
     <section id="soluciones" className={styles.section + " " + styles.projectsSection} aria-labelledby="projects-title">
       <div className={styles.container}>
         <LandingReveal className={styles.sectionHeading}>
-          <div><p className={styles.eyebrow}>PROYECTOS A MEDIDA</p><h2 id="projects-title">Distintas necesidades.<br /><em>Soluciones propias.</em></h2></div>
-          <p>Gestión de servicios, reservas en línea y cotizaciones conectadas al catálogo: cada proyecto nace de una forma particular de trabajar.</p>
+          <div><p className={styles.eyebrow}>PORTAFOLIO DE SOFTWARE</p><h2 id="projects-title">Sistemas a medida<br /><em>para empresas reales.</em></h2></div>
+          <p>Desde el historial de un equipo de calibración hasta el pago de un traslado. Explora las pantallas y funciones que desarrollamos para cada empresa.</p>
         </LandingReveal>
         <p className={styles.swipeHint}>Desliza para conocer los proyectos</p>
-        <div className={styles.caseGrid} aria-label="Proyectos de software">
+        <div className={styles.caseGrid} role="region" aria-label="Proyectos de software">
           {softwareProjects.map((project, index) => <LandingReveal key={project.id} delay={index * 80} className={styles.caseWrap}>
             <article id={project.id} className={styles.case} aria-labelledby={project.id + "-title"}>
-              <ProjectPreview variant={project.variant} />
+              <div className={styles.caseVisual}>
+                <ProjectPreview variant={project.variant} />
+              </div>
               <div className={styles.caseBody}>
                 <p className={styles.caseCategory}>{project.category}</p>
                 <h3 id={project.id + "-title"}>{project.name}</h3>
                 <p className={styles.caseTitle}>{project.title}</p>
                 <p className={styles.caseText}>{project.focus}</p>
                 <ul className={styles.tags}>{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
-              </div>
-              <details className={styles.caseDetails}>
-                <summary>Conocer el proyecto <span className={styles.plus} aria-hidden="true" /></summary>
-                <div><p>{project.description}</p><ul>{project.capabilities.map(capability => <li key={capability}>{capability}</li>)}</ul>
-                  {project.website && <a href={project.website} target="_blank" rel="noopener noreferrer">Visitar sitio web <ArrowRightIcon aria-hidden="true" size={14} /></a>}
+                <details className={styles.caseDetails}>
+                  <summary>
+                    <span>Funciones del sistema<span className="sr-only"> de {project.name}</span></span>
+                    <span className={styles.plus} aria-hidden="true" />
+                  </summary>
+                  <div>
+                    <p>{project.description}</p>
+                    <ul>{project.capabilities.map(capability => <li key={capability}>{capability}</li>)}</ul>
+                  </div>
+                </details>
+                <div className={styles.caseActions}>
+                  <a href="#contacto">Cotizar un sistema similar <ArrowRightIcon aria-hidden="true" size={14} /></a>
+                  {project.website && <a href={project.website} aria-label={`Visitar el sitio de ${project.name} (abre en otra pestaña)`} target="_blank" rel="noopener noreferrer">Visitar sitio web <ArrowRightIcon aria-hidden="true" size={14} /></a>}
                 </div>
-              </details>
+              </div>
             </article>
           </LandingReveal>)}
         </div>
@@ -246,10 +262,10 @@ export default function SoftwarePage() {
     <section className={styles.section + " " + styles.ownSection} aria-labelledby="own-software-title">
       <div className={styles.container + " " + styles.ownLayout}>
         <LandingReveal className={styles.ownCopy}>
-          <p className={styles.eyebrow}>HECHO Y UTILIZADO POR VIALOOP</p>
+          <p className={styles.eyebrow}>DENTRO DE VIALOOP</p>
           <h2 id="own-software-title">También trabajamos con<br /><em>nuestro propio software.</em></h2>
           <p>Desarrollamos una herramienta para organizar nuestra gestión, hacer seguimiento a proyectos y atender las solicitudes de nuestros clientes.</p>
-          <p>Conocemos de cerca el valor de tener la información y el trabajo del equipo conectados en un mismo lugar.</p>
+          <p>Cuando un cliente nos escribe, podemos consultar en qué etapa está su proyecto y qué solicitudes quedan por resolver.</p>
           <div className={styles.ownTags}><span>Clientes y proyectos</span><span>Seguimiento</span><span>Soporte</span></div>
         </LandingReveal>
         <LandingReveal motion="focus" delay={100} className={styles.ownVisual}><ProjectPreview variant="vialoop" /><p>Nuestro software, en computador y celular.</p></LandingReveal>
@@ -259,8 +275,8 @@ export default function SoftwarePage() {
     <section id="explora" className={styles.section + " " + styles.exploreSection} aria-labelledby="explore-title">
       <div className={styles.container}>
         <LandingReveal className={styles.sectionHeading}>
-          <div><p className={styles.eyebrow}>UNA IDEA EN MOVIMIENTO</p><h2 id="explore-title">Mira cómo podría<br /><em>conectarse tu trabajo.</em></h2></div>
-          <p>Elige un proceso y explora cómo una herramienta a medida puede relacionar la información que tu equipo utiliza cada día.</p>
+          <div><p className={styles.eyebrow}>EJEMPLO INTERACTIVO</p><h2 id="explore-title">Mira cómo podría<br /><em>conectarse tu trabajo.</em></h2></div>
+          <p>Elige un proceso y alterna entre «Sin conectar» y «Con software» para comparar cómo circula la información en cada caso.</p>
         </LandingReveal>
         <LandingReveal motion="focus" delay={100}><ConnectionStudio /></LandingReveal>
       </div>

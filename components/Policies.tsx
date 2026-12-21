@@ -22,18 +22,17 @@ const policies = [
     content: <p>Los plazos para revisar avances y entregar observaciones se acuerdan en la propuesta o calendario del proyecto. Las observaciones deben enviarse de forma consolidada para mantener la continuidad del trabajo.</p>,
   },
   {
-    title: "4. Suspensión y Reintegro del Proyecto",
+    title: "4. Suspensión y reactivación del proyecto",
     content: (
       <>
         <p>
-          Si el cliente no envía material o feedback en <strong>72 horas</strong>{" "}
-          sin justificación, se considera <strong>abandono</strong> del
-          proyecto.
+          Si Vialoop solicita información, materiales, observaciones o una aprobación
+          necesaria para avanzar y el cliente no responde en un plazo de{" "}
+          <strong>10 días hábiles</strong> desde la solicitud, el proyecto queda suspendido.
         </p>
         <p>
-          Para retomar, se debe abonar un{" "}
-          <strong>25% adicional del saldo pendiente</strong> como condición de
-          reactivación.
+          Para reactivar el proyecto, el cliente debe abonar un{" "}
+          <strong>25&nbsp;% adicional del saldo pendiente</strong>.
         </p>
       </>
     ),
@@ -78,8 +77,8 @@ const policies = [
     ),
   },
   {
-    title: "9. Hosting y Dominios",
-    content: <p>La capacidad de hosting, las cuentas de correo, el dominio y los períodos de contratación o renovación se especifican en cada propuesta. Su inclusión no es automática y depende del servicio acordado con el cliente.</p>,
+    title: "9. Hosting y dominio",
+    content: <p>Todos los sitios web que desarrolla Vialoop incluyen <strong>hosting y dominio</strong>. La propuesta de cada proyecto detalla la vigencia de estos servicios, las condiciones de renovación y, cuando corresponda, las cuentas de correo corporativo.</p>,
   },
   {
     title: "10. Licencias de Software",
@@ -116,7 +115,7 @@ const policies = [
     content: (
       <p>
         <strong>No se realizan devoluciones</strong> en ninguno de nuestros
-        productos o servicio.
+        productos o servicios.
       </p>
     ),
   },

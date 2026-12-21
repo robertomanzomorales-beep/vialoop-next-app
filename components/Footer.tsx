@@ -1,192 +1,81 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, ArrowUp, Instagram } from "lucide-react";
 import CookieSettingsButton from "@/components/privacy/CookieSettingsButton";
+import { webProjects } from "@/lib/web-design-projects";
+import { RevealGroup } from "./Reveal";
 import styles from "./Footer.module.css";
-import Reveal from "./Reveal";
+
+const services = [
+  ["Diseño web", "/diseno-web"],
+  ["Software a medida", "/software-a-medida"],
+  ["Seguridad de software", "/software-a-medida#seguridad"],
+  ["Hosting y dominio", "/hosting"],
+];
+const studio = [
+  ["Software en acción", "/software-a-medida#soluciones"],
+  ["Clientes", "/#clientes"],
+  ["Testimonios", "/#testimonios"],
+  ["Preguntas frecuentes", "/faq"],
+];
+const policies = [
+  ["Condiciones de servicio", "/politicasdeuso"],
+  ["Privacidad", "/politicasprivacidad"],
+  ["Cookies", "/politicadecookies"],
+  ["Ejercer derechos", "/solicitud-datos"],
+];
+
+function Signature() {
+  return <svg className={styles.signature} viewBox="0 0 720 320" fill="none" aria-hidden="true">
+    {Array.from({ length: 16 }, (_, i) => (
+      <path key={i} stroke="currentColor" strokeWidth=".85"
+        d={`M-12 ${280 - 5*i} C150 ${296 - 5*i} 325 ${38 + 7*i} 454 ${38 + 5*i} C650 ${38 - 3*i} 614 ${278 - 3*i} 464 ${278 - 4*i} C316 ${278 + i} 258 ${72 - 4*i} 135 ${72 - 2*i} C-10 ${72 - 2*i} -36 ${309 + 2*i} 196 ${310 + 3*i} S536 ${100 + 7*i} 745 ${204 - 6*i}`} />
+    ))}
+  </svg>;
+}
 
 export default function Footer() {
   return (
-    <footer
-      id="footer"
-      role="contentinfo"
-      aria-label="Pie de página Vialoop"
-      className={styles.footer}
-    >
+    <footer id="footer" aria-label="Pie de página Vialoop" className={styles.footer}>
       <div className={styles.container}>
-        <Reveal className={styles.mainGrid}>
-          <div className={styles.brandColumn}>
-            <Image
-              src="/logo-blanco-vialoop.webp"
-              alt="Vialoop Studio SpA"
-              width={512}
-              height={512}
-              className={styles.logo}
-              sizes="112px"
-            />
-
-            <p className={styles.description}>
-              Diseño web y software a medida para empresas,
-              negocios y profesionales. Conectamos la presencia digital
-              con las herramientas que necesita cada operación.
-            </p>
-
-            <p className={styles.coverage}>
-              Desde Calama y Antofagasta, con atención remota
-              para empresas de todo Chile.
-            </p>
-
-            <p className={styles.companyData}>
-              Vialoop Studio SpA
-            </p>
+        <RevealGroup className={styles.grid}>
+          <div className={styles.brand} data-scroll-reveal>
+            <Link href="/" aria-label="Vialoop, ir al inicio">
+              <Image src="/via loop - Diseño Web y Marketing Digital.webp" alt="Vialoop" width={420} height={84} sizes="194px" />
+            </Link>
+            <p>Diseño web y software a medida.<br />Desde Calama y Antofagasta para todo Chile.</p>
+            <Signature />
           </div>
 
-          <div className={styles.contactColumn}>
-            <p className={styles.columnTitle}>Contacto</p>
-
-            <ul className={styles.contactList}>
-              <li className={styles.contactItem}>
-                <div className={styles.contactIconBox}>
-                  <Image
-                    src="/icono-correo.webp"
-                    alt=""
-                    width={24}
-                    height={24}
-                    aria-hidden="true"
-                    className={styles.contactIcon}
-                  />
-                </div>
-
-                <div className={styles.contactContent}>
-                  <span className={styles.contactLabel}>
-                    Email
-                  </span>
-
-                  <a
-                    href="mailto:dloayza@vialoop.cl"
-                    className={styles.contactLink}
-                  >
-                    dloayza@vialoop.cl
-                  </a>
-                </div>
-              </li>
-
-              <li className={styles.contactItem}>
-                <div className={styles.contactIconBox}>
-                  <Image
-                    src="/icono-telefono.webp"
-                    alt=""
-                    width={24}
-                    height={24}
-                    aria-hidden="true"
-                    className={styles.contactIcon}
-                  />
-                </div>
-
-                <div className={styles.contactContent}>
-                  <span className={styles.contactLabel}>
-                    Teléfono y WhatsApp
-                  </span>
-
-                  <a
-                    href="tel:+56974330586"
-                    className={styles.contactLink}
-                  >
-                    +56 9 7433 0586
-                  </a>
-                </div>
-              </li>
-            </ul>
-
-            <Link
-              href="/contacto"
-              className={styles.scheduleButton}
-            >
-              Agendar revisión
-            </Link>
-          </div>
-
-          <div className={styles.socialColumn}>
-            <p className={styles.columnTitle}>Conectemos</p>
-
-            <a
-              href="https://www.instagram.com/vialoop.cl/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Visitar Instagram de Vialoop"
-              className={styles.instagramButton}
-            >
-              <Image
-                src="/logo-instagram.webp"
-                alt=""
-                width={24}
-                height={24}
-                aria-hidden="true"
-                className={styles.instagramIcon}
-              />
-            </a>
-
-            <nav className={styles.serviceLinks} aria-label="Servicios de Vialoop">
-              <Link href="/diseno-web">Diseño web</Link>
-              <Link href="/software-a-medida">Software a medida</Link>
-              <Link href="/software-a-medida#seguridad">Seguridad de software</Link>
-              <Link href="/contacto">Cuéntanos tu proyecto</Link>
-            </nav>
-            <p className={styles.socialText}>
-              Conoce nuestros proyectos, novedades y
-              contenido para empresas.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className={styles.bottomBar}>
-          <p className={styles.copyright}>
-            © 2026 Vialoop Studio SpA · Diseño web y
-            software a medida.
-          </p>
-
-          <nav
-            className={styles.legalLinks}
-            aria-label="Información legal y privacidad"
-          >
-            <Link
-              href="/politicasdeuso"
-              className={styles.legalLink}
-            >
-              Condiciones de servicio
-            </Link>
-
-            <Link
-              href="/politicasprivacidad"
-              className={styles.legalLink}
-            >
-              Política de Privacidad
-            </Link>
-
-            <Link
-              href="/politicadecookies"
-              className={styles.legalLink}
-            >
-              Política de Cookies
-            </Link>
-
-            <Link
-              href="/solicitud-datos"
-              className={styles.legalLink}
-            >
-              Ejercer derechos
-            </Link>
-
-            <CookieSettingsButton
-              className={styles.legalButton}
-            />
-
-            <p className={styles.credit}>
-              Diseñado y potenciado por{" "}
-              <span className={styles.creditBrand}>
-                Vialoop.cl
-              </span>
-            </p>
+          <nav aria-label="Servicios de Vialoop" data-scroll-reveal data-scroll-delay="60">
+            <h2>Servicios</h2>
+            {services.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
           </nav>
+
+          <nav aria-label="Proyectos y clientes" data-scroll-reveal data-scroll-delay="90">
+            <h2>Portafolio</h2>
+            <a href="/diseno-web#portafolio-completo">{webProjects.length} sitios web</a>
+            {studio.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+          </nav>
+
+          <div data-scroll-reveal data-scroll-delay="120" className={styles.contact}>
+            <h2>Contacto</h2>
+            <a href="mailto:dloayza@vialoop.cl">dloayza@vialoop.cl</a>
+            <a href="tel:+56974330586">+56 9 7433 0586</a>
+            <a className={styles.instagram} href="https://www.instagram.com/vialoop.cl/" target="_blank" rel="noopener noreferrer">
+              <Instagram size={15} aria-hidden="true" /> Instagram
+            </a>
+            <Link className={styles.cta} href="/contacto">Cotizar proyecto <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
+        </RevealGroup>
+
+        <div className={styles.bottom}>
+          <p>© 2026 Vialoop Studio SpA</p>
+          <nav className={styles.legal} aria-label="Información legal y privacidad">
+            {policies.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
+            <CookieSettingsButton />
+          </nav>
+          <a className={styles.top} href="#main-content">Volver arriba <ArrowUp size={15} aria-hidden="true" /></a>
         </div>
       </div>
     </footer>

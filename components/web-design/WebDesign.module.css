@@ -9,6 +9,7 @@
 .page em{font-weight:450;color:#9dbdf8;font-style:italic}
 .hero h1 em{display:block;text-wrap:balance;margin-top:5px}
 .heroLead{font-size:16px;color:#b3c4dd;line-height:1.85;max-width:610px;margin:24px auto 0;text-wrap:pretty}
+.heroLead strong{display:block;font-size:14px;color:#c4dafe;font-weight:520;letter-spacing:.002em;margin-top:9px}
 .actions{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px}
 .primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;font-size:14px;line-height:1.5;font-weight:500;text-decoration:none;transition:background .25s,transform .25s,color .25s,border-color .25s}
 .primary{padding:13px 23px;min-height:47px;border-radius:7px;background:var(--action-background);border:1px solid var(--action-border);color:#fff;box-shadow:var(--action-shadow);transition:background .25s,transform .25s,border-color .25s,box-shadow .25s}

@@ -18,7 +18,7 @@ import styles from "./Services.module.css";
 const services = [
   {
     title: "Diseño web",
-    text: "Sitios rápidos y claros, diseñados para mostrar lo que haces y facilitar el contacto.",
+    text: "Presenta tus servicios y recibe solicitudes de cotización desde tu web. Incluye hosting y dominio.",
     href: "/diseno-web",
     link: "Ver sitios web",
     Icon: PanelsTopLeftIcon,
@@ -32,28 +32,28 @@ const services = [
   },
   {
     title: "Software a medida",
-    text: "Centraliza cotizaciones, reservas y órdenes de trabajo en una herramienta para tu equipo.",
+    text: "Gestiona cotizaciones, reservas y órdenes de trabajo desde un solo sistema, con permisos para cada rol.",
     href: "/software-a-medida",
-    link: "Explorar el software",
+    link: "Ver soluciones de software",
     Icon: LayersIcon,
     preview: {
       src: "/software/capturas/gm-escritorio.webp",
       alt: "Panel del software de GM Especialistas, con recepción de equipos, órdenes y gestión del laboratorio",
-      caption: "GM Especialistas · Software a medida",
+      caption: "GM Especialistas · Gestión de laboratorio",
       mobile: "/software/capturas/gm-movil.webp",
       mobileAlt: "Software de GM Especialistas en celular, con su navegación de operaciones y gestión comercial",
     },
   },
   {
     title: "Google y visibilidad",
-    text: "SEO, presencia local y campañas para que tus clientes encuentren tus servicios.",
+    text: "Haz que te encuentren cuando busquen tus servicios en Google o en el mapa de tu ciudad.",
     href: "/contacto?servicio=google",
     link: "Mejorar mi visibilidad",
     Icon: ChartNoAxesColumnIncreasingIcon,
   },
   {
     title: "Material comercial",
-    text: "Brochures y presentaciones que comunican tu propuesta con claridad y coherencia.",
+    text: "Presenta tus servicios, equipos y experiencia en un brochure que puedas enviar a tus próximos clientes.",
     href: "/contacto?servicio=material",
     link: "Preparar mi material",
     Icon: PresentationIcon,
@@ -70,9 +70,9 @@ export default function Services() {
         <header className={styles.header}>
           <div data-scroll-reveal>
             <p className={styles.eyebrow}><span aria-hidden="true" />Cómo te ayudamos</p>
-            <h2 id="servicios-title" className={styles.heading}>Soluciones digitales,{" "}<em>a tu medida.</em></h2>
+            <h2 id="servicios-title" className={styles.heading}>Una web para vender.{" "}<em>Software para operar.</em></h2>
           </div>
-          <p data-scroll-reveal data-scroll-delay="90" className={styles.introText}>Diseño web, software y comunicación para conectar tu negocio con sus clientes y simplificar el trabajo diario.</p>
+          <p data-scroll-reveal data-scroll-delay="90" className={styles.introText}>Desde la primera consulta hasta la entrega de un pedido, diseñamos las herramientas que usan tus clientes y tu equipo.</p>
         </header>
 
         <div className={styles.cardsGrid}>
@@ -103,7 +103,7 @@ export default function Services() {
           <LockKeyholeIcon size={20} aria-hidden="true" />
           <div>
             <h3 id="home-security-title">¿Creaste tu software con IA? <em>Revisemos su seguridad.</em></h3>
-            <p>Descubre qué revisar en el código y los accesos para proteger los datos de tus clientes.</p>
+            <p>Revisamos permisos, datos y registros de actividad para detectar riesgos y preparar tu sistema para una auditoría.</p>
           </div>
           <Link href="/software-a-medida#seguridad">Ver qué revisamos <ArrowRightIcon size={16} aria-hidden="true" /></Link>
         </article>

@@ -8,12 +8,12 @@ const faqs = [
   },
   {
     question: "¿Cómo puedo solicitar una propuesta?",
-    answer: "En el formulario de contacto puede seleccionar los servicios y describir su proyecto. Recibirá un resumen de su solicitud y el área comercial revisará los antecedentes para preparar una propuesta personalizada.",
+    answer: "Cuéntanos en el formulario de contacto qué necesitas y cómo trabajas hoy. Con esos antecedentes te enviaremos una propuesta con el alcance, el precio y los plazos del proyecto.",
   },
   {
     question: "¿Cuánto demoran en entregar una página web?",
     answer:
-      "El plazo habitual es de 10 a 15 días hábiles. El tiempo final depende del tipo de sitio, la cantidad de secciones y la rapidez en la entrega de contenidos y feedback.",
+      "El plazo habitual es de 10 a 15 días hábiles. El tiempo final depende del tipo de sitio, la cantidad de secciones y la rapidez en la entrega de contenidos y observaciones.",
   },
   {
     question: "¿Cómo son los pagos?",
@@ -26,9 +26,9 @@ const faqs = [
       "Necesitamos tu logo, información de la empresa, servicios, textos, fotografías, datos de contacto y referencias visuales si las tienes.",
   },
   {
-    question: "¿Puedo contratar hosting y dominio?",
+    question: "¿Mi sitio web incluye hosting y dominio?",
     answer:
-      "Podemos incluir hosting, dominio y correo corporativo cuando el proyecto lo requiera. La capacidad, el período y las condiciones de renovación se detallan en la propuesta.",
+      "Sí. Todos nuestros sitios web incluyen hosting y dominio. La propuesta indica la vigencia y las condiciones de renovación. Si ya tienes un dominio, coordinamos contigo su configuración.",
   },
   {
     question: "¿En qué tecnología desarrollan las páginas web?",

@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight, ChevronDown, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -22,7 +23,35 @@ function Brand() {
   return <Image src="/via loop - Diseño Web y Marketing Digital.webp" alt="Vialoop" width={360} height={72} loading="eager" className={styles.logo} />;
 }
 
-export default function MainMenu() {
+type MenuProps = { siteCount: number; softwareCount: number; featuredSite: string };
+
+export default function MainMenu({ siteCount, softwareCount, featuredSite }: MenuProps) {
+  const [portfolioOpen, setPortfolioOpen] = useState(false);
+  const portfolioRef = useRef<HTMLDivElement>(null);
+  const portfolioButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!portfolioOpen) return;
+    function closeOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !portfolioRef.current?.contains(event.target)) setPortfolioOpen(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setPortfolioOpen(false);
+        portfolioButton.current?.focus({ preventScroll: true });
+      }
+    }
+    function dismiss() { setPortfolioOpen(false); }
+    window.addEventListener("pointerdown", closeOutside);
+    window.addEventListener("keydown", escape);
+    window.addEventListener("popstate", dismiss);
+    window.addEventListener("resize", dismiss);
+    return () => {
+      window.removeEventListener("pointerdown", closeOutside);
+      window.removeEventListener("keydown", escape);
+      window.removeEventListener("popstate", dismiss);
+      window.removeEventListener("resize", dismiss);
+    };
+  }, [portfolioOpen]);
   const router = useRouter();
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState("");
@@ -191,6 +220,11 @@ export default function MainMenu() {
   const isActive = (href: string) => href === activeHref;
 
   function navigateTo(href: string) {
+    if (pathname === "/diseno-web" && href === "/diseno-web#portafolio-completo") {
+      if (window.location.hash !== "#portafolio-completo") window.location.assign("#portafolio-completo");
+      else document.getElementById("portafolio-completo")?.scrollIntoView();
+      return;
+    }
     const target = href === "/" ? "inicio" : href === "/#servicios" ? "servicios" : href === "/#clientes" ? "clientes" : href === "/#testimonios" ? "testimonios" : null;
     if (target) {
       setActiveSection(target !== "inicio" ? `#${target}` : "");
@@ -211,6 +245,7 @@ export default function MainMenu() {
   }
 
   function followLink(event: { preventDefault: () => void }, href: string) {
+    setPortfolioOpen(false);
     // A Next.js navigation between anchors on the same page can skip hashchange.
     if (pathname === "/software-a-medida" && href.split("#")[0] === pathname) {
       setActiveSection(href.slice(pathname.length));
@@ -228,17 +263,76 @@ export default function MainMenu() {
     }
   }
 
+  const showcases = [
+    { href: "/diseno-web#portafolio-completo", title: "Sitios web", hint: `Ver los ${siteCount} sitios`, image: featuredSite },
+    { href: "/software-a-medida#soluciones", title: "Software a medida", hint: `Ver los ${softwareCount} proyectos`, image: "/software/capturas/gm-escritorio.webp" },
+  ];
+  const references = navigation.filter(({ href }) => href === "/#clientes" || href === "/#testimonios");
+  const mainLinks = navigation.filter(item => !references.includes(item) && item.href !== "/contacto");
+  const workActive = references.some(item => isActive(item.href)) || activeSection === "#portafolio-completo" || activeSection === "#soluciones";
+  const service = pathname === "/diseno-web" ? "web"
+    : pathname === "/hosting" ? "hosting"
+    : pathname === "/software-a-medida" ? (activeSection === "#seguridad" ? "seguridad" : "sistema")
+    : "";
+  const quoteHref = pathname === "/contacto" ? "#contacto-vialoop"
+    : service ? `/contacto?servicio=${service}` : "/contacto";
+
+  const quote = (mobile = false) => (
+    <Link href={quoteHref} onNavigate={event => followLink(event, quoteHref)}
+      className={styles.quote} aria-current={isActive("/contacto") ? "page" : undefined}>
+      <span>Cotizar<span className={!mobile ? styles.longLabel : undefined}> proyecto</span></span>
+      <ArrowRight size={16} aria-hidden="true" />
+    </Link>
+  );
+
+  function showcaseLinks(mobile = false) {
+    return <>
+      <div className={styles.showcases}>
+        {showcases.map(item => {
+          const content = <>
+            <span className={styles.preview}><Image src={item.image} alt="" fill sizes="90px" /></span>
+            <span className={styles.projectLabel}>{item.title}<small>{item.hint}</small></span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </>;
+          // The gallery listens for a native hashchange, including on the design page itself.
+          return !mobile && pathname === "/diseno-web" && item.href.startsWith("/diseno-web#")
+            ? <a key={item.href} href="#portafolio-completo" onClick={() => setPortfolioOpen(false)}>{content}</a>
+            : <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)}>{content}</Link>;
+        })}
+      </div>
+      <div className={styles.references}>
+        {references.map(item => <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "location" : undefined}
+          onNavigate={event => followLink(event, item.href)}>{item.label}<ArrowRight size={14} aria-hidden="true" /></Link>)}
+      </div>
+    </>;
+  }
+
   return <>
     <span ref={sentinelRef} className={styles.scrollSentinel} aria-hidden="true" />
     <header ref={headerRef} className={styles.header}>
       <div className={styles.bar}>
         <Link href="/" aria-label="Ir al inicio de Vialoop" className={styles.brand} onNavigate={event => followLink(event, "/")}><Brand /></Link>
         <nav aria-label="Navegación principal" className={styles.desktopNav}>
-          <div className={styles.desktopLinks}>
-            {navigation.map(item => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)} className={`${styles.navLink} ${isActive(item.href) ? styles.active : ""}`} aria-current={isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>{item.label}</Link>)}
+          {mainLinks.map(item => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)}
+            className={styles.navLink} aria-current={!workActive && isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>{item.label}</Link>)}
+          <div ref={portfolioRef} className={styles.portfolio}
+            onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPortfolioOpen(false); }}>
+            <button ref={portfolioButton} type="button" aria-expanded={portfolioOpen} aria-controls="portfolio-nav"
+              className={styles.navLink} data-active={workActive || undefined} onClick={() => setPortfolioOpen(open => !open)}>
+              Portafolio <ChevronDown size={14} aria-hidden="true" />
+            </button>
+            <div id="portfolio-nav" className={styles.popover} hidden={!portfolioOpen}>
+              {showcaseLinks()}
+            </div>
           </div>
         </nav>
-        <button ref={toggleRef} type="button" className={styles.toggle} aria-label="Abrir menú" aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => { restoreFocus.current = true; setClosing(false); setMobileOpen(true); }}><span className={styles.toggleLabel} aria-hidden="true">Menú</span><span className={styles.toggleGlyph} aria-hidden="true"><i /><i /></span></button>
+        <div className={styles.actions}>
+          {quote()}
+          <button ref={toggleRef} type="button" className={styles.toggle} aria-label="Abrir menú" aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation" onClick={() => { restoreFocus.current = true; setClosing(false); setMobileOpen(true); }}>
+            <span className={styles.menuLabel}>Menú</span><span className={styles.toggleGlyph} aria-hidden="true"><i /><i /></span>
+          </button>
+        </div>
       </div>
     </header>
     <dialog ref={dialogRef} id="mobile-navigation" aria-label="Menú de navegación" className={styles.dialog} data-closing={closing || undefined}
@@ -250,13 +344,26 @@ export default function MainMenu() {
         if (href) navigateTo(href);
         else if (restoreFocus.current) toggleRef.current?.focus({ preventScroll: true });
       }}>
-      <div className={styles.mobileTop}><Link href="/" aria-label="Ir al inicio de Vialoop" onNavigate={event => followLink(event, "/")}><Brand /></Link><button ref={closeRef} type="button" aria-label="Cerrar menú" onClick={requestClose} className={styles.close}><span aria-hidden="true">Cerrar</span><span className={styles.closeGlyph} aria-hidden="true"><i /><i /></span></button></div>
+      <div className={styles.mobileTop}>
+        <Link href="/" aria-label="Ir al inicio de Vialoop" onNavigate={event => followLink(event, "/")}><Brand /></Link>
+        <button ref={closeRef} type="button" aria-label="Cerrar menú" onClick={requestClose} className={styles.close}>
+          Cerrar <X size={18} aria-hidden="true" />
+        </button>
+      </div>
       <div className={styles.mobilePanel}>
-        <p className={styles.menuEyebrow}>VIALOOP <span aria-hidden="true" /> DISEÑO Y TECNOLOGÍA</p>
         <nav aria-label="Menú móvil" className={styles.mobileNav}>
-          {navigation.map((item, index) => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)} className={isActive(item.href) ? styles.mobileActive : ""} style={{ "--link-index": index } as CSSProperties} aria-current={isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}><span className={styles.linkMask}><span className={styles.linkText}>{item.label}</span></span><span className={styles.currentMark} aria-hidden="true" /></Link>)}
+          {mainLinks.map((item, index) => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)}
+            className={styles.mobileLink} style={{ "--link-index": index } as CSSProperties}
+            aria-current={!workActive && isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>
+            <span>{item.label}</span>
+          </Link>)}
+          <p className={styles.menuEyebrow}>Portafolio</p>
+          {showcaseLinks(true)}
         </nav>
-        <div className={styles.mobileBottom}><p>Conversemos de lo que viene.</p><a href="mailto:dloayza@vialoop.cl">dloayza@vialoop.cl</a><span>Desde Calama, para todo Chile.</span></div>
+        <div className={styles.mobileBottom}>
+          {quote(true)}
+          <a href="mailto:dloayza@vialoop.cl">dloayza@vialoop.cl</a>
+        </div>
       </div>
     </dialog>
   </>;
