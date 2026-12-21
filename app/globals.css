@@ -105,7 +105,9 @@ h1, h2, h3 { text-wrap: pretty; }
 @media (max-width: 700px) {
   :root { --section-space: 46px; --entrance-duration: 630ms; --delay-limit: 95ms; }
   #inicio { --delay-limit: 240ms; --entrance-distance: 8px; }
-  [data-landing-reveal] { --entrance-x: 0px; --entrance-y: 15px; }
+  [data-landing-reveal] { --entrance-x: 0px; --entrance-y: 17px; }
+  [data-landing-reveal="left"] { --entrance-x:-16px; --entrance-y:8px; }
+  [data-landing-reveal="right"] { --entrance-x:16px; --entrance-y:8px; }
 }
 @media (max-width: 680px) {
   :root { --header-height: 70px; --font-page-title: clamp(29px, 7.8vw, 34px); --font-section-title: clamp(25px, 6.7vw, 29px); --entrance-distance: 15px; }
@@ -243,4 +245,23 @@ h1, h2, h3 { text-wrap: pretty; }
 @keyframes via-review {
   from { opacity:0; translate:0 18px; }
   to { opacity:1; translate:0; }
+}
+
+/* These headings already have an emphasized second phrase. Let it follow
+   the first one, without splitting words or animating individual letters. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  [data-scroll-state="entering"]:has(> :is(#testimonios-title,#administracion-web,#web-stories-title),
+    > div > :is(#projects-title,#method-title)) {
+    --entrance-duration:1.05s;
+    --entrance-y:18px;
+  }
+  [data-scroll-state="entering"] :is(#testimonios-title,#administracion-web,#web-stories-title,#projects-title,#method-title) em {
+    animation:via-phrase .76s cubic-bezier(.21,.68,.17,1) .14s backwards;
+  }
+  :is(#projects-title,#method-title) em { display:inline-block; }
+}
+@keyframes via-phrase {
+  from { opacity:0; clip-path:inset(0 -5% 100%); translate:0 .72em; }
+  45% { opacity:1; }
+  to { opacity:1; clip-path:inset(-20% -5%); translate:0; }
 }

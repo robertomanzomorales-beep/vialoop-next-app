@@ -2,3 +2,33 @@
 @media(max-width:1100px){.container{width:calc(100% - 56px)}.stories{gap:35px}.featured article{padding:30px}.featured blockquote{font-size:21px}}
 @media(max-width:700px){.section{padding:var(--section-space) 0}.container{width:calc(100% - 40px)}.heading{margin-bottom:30px}.heading h2{font-size:var(--font-section-title)}.heading>p{font-size:10px}.stories{grid-template-columns:1fr;gap:30px}.featured article{padding:28px 25px}.featured blockquote{font-size:20px;line-height:1.7}.otherStories{gap:26px}.otherStories blockquote{font-size:14px;line-height:1.9}.stars{font-size:12px;margin-bottom:21px}.stories footer{margin-top:23px}}
 @media(max-width:360px){.container{width:calc(100% - 32px)}.heading h2{font-size:26px}.featured article{padding:25px 22px}.featured blockquote{font-size:19px}}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  .featured[data-scroll-state="entering"] {
+    --entrance-x:0px;
+    --entrance-y:0px;
+    --entrance-duration:1.08s;
+  }
+  .featured[data-scroll-state="entering"] .stars {
+    animation:rate .62s var(--entrance-ease) backwards;
+    width:fit-content;
+  }
+  .featured[data-scroll-state="entering"] blockquote {
+    animation:read .79s cubic-bezier(.2,.68,.19,1) 70ms backwards;
+  }
+  .featured[data-scroll-state="entering"] footer {
+    animation:credit .6s var(--entrance-ease) .32s backwards;
+  }
+}
+@keyframes rate {
+  from { clip-path:inset(-25% 100% -25% 0); }
+  to { clip-path:inset(-25% -3%); }
+}
+@keyframes read {
+  from { clip-path:inset(0 -2% 100%); transform:translateY(22px); }
+  to { clip-path:inset(0 -2% 0); transform:none; }
+}
+@keyframes credit {
+  from { opacity:0; transform:translateX(-22px); }
+  to { opacity:1; transform:none; }
+}

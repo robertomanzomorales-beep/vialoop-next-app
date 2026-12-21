@@ -401,3 +401,30 @@ details[open] > summary .plus::after { transform: rotate(0); }
   .primary, .secondary, .clientLogo, .plus::after { transition: none; }
   .primary:hover, .clientLogo:hover { transform: none; }
 }
+
+/* Trace each phase in reading order; stacked phases start on their own scroll. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .steps > [data-scroll-state="entering"] {
+    --entrance-duration: .94s;
+    --entrance-y: 0px;
+  }
+  .steps > [data-scroll-state="entering"] .stepMark {
+    transform-origin: left;
+    animation: phase .78s cubic-bezier(.21,.68,.23,1) var(--entrance-delay) backwards;
+  }
+  .steps > [data-scroll-state="entering"] h3 {
+    animation: brief .66s var(--entrance-ease) calc(var(--entrance-delay) + 70ms) backwards;
+    --copy-start: -26px 0;
+  }
+  .steps > [data-scroll-state="entering"] p {
+    animation: inspect .58s var(--entrance-ease) calc(var(--entrance-delay) + 175ms) backwards;
+  }
+  @media (max-width: 700px) {
+    .steps > [data-scroll-state="entering"] { --entrance-delay: 0ms; }
+  }
+}
+@keyframes phase {
+  from { transform: translateX(52px) scaleX(0); opacity: 0; }
+  38% { transform: translateX(10px) scaleX(2.65); opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
