@@ -24,42 +24,28 @@ const policies = [
   ["Ejercer derechos", "/solicitud-datos"],
 ];
 
-// One offset curve around both lobes. Matching tangents at each pole
-// keep the strands continuous as they pass over and under the centre.
-function strand(t: number) {
-  const u = t / Math.SQRT2;
-  const bridge = `C86 ${100-t} ${104-u} ${80-u} ${128-u} ${56-u} S170 ${12-t} 197 ${12-t}`;
-  return {
-    over: `M59 ${100-t} ${bridge}`,
-    loop: `M59 ${100-t} ${bridge}
-      C${222+t*.55} ${12-t} ${242+t} ${32-t*.55} ${242+t} 56
-      S${222+t*.55} ${100+t} 197 ${100+t}
-      C170 ${100+t} ${152-u} ${80+u} ${128-u} ${56+u}
-      S86 ${12+t} 59 ${12+t}
-      C${34+t*.55} ${12+t} ${14+t} ${32+t*.55} ${14+t} 56
-      S${34+t*.55} ${100-t} 59 ${100-t}Z`,
-  };
-}
-
-const strands = [-8,-4,0,4,8].map(strand);
-
-function Signature() {
-  return <div className={styles.signature} data-scene="signature" aria-hidden="true">
-    <svg viewBox="-4 -6 264 124" fill="none" stroke="url(#vialoop-thread)" strokeWidth="2.1" strokeLinecap="round">
-      <defs>
-        <linearGradient id="vialoop-thread" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="250" y2="0">
-          <stop stopColor="#659eff" />
-          <stop offset=".4" stopColor="#a7d1ff" />
-          <stop offset=".65" stopColor="#ffe1c1" />
-          <stop offset="1" stopColor="#f99c61" />
-        </linearGradient>
-      </defs>
-      {strands.map(({ loop }) => <path key={loop} d={loop} />)}
-      <path className={styles.glint} pathLength="100" d={strands[2].loop} />
-      <path stroke="var(--footer-ink)" strokeWidth="25" strokeLinecap="butt" d={strands[2].over} />
-      {strands.map(({ over }) => <path key={over} d={over} />)}
-    </svg>
-  </div>;
+// The two ridges follow the blue side of the hero, in a shallower space.
+function FooterWaves() {
+  return (
+    <div className={styles.waves} data-scene="footer-waves" aria-hidden="true">
+      <svg viewBox="0 0 600 390" preserveAspectRatio="none" fill="none" focusable="false">
+        <g stroke="#77adfa" className={styles.far}>
+          {Array.from({ length: 28 }, (_, i) => (
+            <path key={i} opacity={.66 - i * .019} vectorEffect="non-scaling-stroke"
+              d={`M-4 ${24+i*8} C165 ${68+i*7} 184 ${254-i*2} 330 ${198+i*2}
+                S484 ${91+i*5} 606 ${106+i*4}`} />
+          ))}
+        </g>
+        <g stroke="#a2ceff" className={styles.near}>
+          {Array.from({ length: 24 }, (_, i) => (
+            <path key={i} opacity={.72 - i * .028} vectorEffect="non-scaling-stroke"
+              d={`M-4 ${252+i*6} C116 ${232+i*6} 180 ${78+i*9} 288 ${182+i*3}
+                S452 ${229+i*4} 606 ${222+i*5}`} />
+          ))}
+        </g>
+      </svg>
+    </div>
+  );
 }
 
 export default function Footer() {
@@ -67,12 +53,12 @@ export default function Footer() {
     <footer id="footer" aria-label="Pie de página Vialoop" className={styles.footer}>
       <div className={styles.container}>
         <RevealGroup className={styles.grid}>
+          <FooterWaves />
           <div className={styles.brand} data-scroll-reveal>
             <Link href="/" aria-label="Vialoop, ir al inicio">
               <Image src="/via loop - Diseño Web y Marketing Digital.webp" alt="Vialoop" width={420} height={84} sizes="194px" />
             </Link>
-            <p>Diseño web y software a medida.<br />Desde Calama y Antofagasta para todo Chile.</p>
-            <Signature />
+            <p>Diseño web y software a medida.<br />Desde Calama y Antofagasta para&nbsp;todo&nbsp;Chile.</p>
           </div>
 
           <nav aria-label="Servicios de Vialoop" data-scroll-reveal data-scroll-delay="60">
