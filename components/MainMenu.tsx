@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ChevronDown, Mail, Phone, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Mail, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -71,7 +71,7 @@ export default function MainMenu({ featuredSite }: MenuProps) {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closingRef = useRef(false);
   const restoreFocus = useRef(true);
-  const swipe = useRef<{ id: number; x: number; y: number; start: number } | null>(null);
+  const swipe = useRef<{ id: number; x: number; y: number; start: number; offset: number } | null>(null);
   const dragged = useRef(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -109,7 +109,7 @@ export default function MainMenu({ featuredSite }: MenuProps) {
     closingRef.current = true;
     setClosing(true);
     // Finish even when the browser cancels the closing transition.
-    closeTimer.current = setTimeout(finishClose, 380);
+    closeTimer.current = setTimeout(finishClose, 460);
   }, [finishClose]);
 
   function beginSwipe(event: ReactPointerEvent<HTMLDialogElement>) {
@@ -117,7 +117,7 @@ export default function MainMenu({ featuredSite }: MenuProps) {
     if (!event.isPrimary || closingRef.current) return;
     dragged.current = false;
     if (event.pointerType !== "touch" || event.clientX < 24) return;
-    swipe.current = { id: event.pointerId, x: event.clientX, y: event.clientY, start: event.timeStamp };
+    swipe.current = { id: event.pointerId, x: event.clientX, y: event.clientY, start: event.timeStamp, offset: 0 };
   }
 
   function moveSwipe(event: ReactPointerEvent<HTMLDialogElement>) {
@@ -132,11 +132,14 @@ export default function MainMenu({ featuredSite }: MenuProps) {
         swipe.current = null;
         return;
       }
+      // Catch the panel where it is, even if the entrance is still settling.
+      start.offset = panel.getBoundingClientRect().left;
       dragged.current = true;
       panel.setPointerCapture(start.id);
+      delete panel.dataset.returning;
       panel.dataset.swiping = "";
     }
-    panel.style.setProperty("--drag-x", Math.max(0, dx) + "px");
+    panel.style.setProperty("--drag-x", Math.max(0, dx + start.offset) + "px");
   }
 
   function finishSwipe(event: ReactPointerEvent<HTMLDialogElement>) {
@@ -151,6 +154,8 @@ export default function MainMenu({ featuredSite }: MenuProps) {
     const flick = dx > 44 && dx / Math.max(event.timeStamp - start.start, 1) > .55;
     if (event.type === "pointerup" && (dx > Math.min(panel.clientWidth * .26, 140) || flick)) {
       requestClose();
+    } else {
+      panel.dataset.returning = "";
     }
   }
 
@@ -229,6 +234,7 @@ export default function MainMenu({ featuredSite }: MenuProps) {
       swipe.current = null;
       dragged.current = false;
       delete dialog.dataset.swiping;
+      delete dialog.dataset.returning;
       dialog.style.removeProperty("--drag-x");
       delete dialog.dataset.open;
     };
@@ -320,9 +326,12 @@ export default function MainMenu({ featuredSite }: MenuProps) {
       <div className={styles.showcases}>
         {showcases.map(item => {
           const content = <>
-            <span className={styles.preview}><Image src={item.image} alt="" fill sizes={compact ? "64px" : "90px"} /></span>
-            <span className={styles.projectLabel}>{item.title}<small>{item.hint}</small></span>
-            <ArrowRight size={15} aria-hidden="true" />
+            <span className={styles.preview}><Image src={item.image} alt="" fill sizes={compact ? "(max-width: 600px) 44vw, 245px" : "230px"} /></span>
+            <span className={styles.projectLabel}>
+              <span>{item.title}</span>
+              <ArrowRight size={15} aria-hidden="true" />
+              <small>{item.hint}</small>
+            </span>
           </>;
           return <Link key={item.href} href={item.href} aria-current={pathname + activeSection === item.href ? "location" : undefined}
             onNavigate={event => followLink(event, item.href)}>{content}</Link>;
@@ -348,6 +357,12 @@ export default function MainMenu({ featuredSite }: MenuProps) {
           <div ref={portfolioRef} className={styles.portfolio}
             onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPortfolioOpen(false); }}>
             <button ref={portfolioButton} type="button" aria-expanded={portfolioOpen} aria-controls="portfolio-nav"
+              onKeyDown={event => {
+                if (event.key !== "ArrowDown") return;
+                event.preventDefault();
+                setPortfolioOpen(true);
+                requestAnimationFrame(() => portfolioRef.current?.querySelector("a")?.focus());
+              }}
               className={styles.navLink} data-active={workActive || undefined} onClick={() => setPortfolioOpen(open => !open)}>
               Portafolio <ChevronDown size={14} aria-hidden="true" />
             </button>
@@ -383,19 +398,28 @@ export default function MainMenu({ featuredSite }: MenuProps) {
       <div className={styles.mobileTop}>
         <Link href="/" aria-label="Ir al inicio de Vialoop" onNavigate={event => followLink(event, "/")}><Brand /></Link>
         <button ref={closeRef} type="button" aria-label="Cerrar menú" onClick={requestClose} className={styles.close}>
-          Cerrar <X size={18} aria-hidden="true" />
+          Cerrar <span className={styles.toggleGlyph} aria-hidden="true"><i /><i /></span>
         </button>
       </div>
       <div className={styles.mobilePanel}>
         <nav aria-label="Menú móvil" className={styles.mobileNav}>
-          <div>
+          <div className={styles.primary}>
+            <svg className={styles.thread} aria-hidden="true" viewBox="0 0 112 50" fill="none" strokeLinecap="round">
+              <defs>
+                <linearGradient id="nav-horizon" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop stopColor="#629eea" /><stop offset=".54" stopColor="#bad9fc" /><stop offset="1" stopColor="#fbc697" />
+                </linearGradient>
+              </defs>
+              <use href="#via-loop" stroke="url(#nav-horizon)" strokeWidth="1.15" />
+              <use href="#via-loop" stroke="url(#nav-horizon)" strokeWidth="2.4" className={styles.threadLight} />
+            </svg>
             {mainLinks.map((item, index) => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)}
               className={styles.mobileLink} style={{ "--link-index": index } as CSSProperties}
               aria-current={!workActive && isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>
               <span>{item.label}</span>
             </Link>)}
           </div>
-          <div>
+          <div className={styles.work}>
             <p className={styles.menuEyebrow}>Portafolio</p>
             {showcaseLinks(true)}
           </div>
