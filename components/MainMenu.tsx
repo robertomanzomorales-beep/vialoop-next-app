@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ChevronDown, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Mail, Phone, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -21,6 +21,15 @@ const navigation = [
 
 function Brand() {
   return <Image src="/via loop - Diseño Web y Marketing Digital.webp" alt="Vialoop" width={360} height={72} loading="eager" className={styles.logo} />;
+}
+
+function ContactLinks() {
+  return (
+    <div className={styles.contacts}>
+      <a href="mailto:dloayza@vialoop.cl"><Mail aria-hidden="true" size={14} />dloayza@vialoop.cl</a>
+      <a href="tel:+56974330586"><Phone aria-hidden="true" size={13} />+56 9 7433 0586</a>
+    </div>
+  );
 }
 
 type MenuProps = { siteCount: number; softwareCount: number; featuredSite: string };
@@ -64,16 +73,21 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
   const restoreFocus = useRef(true);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const sentinelRef = useRef<HTMLSpanElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const sentinel = sentinelRef.current;
+    const rail = railRef.current;
     const header = headerRef.current;
-    if (!sentinel || !header || !("IntersectionObserver" in window)) return;
+    if (!rail || !header) return;
+    if (!("IntersectionObserver" in window)) {
+      header.dataset.scrolled = "true";
+      return;
+    }
+    // Only the navigation sticks. The contact strip scrolls with the page.
     const observer = new IntersectionObserver(([entry]) => {
-      header.dataset.scrolled = String(!entry.isIntersecting);
-    });
-    observer.observe(sentinel);
+      header.dataset.scrolled = String(entry.intersectionRatio < .01);
+    }, { threshold: .01 });
+    observer.observe(rail);
     return () => observer.disconnect();
   }, []);
 
@@ -92,8 +106,8 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
     }
     closingRef.current = true;
     setClosing(true);
-    // A fallback also completes closing if the opacity transition is interrupted.
-    closeTimer.current = setTimeout(finishClose, 340);
+    // Finish even when the browser cancels the closing transition.
+    closeTimer.current = setTimeout(finishClose, 460);
   }, [finishClose]);
 
   useEffect(() => {
@@ -156,6 +170,9 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
     if (!mobileOpen || !dialog) return;
     const previousOverflow = document.body.style.overflow;
     dialog.showModal();
+    // Establish the off-screen starting position before the first paint.
+    void dialog.offsetWidth;
+    dialog.dataset.open = "true";
     closeRef.current?.focus({ preventScroll: true });
     dialog.scrollTop = 0;
     document.body.style.overflow = "hidden";
@@ -163,6 +180,7 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
       if (closeTimer.current) clearTimeout(closeTimer.current);
       document.body.style.overflow = previousOverflow;
       dialog.close();
+      delete dialog.dataset.open;
     };
   }, [mobileOpen]);
 
@@ -211,12 +229,12 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
     </Link>
   );
 
-  function showcaseLinks() {
+  function showcaseLinks(compact = false) {
     return <>
       <div className={styles.showcases}>
         {showcases.map(item => {
           const content = <>
-            <span className={styles.preview}><Image src={item.image} alt="" fill sizes="90px" /></span>
+            {!compact && <span className={styles.preview}><Image src={item.image} alt="" fill sizes="90px" /></span>}
             <span className={styles.projectLabel}>{item.title}<small>{item.hint}</small></span>
             <ArrowRight size={15} aria-hidden="true" />
           </>;
@@ -231,7 +249,9 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
   }
 
   return <>
-    <span ref={sentinelRef} className={styles.scrollSentinel} aria-hidden="true" />
+    <div ref={railRef} className={styles.rail}>
+      <ContactLinks />
+    </div>
     <header ref={headerRef} className={styles.header}>
       <div className={styles.bar}>
         <Link href="/" aria-label="Ir al inicio de Vialoop" className={styles.brand} onNavigate={event => followLink(event, "/")}><Brand /></Link>
@@ -260,7 +280,7 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
     </header>
     <dialog ref={dialogRef} id="mobile-navigation" aria-label="Menú de navegación" className={styles.dialog} data-closing={closing || undefined}
       onCancel={event => { event.preventDefault(); requestClose(); }}
-      onTransitionEnd={event => { if (event.target === event.currentTarget && event.propertyName === "opacity" && !event.nativeEvent.pseudoElement && closingRef.current) finishClose(); }}
+      onTransitionEnd={event => { if (event.target === event.currentTarget && event.propertyName === "transform" && !event.nativeEvent.pseudoElement && closingRef.current) finishClose(); }}
       onClose={() => {
         if (restoreFocus.current) toggleRef.current?.focus({ preventScroll: true });
       }}>
@@ -278,11 +298,11 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
             <span>{item.label}</span>
           </Link>)}
           <p className={styles.menuEyebrow}>Portafolio</p>
-          {showcaseLinks()}
+          {showcaseLinks(true)}
         </nav>
         <div className={styles.mobileBottom}>
           {quote(true)}
-          <a href="mailto:dloayza@vialoop.cl">dloayza@vialoop.cl</a>
+          <ContactLinks />
         </div>
       </div>
     </dialog>
