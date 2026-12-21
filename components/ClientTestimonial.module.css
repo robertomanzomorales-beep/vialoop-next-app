@@ -75,14 +75,17 @@
 
 @media screen and (prefers-reduced-motion:no-preference) {
   .videoColumn[data-scene-state="ready"] { opacity:0; }
-  .videoColumn[data-scene-state="play"] .videoFrame { animation:portrait .95s cubic-bezier(.22,.72,.2,1) backwards; }
-  .videoColumn[data-scene-state="play"] .timeline { animation:trace .85s cubic-bezier(.26,.58,.2,1) .35s backwards; }
+  .intro { --entrance-x:-62px; --entrance-y:0px; --entrance-duration:1s; }
+  .videoColumn[data-scene-state="play"] :is(.video,.videoPoster) { animation: lens 1.62s cubic-bezier(.16,.6,.14,1) backwards; }
+  .videoColumn[data-scene-state="play"] .videoFrame { animation:portrait 1.25s cubic-bezier(.3,.65,.24,1) backwards; }
+  .videoColumn[data-scene-state="play"] .timeline { animation:trace 1s cubic-bezier(.26,.58,.2,1) .64s backwards; }
   .played { transition:clip-path .2s linear; }
   .wave:focus-within .played { transition:none; }
 }
+@keyframes lens { from { scale:1.42; } to { scale:1; } }
 @keyframes portrait {
-  from { opacity:0; clip-path:inset(32% 5% round 15px); translate:0 20px; }
-  42% { opacity:1; }
+  from { opacity:0; clip-path:inset(48% 38% round 15px); translate:0 -40px; }
+  32% { opacity:1; clip-path:inset(38% 0 round 15px); }
   to { opacity:1; clip-path:inset(-30% round 15px); translate:0; }
 }
 @keyframes trace {

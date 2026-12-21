@@ -108,20 +108,33 @@ export default function ClientsLoop({ appearance = "default", showProof = true }
       {/* The metric is server-rendered; its value never depends on an animation. */}
       <div className={styles.container}>
         <LandingReveal className={styles.intro}>
-          <div className={styles.summaryCard}>
+          <div className={styles.summaryCard} data-scene="counter">
             <div className={styles.ratingRow}>
               <span className={styles.stars} aria-label="Calificación de cinco estrellas">★★★★★</span>
               <span className={styles.rating}>5.0</span>
             </div>
             <p className={styles.metric}>
-              <strong>+250</strong>
+              <strong>
+                <span className={styles.plus}>+</span>
+                {["012", "012345", "1234567890"].map(sequence => (
+                  <span className={styles.slot} key={sequence}>
+                    <span className={styles.reel}>
+                      <span aria-hidden="true" className={styles.trail} data-numbers={sequence.slice(0, -1).split("").join("\n")} />
+                      {sequence.at(-1)}
+                    </span>
+                  </span>
+                ))}
+              </strong>
               <span>Sitios web<br />realizados</span>
             </p>
             <p className={styles.description}>Para empresas de distintos rubros.</p>
           </div>
-          <div className={styles.heading}>
+          <div className={styles.heading} data-scene="client-heading">
             <p className={styles.eyebrow}>Minería, comercio y servicios</p>
-            <h2 id="clientes-vialoop">Empresas que han<br className={styles.desktopBreak} /> confiado en <em>Vialoop.</em></h2>
+            <h2 id="clientes-vialoop">
+              <span className={styles.line}><span>Empresas que han</span></span>{" "}
+              <span className={styles.line}><span>confiado en <em>Vialoop.</em></span></span>
+            </h2>
           </div>
         </LandingReveal>
         <LandingReveal delay={100}><BrandMarquee variant="clients" label="Logos de clientes" rows={[

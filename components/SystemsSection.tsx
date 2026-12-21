@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import Link from "@/components/NavigationMotion";
 import { useRef, useState } from "react";
+import MotionRegion from "./MotionRegion";
 import useScrollReveal from "./useScrollReveal";
 import styles from "./SystemsSection.module.css";
 
@@ -50,20 +51,26 @@ const challenges = [
 
 function Connections({ selected }: { selected: number }) {
   return (
-    <div className={styles.connector} aria-hidden="true">
+    <MotionRegion className={styles.connector}>
       <svg className={styles.connections} viewBox="0 0 300 396" preserveAspectRatio="none" fill="none" aria-hidden="true">
         {challenges.map(({ label }, i) => {
           const y = 28 + i * 68;
-          return <path key={label} className={styles.wire} d={`M0 ${y} C128 ${y} 138 198 232 198`} />;
+          const curve = `M0 ${y} C128 ${y} 138 198 232 198`;
+          return <g key={label}>
+            <path className={styles.wire} d={curve} />
+            <path className={styles.packet} pathLength="100" d={curve}
+              data-active={selected === i || undefined} style={{ animationDelay: `${i * -.61}s` }} />
+          </g>;
         })}
-        <path className={styles.wire} d="M232 198H300" />
         <path className={styles.route} key={selected} pathLength="1"
           d={`M0 ${28 + selected * 68} C128 ${28 + selected * 68} 138 198 232 198H300`} />
+        <path className={styles.delivery} d="M232 198H300" pathLength="100" />
       </svg>
       <svg className={styles.mobileConnections} viewBox="0 0 500 80" preserveAspectRatio="none" fill="none" aria-hidden="true">
         <path className={styles.route} key={selected} pathLength="1" d="M250 0V80" />
+        <path className={styles.delivery} d="M250 0V80" pathLength="100" />
       </svg>
-    </div>
+    </MotionRegion>
   );
 }
 
@@ -79,7 +86,14 @@ export default function SystemsSection() {
       <div className={styles.container}>
         <header data-scroll-reveal className={styles.header}>
           <p className={styles.eyebrow}>Software a medida</p>
-          <h2 id="systems-title">¿Cuántas veces registras <em>el mismo dato?</em></h2>
+          <h2 id="systems-title">
+            <span className={styles.question}>¿Cuántas veces registras</span>{" "}
+            <em className={styles.merge}>
+              <span aria-hidden="true" className={styles.echo}>el mismo dato?</span>
+              <span aria-hidden="true" className={styles.echo}>el mismo dato?</span>
+              <span className={styles.answer}>el mismo dato?</span>
+            </em>
+          </h2>
           <p className={styles.hint}>Elige un problema para ver cómo lo resolveríamos.</p>
         </header>
 

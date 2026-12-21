@@ -2,9 +2,11 @@
 
 import { useLayoutEffect, type RefObject } from "react";
 
-// A single observer for all sections, including projects in the expanded gallery.
+// Wait for enough of the artwork to be on screen for the movement to read.
 // CSS owns the entrance, so hydration never restarts an animation already on screen.
 let observer: IntersectionObserver | undefined;
+const inset = (art: boolean) =>
+  Math.min(art ? 158 : 74, Math.round(window.innerHeight * (art ? .19 : .09)));
 
 // Featured artwork has its own trigger. A card can already be in view while
 // the devices below its copy are still a full screen away on a phone.
@@ -19,7 +21,7 @@ function observeScene(scene: HTMLElement) {
       // Skip the flourish when restoring scroll partway through a project.
       item.dataset.sceneState = entry.boundingClientRect.top < -30 ? "done" : "play";
     }
-  });
+  }, { rootMargin: `0px 0px -${inset(true)}px` });
   scene.dataset.sceneState = "ready";
   sceneObserver.observe(scene);
 }
@@ -37,7 +39,7 @@ function getObserver() {
       // A jump to an anchor, page search or a quick swipe should land on readable copy.
       show(element, entry.boundingClientRect.top < 0);
     }
-  }, { rootMargin: "0px 0px -12px" });
+  }, { rootMargin: `0px 0px -${inset(false)}px` });
 }
 
 export default function useScrollReveal(
@@ -62,7 +64,7 @@ export default function useScrollReveal(
       if (preference.matches || bottom <= 0 || element.contains(document.activeElement)) {
         show(element, true);
       } else if (element.dataset.scrollState !== "visible" && element.dataset.scrollState !== "entering") {
-        if (top < window.innerHeight) show(element);
+        if (top < window.innerHeight - inset(false)) show(element);
         else {
           element.dataset.scrollState = "waiting";
           getObserver().observe(element);

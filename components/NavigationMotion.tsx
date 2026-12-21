@@ -52,10 +52,17 @@ export function NavigationMotion({ children }: { children: ReactNode }) {
   const [pending, startTransition] = useTransition();
   const [arrival, setArrival] = useState<Trip | null>(null);
 
+  const release = useRef<ReturnType<typeof setTimeout> | null>(null);
   const clear = useCallback(() => {
     if (rescue.current) clearTimeout(rescue.current);
     current.current = null;
-    curtain.current?.removeAttribute("data-cover");
+    const layer = curtain.current;
+    if (layer?.hasAttribute("data-cover")) {
+      layer.removeAttribute("data-cover");
+      layer.dataset.uncover = "";
+      if (release.current) clearTimeout(release.current);
+      release.current = setTimeout(() => layer.removeAttribute("data-uncover"), 160);
+    }
   }, []);
 
   useEffect(() => {
@@ -65,6 +72,7 @@ export function NavigationMotion({ children }: { children: ReactNode }) {
       window.removeEventListener("popstate", clear);
       window.removeEventListener("pagehide", clear);
       clear();
+      if (release.current) clearTimeout(release.current);
     };
   }, [clear]);
 

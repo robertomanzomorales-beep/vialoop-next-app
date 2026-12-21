@@ -68,9 +68,9 @@ export default function Services() {
     <section ref={sectionRef} id="servicios" aria-labelledby="servicios-title" className={styles.servicesSection}>
       <div className={styles.container}>
         <header className={styles.header}>
-          <div data-scroll-reveal>
+          <div data-scroll-reveal className={styles.pitch}>
             <p className={styles.eyebrow}><span aria-hidden="true" />Cómo te ayudamos</p>
-            <h2 id="servicios-title" className={styles.heading}>Una web para vender.{" "}<em>Software para operar.</em></h2>
+            <h2 id="servicios-title" className={styles.heading}><span><span>Una web para vender.</span></span>{" "}<em><span>Software para operar.</span></em></h2>
           </div>
           <p data-scroll-reveal data-scroll-delay="90" className={styles.introText}>Tus clientes pueden pedir una cotización en la web. Tu equipo puede convertirla en una orden de trabajo sin volver a escribir los datos.</p>
         </header>

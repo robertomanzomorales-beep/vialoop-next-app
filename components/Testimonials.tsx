@@ -202,7 +202,7 @@ export default function Testimonials() {
           </div>
 
           <div
-            id="testimonios-carrusel"
+            id="testimonios-carrusel" data-scene="reviews"
             ref={trackRef}
             role="region"
             aria-roledescription="carrusel"

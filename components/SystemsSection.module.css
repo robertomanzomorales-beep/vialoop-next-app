@@ -150,6 +150,7 @@
   stroke-width: 1.7;
 }
 .connector { position: relative; pointer-events: none; }
+
 .connector::after {
   content: "";
   position: absolute;
@@ -261,14 +262,100 @@
 .softwareLinks a:hover { color: #fff; }
 .softwareLinks a:focus-visible { outline: 2px solid #b4d4ff; outline-offset: 4px; }
 
+.packet, .delivery, .echo { display:none; }
+.question, .answer { display:block; }
+.merge { position:relative; }
+
 @media screen and (prefers-reduced-motion:no-preference) {
+  /* The headline itself illustrates consolidation. */
+  .header[data-scroll-state="entering"] { animation:none; }
+  .header[data-scroll-state="entering"] .question {
+    animation: liftPhrase .95s cubic-bezier(.2,.7,.18,1) backwards;
+  }
+  .header[data-scroll-state="entering"] .answer {
+    animation: resolve 1.35s cubic-bezier(.3,.56,.21,1) backwards;
+  }
+  .header[data-scroll-state="entering"] .echo {
+    display:block;
+    pointer-events:none;
+    position:absolute;
+    inset:0;
+    color:var(--vl-sun);
+    opacity:0;
+    animation: mergeCopies 1.25s ease-in-out .07s backwards;
+    --offset:max(-30%,-185px);
+  }
+  .header[data-scroll-state="entering"] .echo + .echo { --offset:min(30%,185px); color:var(--vl-sky); }
+  .header[data-scroll-state="entering"] .hint { animation: liftPhrase .7s ease-out .6s backwards; }
   .flow[data-scene-state="ready"] .route { opacity:0; }
   .flow[data-scene-state="play"] .route,
   .flow[data-scene-state="done"] .route {
-    stroke-dasharray: 1;
-    animation: connect .62s cubic-bezier(.3,.62,.2,1) backwards;
+    stroke-dasharray:1;
+    animation: connect .85s cubic-bezier(.28,.5,.23,1) backwards;
   }
-  .example[aria-hidden=false] { animation: example .4s var(--entrance-ease) 65ms backwards; }
+  .challenge[data-scroll-state="entering"] {
+    animation: plug .82s cubic-bezier(.22,.69,.22,1) var(--entrance-delay) backwards;
+  }
+  .solutionWrap[data-scroll-state="entering"] {
+    animation: receiver 1.02s cubic-bezier(.2,.64,.18,1) .22s backwards;
+  }
+  .example[aria-hidden=false] { animation: example .54s var(--entrance-ease) 90ms backwards; }
+  .packet, .delivery {
+    display:block;
+    fill:none;
+    stroke-linecap:round;
+    stroke-width:2.6;
+    stroke:#96ceff;
+    stroke-dasharray:7 93;
+    animation: transmit 3.66s linear infinite;
+    animation-play-state:var(--ambient-play-state,paused);
+  }
+  .packet[data-active] { stroke:#fff5df; stroke-width:3.25; }
+  .delivery { stroke:#fff0d7; stroke-width:3.2; animation-duration:1.22s; stroke-dasharray:24 76; }
+  .connector::before {
+    content:"";
+    position:absolute;
+    left:77.333%;
+    top:50%;
+    width:18px;
+    height:18px;
+    margin:-9px;
+    border-radius:50%;
+    border:1px solid var(--vl-sun);
+    animation: pulse 1.22s ease-out infinite;
+    animation-play-state:var(--ambient-play-state,paused);
+  }
+}
+@keyframes liftPhrase {
+  from { transform: translateY(75%); clip-path:inset(0 0 100%); }
+  to { transform:none; clip-path:inset(-4%); }
+}
+@keyframes resolve {
+  0%,47% { opacity:0; transform:scale(.67); }
+  76% { opacity:1; transform:scale(1.045); }
+  100% { opacity:1; transform:none; }
+}
+@keyframes mergeCopies {
+  0% { opacity:0; transform: translateX(var(--offset)) scale(.56); }
+  21% { opacity:.8; transform: translateX(calc(var(--offset) * .86)) scale(.63); }
+  45% { opacity:.52; transform: translateX(calc(var(--offset) * .73)) scale(.62); }
+  59%,100% { opacity:0; transform:translateX(0) scale(.56); }
+}
+@keyframes plug {
+  from { opacity:0; transform:translateX(var(--from,-66px)) scale(.94); }
+  to { opacity:1; transform:none; }
+}
+@keyframes receiver {
+  from { opacity:0; transform:perspective(1100px) rotateY(-18deg) translateX(80px) scale(.86); }
+  to { opacity:1; transform:none; }
+}
+@keyframes transmit {
+  from { stroke-dashoffset: 12; }
+  to { stroke-dashoffset:-88; }
+}
+@keyframes pulse {
+  from { opacity:.85; transform:scale(1); }
+  to { opacity:0; transform:scale(2.85); }
 }
 @keyframes connect {
   from { stroke-dashoffset: 1; }
@@ -298,7 +385,10 @@
   .challenges { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
   .challenge { min-height: 70px; padding: 12px 13px; gap: 11px; font-size: 14px; line-height: 1.45; }
   .port { display:none; }
-  .connector::after { left:50%; }
+  .connector::before, .connector::after { left:50%; }
+  .delivery { stroke-width: 5; }
+  .challenge:nth-child(even) { --from: 39px; }
+  .challenge:nth-child(odd) { --from: -39px; }
   .challenge[aria-pressed="true"]::after {
     content: "";
     position: absolute;
