@@ -32,15 +32,15 @@ function FooterWaves() {
         <g stroke="#77adfa" className={styles.far}>
           {Array.from({ length: 28 }, (_, i) => (
             <path key={i} opacity={.66 - i * .019} vectorEffect="non-scaling-stroke"
-              d={`M-4 ${24+i*8} C165 ${68+i*7} 184 ${254-i*2} 330 ${198+i*2}
-                S484 ${91+i*5} 606 ${106+i*4}`} />
+              d={`M-4 ${20+i*8} C160 ${65+i*7} 195 ${232+i} 326 ${190+i*3}
+                C427 ${158+i*5} 474 ${78+i*6} 606 ${108+i*5}`} />
           ))}
         </g>
         <g stroke="#a2ceff" className={styles.near}>
           {Array.from({ length: 24 }, (_, i) => (
             <path key={i} opacity={.72 - i * .028} vectorEffect="non-scaling-stroke"
-              d={`M-4 ${252+i*6} C116 ${232+i*6} 180 ${78+i*9} 288 ${182+i*3}
-                S452 ${229+i*4} 606 ${222+i*5}`} />
+              d={`M-4 ${238+i*6} C118 ${214+i*7} 171 ${80+i*9} 288 ${168+i*5}
+                C405 ${256+i} 456 ${260+i*3} 606 ${215+i*4}`} />
           ))}
         </g>
       </svg>
@@ -87,8 +87,8 @@ export default function Footer() {
           <p>© 2026 Vialoop Studio SpA</p>
           <nav className={styles.legal} aria-label="Información legal y privacidad">
             {policies.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
-            <CookieSettingsButton />
           </nav>
+          <CookieSettingsButton />
           <Link className={styles.top} href="#main-content">Volver arriba <ArrowUp size={15} aria-hidden="true" /></Link>
         </div>
       </div>
