@@ -199,6 +199,51 @@
 .plus::after { transform: rotate(90deg); }
 details[open] > summary .plus::after { transform: rotate(0); }
 .page a:focus-visible, .page summary:focus-visible { outline: 2px solid #a8cbff; outline-offset: 5px; }
+/* Keep the case panels anchored while the screenshots open. Alternate the
+   direction of the accompanying text with the desktop layout. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .page .controls[data-scroll-state="entering"],
+  .caseWrap[data-scroll-state="entering"] { animation: none; }
+
+  .controls[data-scroll-state="entering"] details {
+    animation: inspect .64s cubic-bezier(.22,.72,.16,1) var(--step,0ms) backwards;
+  }
+  .controls details:nth-child(2) { --step: 65ms; }
+  .controls details:nth-child(3) { --step: 130ms; }
+  .controls details:nth-child(4) { --step: 195ms; }
+  .controls details:nth-child(5) { --step: 260ms; }
+
+  .caseWrap[data-scroll-state="entering"] .caseVisual {
+    animation: surface .7s var(--entrance-ease) backwards;
+  }
+  .caseWrap[data-scroll-state="entering"] .caseBody {
+    animation: brief .84s var(--entrance-ease) 75ms backwards;
+  }
+  .caseWrap[data-scroll-state="entering"] .caseCategory::before {
+    transform-origin: left;
+    animation: mark .65s var(--entrance-ease) 170ms backwards;
+  }
+  @media (min-width: 851px) {
+    .caseWrap { --copy-start: 44px 0; }
+    .caseWrap:nth-child(even) { --copy-start: -44px 0; }
+  }
+  @media (max-width: 850px) {
+    .caseWrap[data-scroll-state="entering"] .caseBody { animation-duration: .62s; }
+  }
+}
+@keyframes inspect {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0; }
+}
+@keyframes mark { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes surface {
+  from { opacity: 0; scale: .96; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes brief {
+  from { opacity: 0; translate: var(--copy-start, 0 24px); }
+  to { opacity: 1; translate: 0; }
+}
 @media (max-width: 1100px) {
   .container { width: calc(100% - 56px); }
   .clientsInner { gap: 35px; }

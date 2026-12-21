@@ -273,7 +273,7 @@
     animation: liftPhrase .95s cubic-bezier(.2,.7,.18,1) backwards;
   }
   .header[data-scroll-state="entering"] .answer {
-    animation: resolve 1.35s cubic-bezier(.3,.56,.21,1) backwards;
+    animation: resolve 1.18s cubic-bezier(.3,.56,.21,1) backwards;
   }
   .header[data-scroll-state="entering"] .echo {
     display:block;
@@ -282,16 +282,15 @@
     inset:0;
     color:var(--vl-sun);
     opacity:0;
-    animation: mergeCopies 1.25s ease-in-out .07s backwards;
+    animation: mergeCopies 1.12s ease-in-out .04s backwards;
     --offset:max(-30%,-185px);
   }
   .header[data-scroll-state="entering"] .echo + .echo { --offset:min(30%,185px); color:var(--vl-sky); }
-  .header[data-scroll-state="entering"] .hint { animation: liftPhrase .7s ease-out .6s backwards; }
-  .flow[data-scene-state="ready"] .route { opacity:0; }
-  .flow[data-scene-state="play"] .route,
-  .flow[data-scene-state="done"] .route {
+  .header[data-scroll-state="entering"] .hint { animation: liftPhrase .65s ease-out .43s backwards; }
+  .connector[data-scene-state="ready"] :is(.route, .delivery) { opacity:0; }
+  .connector[data-scene-state="play"] .route {
     stroke-dasharray:1;
-    animation: connect .85s cubic-bezier(.28,.5,.23,1) backwards;
+    animation: connect .72s cubic-bezier(.28,.5,.23,1) backwards;
   }
   .challenge[data-scroll-state="entering"] {
     animation: plug .82s cubic-bezier(.22,.69,.22,1) var(--entrance-delay) backwards;
@@ -331,22 +330,22 @@
   to { transform:none; clip-path:inset(-4%); }
 }
 @keyframes resolve {
-  0%,47% { opacity:0; transform:scale(.67); }
-  76% { opacity:1; transform:scale(1.045); }
+  0%,41% { opacity:0; transform:scale(.72); }
+  74% { opacity:1; transform:scale(1.022); }
   100% { opacity:1; transform:none; }
 }
 @keyframes mergeCopies {
   0% { opacity:0; transform: translateX(var(--offset)) scale(.56); }
   21% { opacity:.8; transform: translateX(calc(var(--offset) * .86)) scale(.63); }
-  45% { opacity:.52; transform: translateX(calc(var(--offset) * .73)) scale(.62); }
-  59%,100% { opacity:0; transform:translateX(0) scale(.56); }
+  39% { opacity:.6; transform: translateX(calc(var(--offset) * .7)) scale(.63); }
+  57%,100% { opacity:0; transform:translateX(0) scale(.71); }
 }
 @keyframes plug {
   from { opacity:0; transform:translateX(var(--from,-66px)) scale(.94); }
   to { opacity:1; transform:none; }
 }
 @keyframes receiver {
-  from { opacity:0; transform:perspective(1100px) rotateY(-18deg) translateX(80px) scale(.86); }
+  from { opacity:0; transform:perspective(1250px) rotateY(-10deg) translateX(48px) scale(.94); }
   to { opacity:1; transform:none; }
 }
 @keyframes transmit {
@@ -387,8 +386,6 @@
   .port { display:none; }
   .connector::before, .connector::after { left:50%; }
   .delivery { stroke-width: 5; }
-  .challenge:nth-child(even) { --from: 39px; }
-  .challenge:nth-child(odd) { --from: -39px; }
   .challenge[aria-pressed="true"]::after {
     content: "";
     position: absolute;
@@ -413,6 +410,24 @@
   .solution h3 { font-size: 28px; }
   .solutionText { max-width: 38ch; font-size: 14px; }
   .solutionNote { font-size: 11px; }
+}
+
+@media screen and (max-width: 850px) and (prefers-reduced-motion: no-preference) {
+  .challenge:nth-child(even) { --from: 22px; }
+  .challenge:nth-child(odd) { --from: -22px; }
+  .challenge[data-scroll-state="entering"] { animation-duration: .64s; }
+  .challenge[aria-pressed="true"]::after { animation: lead .36s ease-out backwards; }
+  .connector[data-scene-state="play"] .route { animation-duration: .4s; }
+  .solutionWrap[data-scroll-state="entering"] {
+    transform-origin: top center;
+    animation: receiveBelow .76s cubic-bezier(.2,.68,.2,1) .12s backwards;
+  }
+  .header[data-scroll-state="entering"] .question { animation-duration: .78s; }
+}
+@keyframes lead { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes receiveBelow {
+  from { opacity: 0; transform: translateY(-12px) scale(.955); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (max-width: 480px) {

@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 /** Decorative motion runs only while it can be seen. */
-export default function MotionRegion({ children, className, colored }: { children: ReactNode; className?: string; colored?: boolean }) {
+export default function MotionRegion({ children, className, colored, scene }: { children: ReactNode; className?: string; colored?: boolean; scene?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const element = ref.current;
@@ -15,5 +15,5 @@ export default function MotionRegion({ children, className, colored }: { childre
     document.addEventListener("visibilitychange", sync);
     return () => { observer.disconnect(); document.removeEventListener("visibilitychange", sync); };
   }, []);
-  return <div ref={ref} className={className} data-color={colored || undefined}>{children}</div>;
+  return <div ref={ref} className={className} data-scene={scene} data-color={colored || undefined}>{children}</div>;
 }

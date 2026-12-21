@@ -2,44 +2,67 @@
 
 import { useLayoutEffect, type RefObject } from "react";
 
-// Wait for enough of the artwork to be on screen for the movement to read.
-// CSS owns the entrance, so hydration never restarts an animation already on screen.
-let observer: IntersectionObserver | undefined;
+// Short elements start first. Let the viewer see more of a device or portrait
+// before opening it. Recalculate the pixel margins on rotation, not on scroll.
 const inset = (art: boolean) =>
-  Math.min(art ? 158 : 74, Math.round(window.innerHeight * (art ? .19 : .09)));
+  Math.min(art ? 186 : 74, Math.round(window.innerHeight * (art ? .21 : .09)));
 
-// Featured artwork has its own trigger. A card can already be in view while
-// the devices below its copy are still a full screen away on a phone.
-let sceneObserver: IntersectionObserver | undefined;
-function observeScene(scene: HTMLElement) {
-  sceneObserver ??= new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const item = entry.target as HTMLElement;
-      sceneObserver?.unobserve(item);
-      if (item.dataset.sceneState !== "ready") continue;
-      // Skip the flourish when restoring scroll partway through a project.
-      item.dataset.sceneState = entry.boundingClientRect.top < -30 ? "done" : "play";
+function entranceObserver(art: boolean) {
+  const pending = new Set<HTMLElement>();
+  let observer: IntersectionObserver | undefined;
+  let margin = 0;
+
+  function unobserve(element: HTMLElement) {
+    if (!pending.delete(element)) return;
+    observer?.unobserve(element);
+    if (!pending.size) {
+      window.removeEventListener("resize", sync);
+      observer?.disconnect();
+      observer = undefined;
     }
-  }, { rootMargin: `0px 0px -${inset(true)}px` });
-  scene.dataset.sceneState = "ready";
-  sceneObserver.observe(scene);
+  }
+
+  function sync() {
+    const next = inset(art);
+    // Ignore small height changes as mobile browser controls come and go.
+    if (observer && Math.abs(next - margin) < 12) return;
+    margin = next;
+    observer?.disconnect();
+    observer = new IntersectionObserver((entries, source) => {
+      if (source !== observer) return;
+      const header = window.innerWidth <= 680 ? 70 : 78;
+      for (const entry of entries) {
+        const item = entry.target as HTMLElement;
+        if (!entry.isIntersecting || !pending.has(item)) continue;
+        unobserve(item);
+        // Don't replay effects above the reading line after a jump or fast swipe.
+        const past = entry.boundingClientRect.top < header - 1;
+        if (item.dataset.scene) item.dataset.sceneState = past ? "done" : "play";
+        else item.dataset.scrollState = past ? "visible" : "entering";
+      }
+    }, { rootMargin: `0px 0px -${margin}px` });
+    pending.forEach(item => observer?.observe(item));
+  }
+
+  function observe(item: HTMLElement) {
+    pending.add(item);
+    if (observer) observer.observe(item);
+    else {
+      sync();
+      window.addEventListener("resize", sync, { passive: true });
+    }
+  }
+  return { observe, unobserve };
 }
+
+const copy = entranceObserver(false);
+const artwork = entranceObserver(true);
+// The short connector starts just ahead of the result it points to.
+const triggerFor = (scene: HTMLElement) => scene.dataset.scene === "flow" ? copy : artwork;
 
 function show(element: HTMLElement, immediate = false) {
-  observer?.unobserve(element);
+  copy.unobserve(element);
   element.dataset.scrollState = immediate ? "visible" : "entering";
-}
-
-function getObserver() {
-  return observer ??= new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      const element = entry.target as HTMLElement;
-      if (!entry.isIntersecting || element.dataset.scrollState !== "waiting") continue;
-      // A jump to an anchor, page search or a quick swipe should land on readable copy.
-      show(element, entry.boundingClientRect.top < 0);
-    }
-  }, { rootMargin: `0px 0px -${inset(false)}px` });
 }
 
 export default function useScrollReveal(
@@ -56,7 +79,10 @@ export default function useScrollReveal(
     const scenes = Array.from(root.querySelectorAll<HTMLElement>("[data-scene]"));
     for (const scene of scenes) {
       if (preference.matches) scene.dataset.sceneState = "done";
-      else if (!scene.dataset.sceneState || scene.dataset.sceneState === "ready") observeScene(scene);
+      else if (!scene.dataset.sceneState || scene.dataset.sceneState === "ready") {
+        scene.dataset.sceneState = "ready";
+        triggerFor(scene).observe(scene);
+      }
     }
     const positions = elements.map(element => element.getBoundingClientRect());
     elements.forEach((element, index) => {
@@ -67,7 +93,7 @@ export default function useScrollReveal(
         if (top < window.innerHeight - inset(false)) show(element);
         else {
           element.dataset.scrollState = "waiting";
-          getObserver().observe(element);
+          copy.observe(element);
         }
       }
     });
@@ -76,7 +102,7 @@ export default function useScrollReveal(
       if (!preference.matches) return;
       elements.forEach(element => show(element, true));
       for (const scene of scenes) {
-        sceneObserver?.unobserve(scene);
+        triggerFor(scene).unobserve(scene);
         scene.dataset.sceneState = "done";
       }
     }
@@ -85,7 +111,7 @@ export default function useScrollReveal(
       if (!(target instanceof Node)) return;
       for (const scene of scenes) {
         if (!scene.contains(target)) continue;
-        sceneObserver?.unobserve(scene);
+        triggerFor(scene).unobserve(scene);
         scene.dataset.sceneState = "done";
       }
       elements.forEach(element => {
@@ -103,8 +129,8 @@ export default function useScrollReveal(
       preference.removeEventListener("change", finishAll);
       root.removeEventListener("focusin", revealFocused);
       root.removeEventListener("animationend", onEnd);
-      elements.forEach(element => observer?.unobserve(element));
-      scenes.forEach(scene => sceneObserver?.unobserve(scene));
+      elements.forEach(element => copy.unobserve(element));
+      scenes.forEach(scene => triggerFor(scene).unobserve(scene));
     };
   }, [rootRef, selector, refreshKey]);
 }

@@ -75,18 +75,43 @@
 
 @media screen and (prefers-reduced-motion:no-preference) {
   .videoColumn[data-scene-state="ready"] { opacity:0; }
-  .intro { --entrance-x:-62px; --entrance-y:0px; --entrance-duration:1s; }
-  .videoColumn[data-scene-state="play"] :is(.video,.videoPoster) { animation: lens 1.62s cubic-bezier(.16,.6,.14,1) backwards; }
-  .videoColumn[data-scene-state="play"] .videoFrame { animation:portrait 1.25s cubic-bezier(.3,.65,.24,1) backwards; }
-  .videoColumn[data-scene-state="play"] .timeline { animation:trace 1s cubic-bezier(.26,.58,.2,1) .64s backwards; }
+  .intro { --entrance-x:-42px; --entrance-y:0px; --entrance-duration:.86s; }
+  .intro[data-scroll-state="entering"] h2 em {
+    animation: signature .78s cubic-bezier(.2,.72,.2,1) .11s backwards;
+  }
+  .quoteColumn[data-scroll-state="entering"] { animation:none; }
+  .quoteColumn[data-scroll-state="entering"] > * {
+    animation: excerpt .74s var(--entrance-ease) backwards;
+  }
+  .quoteColumn[data-scroll-state="entering"] .quote { animation-delay: 70ms; }
+  .quoteColumn[data-scroll-state="entering"] .author { animation-delay: 165ms; }
+  .quoteColumn[data-scroll-state="entering"] :is(.actions, .transcript) { animation-delay: 220ms; }
+  .videoColumn[data-scene-state="play"] :is(.video,.videoPoster) { transform-origin: 50% 23%; animation: lens 1.32s cubic-bezier(.18,.62,.19,1) backwards; }
+  .videoColumn[data-scene-state="play"] .videoFrame { animation:portrait 1.08s cubic-bezier(.23,.65,.2,1) backwards; }
+  .videoColumn[data-scene-state="play"] .timeline { animation:trace .86s cubic-bezier(.26,.58,.2,1) .42s backwards; }
   .played { transition:clip-path .2s linear; }
   .wave:focus-within .played { transition:none; }
 }
-@keyframes lens { from { scale:1.42; } to { scale:1; } }
+@media screen and (max-width:700px) and (prefers-reduced-motion:no-preference) {
+  .intro { --entrance-x:0px; --entrance-y:16px; --entrance-duration:.62s; }
+  .videoColumn[data-scene-state="play"] .videoFrame { animation-duration:.83s; }
+  .videoColumn[data-scene-state="play"] :is(.video,.videoPoster) { animation-duration:1s; }
+  .videoColumn[data-scene-state="play"] .timeline { animation-delay:.28s; }
+}
+@keyframes signature {
+  from { opacity:0; transform:translateY(.58em); }
+  to { opacity:1; transform:none; }
+}
+@keyframes excerpt {
+  from { opacity:0; translate:0 22px; }
+  to { opacity:1; translate:0; }
+}
+@keyframes lens { from { scale:1.18; } to { scale:1; } }
+/* Start with the speaker in frame, then reveal the controls below. */
 @keyframes portrait {
-  from { opacity:0; clip-path:inset(48% 38% round 15px); translate:0 -40px; }
-  32% { opacity:1; clip-path:inset(38% 0 round 15px); }
-  to { opacity:1; clip-path:inset(-30% round 15px); translate:0; }
+  from { opacity:0; clip-path:inset(6% 12% 56% round 15px); translate:0 24px; }
+  32% { opacity:1; }
+  to { opacity:1; clip-path:inset(-6% round 15px); translate:0; }
 }
 @keyframes trace {
   from { clip-path:inset(-5px 100% -5px 0); opacity:0; }

@@ -79,16 +79,24 @@
   .pitch[data-scroll-state="entering"] .heading > em > span { animation-delay:.2s; }
   .pitch[data-scroll-state="entering"] .eyebrow span { transform-origin:left; animation: line .85s ease-out backwards; }
   .introText[data-scroll-state="entering"] { --entrance-x:56px; --entrance-y:0px; --entrance-duration:1s; }
-  .card[data-scroll-state="entering"] {
-    --conceal:inset(0 0 0 94% round 6px);
-    --side:12%;
-    animation: unfold 1.1s cubic-bezier(.23,.64,.22,1) backwards;
+  /* Draw the background from the spine without masking the copy or link. */
+  .card[data-scroll-state="entering"] { isolation: isolate; animation: none; }
+  .card[data-scroll-state="entering"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--vl-paper);
+    pointer-events: none;
+    transform-origin: left;
+    animation: openPaper .84s cubic-bezier(.55,.03,.16,1) var(--entrance-delay) both;
   }
-  .card:nth-child(2)[data-scroll-state="entering"] {
-    --conceal:inset(0 94% 0 0 round 6px);
-    --side:-12%;
-    animation-delay:.09s;
+  .card:nth-child(2)[data-scroll-state="entering"]::after { transform-origin: right; }
+  .card[data-scroll-state="entering"] .cardBody > * {
+    animation: setCopy .74s var(--entrance-ease) calc(var(--entrance-delay) + 70ms) backwards;
   }
+  .card[data-scroll-state="entering"] .cardText { animation-delay: calc(var(--entrance-delay) + 145ms); }
+  .card[data-scroll-state="entering"] .serviceLink { animation-delay: calc(var(--entrance-delay) + 205ms); }
   .security[data-scroll-state="entering"] {
     animation: scanner 1s cubic-bezier(.24,.76,.18,1) backwards;
   }
@@ -100,17 +108,32 @@
   to { transform:none; }
 }
 @keyframes line { from { transform:scaleX(0); } to { transform:none; } }
-@keyframes unfold {
-  from { clip-path:var(--conceal); opacity:0; translate:var(--side) 0; }
-  30% { opacity:1; }
-  to { clip-path:inset(0 round 6px); opacity:1; translate:0; }
+@keyframes openPaper { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes setCopy {
+  from { opacity: 0; translate: 0 24px; }
+  to { opacity: 1; translate: 0; }
 }
 @keyframes scanner {
   0% { clip-path:inset(47% 50% round 7px); }
   40% { clip-path:inset(47% 0 round 7px); }
   100% { clip-path:inset(0 round 7px); }
 }
-@media(max-width:700px) {
-  .card:nth-child(1)[data-scroll-state="entering"] { --conceal:inset(0 94% 0 0 round 6px); --side:-9%; }
-  .card:nth-child(2)[data-scroll-state="entering"] { --conceal:inset(0 0 0 94% round 6px); --side:9%; }
+@media (max-width:700px) and (prefers-reduced-motion:no-preference) {
+  .introText[data-scroll-state="entering"], .complementary[data-scroll-state="entering"],
+  .complementary + .complementary[data-scroll-state="entering"] {
+    --entrance-x: 0px;
+    --entrance-y: 16px;
+    --entrance-duration: .62s;
+  }
+  .card[data-scroll-state="entering"] { --entrance-delay: 0ms; }
+  .card[data-scroll-state="entering"]::after,
+  .card:nth-child(2)[data-scroll-state="entering"]::after {
+    transform-origin: bottom;
+    animation-name: unroll;
+    animation-duration: .68s;
+  }
+  .card[data-scroll-state="entering"] .cardBody > * { animation-duration: .6s; }
+  .pitch[data-scroll-state="entering"] .heading > * > span { animation-duration: .78s; }
+  .pitch[data-scroll-state="entering"] .heading > em > span { animation-delay: .12s; }
 }
+@keyframes unroll { from { transform: scaleY(1); } to { transform: scaleY(0); } }

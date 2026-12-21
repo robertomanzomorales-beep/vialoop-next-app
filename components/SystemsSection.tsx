@@ -51,7 +51,7 @@ const challenges = [
 
 function Connections({ selected }: { selected: number }) {
   return (
-    <MotionRegion className={styles.connector}>
+    <MotionRegion className={styles.connector} scene="flow">
       <svg className={styles.connections} viewBox="0 0 300 396" preserveAspectRatio="none" fill="none" aria-hidden="true">
         {challenges.map(({ label }, i) => {
           const y = 28 + i * 68;
@@ -97,7 +97,7 @@ export default function SystemsSection() {
           <p className={styles.hint}>Elige un problema para ver cómo lo resolveríamos.</p>
         </header>
 
-        <div className={styles.flow} data-scene="flow">
+        <div className={styles.flow}>
           <div className={styles.challenges} role="group" aria-label="Problemas de tu operación">
             {challenges.map(({ label, Icon }, index) => (
               <button type="button" key={label} data-scroll-reveal data-scroll-delay={index * 30}
