@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { QuoteLink, useSiteNavigation } from "./NavigationMotion";
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import styles from "./MainMenu.module.css";
 
 const mainLinks = [
@@ -111,7 +111,7 @@ export default function MainMenu() {
     closingRef.current = true;
     setClosing(true);
     // Finish even when the browser cancels the closing transition.
-    closeTimer.current = setTimeout(finishClose, 460);
+    closeTimer.current = setTimeout(finishClose, 510);
   }, [finishClose]);
 
   function beginSwipe(event: ReactPointerEvent<HTMLDialogElement>) {
@@ -141,7 +141,9 @@ export default function MainMenu() {
       delete panel.dataset.returning;
       panel.dataset.swiping = "";
     }
-    panel.style.setProperty("--drag-x", Math.max(0, dx + start.offset) + "px");
+    const offset = Math.max(0, dx + start.offset);
+    panel.style.setProperty("--drag-x", offset + "px");
+    panel.style.setProperty("--veil", String(.42 * Math.max(0, 1 - offset / panel.clientWidth)));
   }
 
   function finishSwipe(event: ReactPointerEvent<HTMLDialogElement>) {
@@ -152,6 +154,7 @@ export default function MainMenu() {
     const panel = event.currentTarget;
     delete panel.dataset.swiping;
     panel.style.removeProperty("--drag-x");
+    panel.style.removeProperty("--veil");
     const dx = event.clientX - start.x;
     const flick = dx > 44 && dx / Math.max(event.timeStamp - start.start, 1) > .55;
     if (event.type === "pointerup" && (dx > Math.min(panel.clientWidth * .26, 140) || flick)) {
@@ -218,7 +221,7 @@ export default function MainMenu() {
     };
   }, [pathname]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!mobileOpen || !dialog) return;
     const previousOverflow = document.body.style.overflow;
@@ -229,7 +232,22 @@ export default function MainMenu() {
     closeRef.current?.focus({ preventScroll: true });
     dialog.scrollTop = 0;
     document.body.style.overflow = "hidden";
+
+    // History changes don't go through followLink. Leave focus to the restored page.
+    function dismissForHistory() {
+      restoreFocus.current = false;
+      finishClose();
+    }
+    function restorePage(event: PageTransitionEvent) {
+      if (event.persisted) dismissForHistory();
+    }
+    window.addEventListener("popstate", dismissForHistory);
+    window.addEventListener("pagehide", dismissForHistory);
+    window.addEventListener("pageshow", restorePage);
     return () => {
+      window.removeEventListener("popstate", dismissForHistory);
+      window.removeEventListener("pagehide", dismissForHistory);
+      window.removeEventListener("pageshow", restorePage);
       if (closeTimer.current) clearTimeout(closeTimer.current);
       document.body.style.overflow = previousOverflow;
       dialog.close();
@@ -238,9 +256,10 @@ export default function MainMenu() {
       delete dialog.dataset.swiping;
       delete dialog.dataset.returning;
       dialog.style.removeProperty("--drag-x");
+      dialog.style.removeProperty("--veil");
       delete dialog.dataset.open;
     };
-  }, [mobileOpen]);
+  }, [mobileOpen, finishClose]);
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1100px)");

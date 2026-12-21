@@ -107,6 +107,11 @@ export function NavigationMotion({ children }: { children: ReactNode }) {
     let frame = requestAnimationFrame(() => {
       if (current.current !== arrival) return;
       position(arrival);
+      // A moving sheet already covers the new route. Reveal it in this frame.
+      if (arrival.menu?.open) {
+        clear();
+        return;
+      }
       frame = requestAnimationFrame(() => {
         if (current.current === arrival) clear();
       });
@@ -166,13 +171,7 @@ export function NavigationMotion({ children }: { children: ReactNode }) {
   return <Motion.Provider value={navigate}>
     {children}
     <div ref={curtain} aria-hidden="true" className={styles.curtain}>
-      <svg className={styles.loop} viewBox="0 0 112 50" fill="none" strokeWidth="2.4" strokeLinecap="round">
-        <defs>
-          <path id="via-loop" pathLength="100" d="M56 25C45 13 37 4 25 4a21 21 0 1 0 0 42c12 0 20-9 31-21S75 4 87 4a21 21 0 1 1 0 42C75 46 67 37 56 25Z" />
-        </defs>
-        <use href="#via-loop" stroke="#253f65" />
-        <use href="#via-loop" stroke="currentColor" className={styles.trace} />
-      </svg>
+      <span className={styles.progress} />
     </div>
   </Motion.Provider>;
 }

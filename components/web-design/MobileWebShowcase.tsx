@@ -1,62 +1,129 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRightIcon, PauseIcon, PlayIcon } from "lucide-react";
+import { ArrowRight, Maximize, Pause, Play } from "lucide-react";
+import Link from "@/components/NavigationMotion";
 import LandingReveal from "./LandingReveal";
 import styles from "./MobileWebShowcase.module.css";
 
-const project = { name: "Grúas T&S", domain: "gruastys.cl", href: "https://gruastys.cl/", video: "/showcase/gruastys-mobile.mp4", poster: "/showcase/gruastys-mobile-poster.webp", detail: "Arriendo de grúas horquilla" };
+type ShowcaseVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
-function MobilePreview() {
-  const ref = useRef<HTMLVideoElement>(null);
-  const manuallyPaused = useRef(false);
+function CatalogPreview() {
+  const player = useRef<ShowcaseVideo>(null);
+  const pausedByUser = useRef(false);
   const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+
   useEffect(() => {
-    const video = ref.current;
+    const video = player.current;
     if (!video || !("IntersectionObserver" in window)) return;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     let visible = false;
-    const sync = () => {
-      if (!visible || document.hidden || preference.matches || manuallyPaused.current) video.pause();
-      else void video.play().catch(() => {});
-    };
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting && entry.intersectionRatio >= .35; sync(); }, { threshold: [0, .35] });
+    function sync() {
+      if (!video || document.fullscreenElement === video) return;
+      if (!visible || document.hidden) video.pause();
+      else if (!motion.matches && !connection?.saveData && !pausedByUser.current) {
+        void video.play().catch(() => {});
+      }
+    }
+    function changeMotion() {
+      if (motion.matches) video?.pause();
+      else sync();
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .35;
+      sync();
+    }, { threshold: [0, .35] });
     observer.observe(video);
     document.addEventListener("visibilitychange", sync);
-    preference.addEventListener("change", sync);
-    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", sync); preference.removeEventListener("change", sync); video.pause(); };
+    motion.addEventListener("change", changeMotion);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      motion.removeEventListener("change", changeMotion);
+      video.pause();
+    };
   }, []);
-  function toggle() {
-    const video = ref.current;
-    if (!video) return;
-    manuallyPaused.current = !video.paused;
-    if (video.paused) void video.play().catch(() => {}); else video.pause();
-  }
-  return <LandingReveal motion="rise" delay={80} className={`${styles.preview} ${styles.first}`}>
-    <div className={styles.device}>
-      <div className={styles.deviceBar}><span aria-hidden="true" />{project.domain}</div>
-      <div className={styles.videoArea}>
-        <video ref={ref} src={project.video} poster={project.poster} muted loop playsInline preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-label={`Recorrido de la versión móvil de ${project.name}`} />
 
-      </div>
-    </div>
-    <div className={styles.caption}><div className={styles.captionTitle}><h3>{project.name}</h3><button type="button" className={styles.playback} onClick={toggle} aria-label={`${playing ? "Pausar" : "Reproducir"} versión móvil de ${project.name}`}>{playing ? <PauseIcon size={16} aria-hidden="true" /> : <PlayIcon size={16} aria-hidden="true" />}</button></div><p>{project.detail}</p><a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`Visitar ${project.name} en otra pestaña`}>Visitar sitio <ArrowRightIcon size={14} aria-hidden="true" /></a></div>
-  </LandingReveal>;
+  function toggle() {
+    const video = player.current;
+    if (!video) return;
+    pausedByUser.current = !video.paused;
+    if (video.paused) void video.play().catch(() => {});
+    else video.pause();
+  }
+
+  async function expand() {
+    const video = player.current;
+    if (!video) return;
+    try {
+      if (document.fullscreenEnabled && video.requestFullscreen) {
+        video.controls = true;
+        await video.requestFullscreen();
+        video.addEventListener("fullscreenchange", function restore() {
+          if (document.fullscreenElement === video) return;
+          video.controls = false;
+          video.removeEventListener("fullscreenchange", restore);
+        });
+      } else if (video.webkitEnterFullscreen) {
+        video.webkitEnterFullscreen();
+      } else {
+        window.location.assign(video.src);
+      }
+    } catch {
+      video.controls = false;
+      window.location.assign(video.src);
+    }
+  }
+
+  return (
+    <LandingReveal motion="right" delay={120} className={styles.preview}>
+      <figure className={styles.screen}>
+        <video
+          ref={player}
+          width={1120}
+          height={560}
+          src="/showcase/sym-solar-catalogo.mp4"
+          poster="/showcase/sym-solar-catalogo.webp"
+          muted loop playsInline preload="none"
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onError={() => setFailed(true)}
+          aria-label="Recorrido por el catálogo de SyM Solar Chile: kits solares, productos y proyectos"
+        />
+        <figcaption>
+          <a href="https://www.symsolarchile.cl/" target="_blank" rel="noopener noreferrer"
+            aria-label="Visitar el sitio de SyM Solar Chile en otra pestaña">
+            SyM Solar Chile <ArrowRight size={15} aria-hidden="true" />
+          </a>
+          {!failed && <>
+            <button type="button" onClick={toggle} aria-label={playing ? "Pausar recorrido" : "Reproducir recorrido"}>
+              {playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
+            </button>
+            <button type="button" onClick={expand} aria-label="Ver recorrido en pantalla completa">
+              <Maximize size={17} aria-hidden="true" />
+            </button>
+          </>}
+        </figcaption>
+      </figure>
+    </LandingReveal>
+  );
 }
 
 export default function MobileWebShowcase() {
-  return <section id="experiencia-movil" className={styles.section} aria-labelledby="mobile-web-title">
-    <div className={`${styles.container} ${styles.layout}`}>
-      <LandingReveal motion="left" className={styles.intro}>
-        <p className={styles.eyebrow}>UNA BUENA EXPERIENCIA EN CADA PANTALLA</p>
-        <h2 id="mobile-web-title">Tu empresa,<em>también en movimiento.</em></h2>
-        <p className={styles.lead}>El celular es parte del recorrido de tus clientes. Cuidamos cómo se lee tu contenido, cómo se recorre el sitio y qué tan fácil es contactarte.</p>
-        <ul className={styles.features}><li>Navegación clara y cómoda.</li><li>Contenido que se adapta a la pantalla.</li><li>Contacto siempre a mano.</li></ul>
-        <p className={styles.realFootage}>Un recorrido real del sitio de Grúas T&S desde el celular.</p>
-      </LandingReveal>
-      <div className={styles.showcase}>
-        <div className={styles.phones}><MobilePreview /></div>
+  return (
+    <section id="experiencia-movil" className={styles.section} aria-labelledby="administracion-web">
+      <div className={styles.layout}>
+        <LandingReveal motion="left" className={styles.intro}>
+          <p className={styles.eyebrow}>Administración intuitiva</p>
+          <h2 id="administracion-web">Tu sitio web o tienda <em>autoadministrable.</em></h2>
+          <p>Cambia fotos y textos, agrega productos o actualiza precios desde un panel fácil de usar, sin necesidad de programar.</p>
+          <p><strong>Te guiamos paso a paso</strong> para que aprendas a editar, revisar y publicar los cambios por tu cuenta.</p>
+          <Link href="#contacto" className={styles.action}>Cotizar mi proyecto <ArrowRight size={16} aria-hidden="true" /></Link>
+        </LandingReveal>
+        <CatalogPreview />
       </div>
-    </div>
-  </section>;
+    </section>
+  );
 }

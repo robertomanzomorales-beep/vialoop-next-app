@@ -15,14 +15,14 @@ import homeStyles from "@/app/page.module.css";
 
 export const metadata: Metadata = {
   title: "Diseño web para empresas en Chile",
-  description: "Sitios web corporativos, catálogos y cotizadores con hosting y dominio incluidos. Conoce nuestros proyectos en Chile y cotiza el tuyo.",
+  description: "Sitios web y tiendas autoadministrables, catálogos y cotizadores con hosting y dominio incluidos. Te guiamos para que puedas actualizar tu contenido.",
   alternates: { canonical: "/diseno-web" },
-  openGraph: { title: "Tu próxima web, con Vialoop", description: "Conoce sitios que diseñamos para empresas en Chile. Tu proyecto incluye hosting, dominio y acompañamiento hasta la publicación.", url: "/diseno-web", siteName: "Vialoop", locale: "es_CL", type: "website" },
+  openGraph: { title: "Tu próxima web, con Vialoop", description: "Diseñamos sitios web y tiendas autoadministrables para empresas en Chile. Incluimos hosting y dominio, y te enseñamos a usar tu panel.", url: "/diseno-web", siteName: "Vialoop", locale: "es_CL", type: "website" },
 };
 
 const questions = [
   { q: "¿Qué incluye el diseño de mi sitio web?", a: "Incluye diseño, desarrollo, adaptación a celulares, publicación, hosting y dominio. Antes de comenzar acordamos contigo las secciones, los contenidos y las funciones que necesita tu empresa." },
-  { q: "¿Me acompañan si no sé por dónde empezar?", a: "Sí. Conversamos sobre tu empresa, tus servicios y lo que quieres comunicar. Te orientamos para ordenar la información, elegir las secciones y revisar el diseño antes de publicar." },
+  { q: "¿Me acompañan si no sé por dónde empezar?", a: "Sí. Conversamos sobre tu empresa, tus servicios y lo que quieres comunicar. Te orientamos para ordenar la información y revisar el diseño antes de publicar. Si eliges un sitio o una tienda autoadministrable, te enseñamos a usar el panel con ejemplos de tu propio proyecto." },
   { q: "¿El hosting y el dominio están incluidos?", a: "Sí. Incluimos ambos en todos los sitios web. Te ayudamos a elegir un dominio disponible o a conectar el que ya tienes. La propuesta detalla la vigencia y las condiciones de renovación." },
   { q: "¿Qué información tengo que entregar?", a: "Idealmente, tu logotipo, una descripción de tu empresa, servicios, datos de contacto y fotografías que tengas autorización para usar. Revisamos contigo lo que falta. Si necesitas producción de contenido o fotografía, lo evaluamos en la propuesta." },
   { q: "¿La página se verá bien en celulares?", a: "Sí. Adaptamos el diseño, la navegación y los formularios para móviles, tablets y computadores, y revisamos su funcionamiento antes de publicar." },

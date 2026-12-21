@@ -152,15 +152,15 @@
 .header:not([data-scrolled="true"]) .popover { max-height:calc(100dvh - var(--header-height) - 60px); }
 .popover {
   position:absolute;
-  width:240px;
-  left:-18px;
+  width:248px;
+  left:-21px;
   top:calc(100% + 3px);
   max-height:calc(100dvh - var(--header-height) - 14px);
   overflow-y:auto;
-  padding:9px;
-  background:#0c1a31;
-  border:1px solid #a1c4fa36;
-  border-radius:10px;
+  padding:10px;
+  background:linear-gradient(155deg,#10213c,#09162c 72%);
+  border:1px solid #a1c4fa2b;
+  border-radius:12px;
   box-shadow:0 20px 56px #00081857;
   transform-origin:25% top;
   transition:opacity 230ms ease,transform 340ms cubic-bezier(.22,.72,.22,1);
@@ -188,8 +188,8 @@
 }
 .portfolioList a:is(:hover,:focus-visible,[aria-current]) { color:#fff; }
 .popover .portfolioList a {
-  min-height:45px;
-  padding:0 14px;
+  min-height:46px;
+  padding:0 15px;
   font-size:.90625rem;
   border-radius:5px;
 }
@@ -209,6 +209,10 @@
   color:white;
 }
 .popover .portfolioList a:focus-visible { outline-offset:-2px; }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .popover .portfolioList a { transition:background-color .24s,color .24s,padding .32s cubic-bezier(.2,.72,.22,1); }
+  .popover .portfolioList a:hover { padding-left:20px; }
+}
 
 .toggle,.close {
   display:none;
@@ -241,7 +245,7 @@
   max-height:none;
   padding:0;
   border:0;
-  background:#09162c;
+  background:radial-gradient(ellipse 100% 70% at 100% 105%, #102544, transparent),#09162c;
   color:#eff3fa;
   overflow-x:hidden;
   overflow-y:auto;
@@ -249,7 +253,7 @@
   touch-action:pan-y pinch-zoom;
   scroll-padding-block:calc(var(--header-height) + 8px) 10px;
   transform:translate3d(100%,0,0);
-  transition:transform 650ms cubic-bezier(.36,.02,.16,1);
+  transition:transform 630ms cubic-bezier(.29,.08,.14,1);
 }
 .dialog[open] { display:flex; flex-direction:column; }
 .dialog[data-open] { transform:translate3d(0,0,0); }
@@ -261,11 +265,12 @@
 }
 .dialog[data-closing] {
   transform:translate3d(100%,0,0);
-  transition:transform 345ms cubic-bezier(.48,.04,.33,1);
+  transition:transform 420ms cubic-bezier(.46,.02,.22,1);
   pointer-events:none;
 }
-.dialog::backdrop { background:transparent; transition:background-color .42s; }
-.dialog[data-open]:not([data-closing])::backdrop { background:rgb(3 9 20 / 44%); }
+.dialog::backdrop { background:#030914; opacity:0; transition:opacity .34s; }
+.dialog[data-open]:not([data-closing])::backdrop { opacity:var(--veil,.42); }
+.dialog[data-swiping]::backdrop { transition:none; }
 
 .mobileTop {
   position:sticky;
@@ -291,8 +296,8 @@
   display:flex;
   align-items:center;
   min-height:clamp(46px,6.25svh,56px);
-  font-size:1.0625rem;
-  font-weight:495;
+  font-size:clamp(1.0625rem,2.3svh,1.125rem);
+  font-weight:500;
   line-height:1.35;
   letter-spacing:-.016em;
   color:#e4eaf3;
@@ -302,19 +307,20 @@
 .mobileNav a[aria-current]::after {
   content:"";
   margin-left:auto;
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:#c2d4ed;
+  width:16px;
+  height:2px;
+  border-radius:2px;
+  background:#b7d4ff;
 }
 .menuEyebrow {
   margin:clamp(20px,4svh,42px) 0 10px;
-  font-size:.75rem;
+  font-family:var(--vl-label);
+  font-size:.7rem;
   font-weight:535;
   line-height:1.4;
   letter-spacing:.1em;
   text-transform:uppercase;
-  color:#a3b4cd;
+  color:#a8c3e8;
 }
 .mobileNav .portfolioList a { min-height:clamp(44px,5.45svh,50px); }
 .mobileBottom { display:grid; gap:9px; padding-top:clamp(16px,3dvh,30px); margin-top:auto; }
@@ -389,10 +395,10 @@
 
 @media(prefers-reduced-motion:no-preference) {
   .dialog[data-open] .mobileLink {
-    animation:linkEnter 505ms cubic-bezier(.22,.73,.2,1) calc(175ms + var(--link-index)*39ms) backwards;
+    animation:linkEnter 480ms cubic-bezier(.23,.72,.17,1) calc(120ms + var(--link-index)*35ms) backwards;
   }
-  .dialog[data-open] .work { animation:lift 480ms cubic-bezier(.2,.71,.2,1) 360ms backwards; }
-  .dialog[data-open] .mobileBottom { animation:lift 520ms cubic-bezier(.2,.71,.2,1) 385ms backwards; }
+  .dialog[data-open] .work { animation:lift 510ms cubic-bezier(.2,.71,.2,1) 280ms backwards; }
+  .dialog[data-open] .mobileBottom { animation:lift 480ms cubic-bezier(.2,.71,.2,1) 315ms backwards; }
   .dialog[data-open] .close .toggleGlyph { animation:turn .56s cubic-bezier(.22,.73,.2,1) .15s backwards; }
   .mobileLink span,.quote,.close { transition:scale .23s,opacity .23s,background-color .28s,color .28s; }
   .mobileLink span { transform-origin:left; }
@@ -400,8 +406,8 @@
   .quote:active { scale:.985; }
 }
 
-@keyframes linkEnter { from { opacity:0; transform:translate3d(46px,9px,0); } to { opacity:1; transform:none; } }
-@keyframes lift { from { opacity:0; transform:translate3d(0,28px,0); } to { opacity:1; transform:none; } }
+@keyframes linkEnter { from { opacity:0; transform:translate3d(32px,0,0); } to { opacity:1; transform:none; } }
+@keyframes lift { from { opacity:0; transform:translate3d(0,18px,0); } to { opacity:1; transform:none; } }
 @keyframes turn { from { opacity:0; transform:rotate(-70deg); } to { opacity:1; transform:none; } }
 
 @media(prefers-reduced-motion:reduce) {
