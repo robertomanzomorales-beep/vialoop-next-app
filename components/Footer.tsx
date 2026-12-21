@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "@/components/NavigationMotion";
-import { ArrowRight, ArrowUp, Instagram } from "lucide-react";
+import Link, { QuoteLink } from "@/components/NavigationMotion";
+import { ArrowRight, ArrowUp, Instagram, Mail, Phone } from "lucide-react";
 import CookieSettingsButton from "@/components/privacy/CookieSettingsButton";
 import { webProjects } from "@/lib/web-design-projects";
 import { RevealGroup } from "./Reveal";
@@ -89,12 +89,12 @@ export default function Footer() {
 
           <div data-scroll-reveal data-scroll-delay="120" className={styles.contact}>
             <h2>Contacto</h2>
-            <a href="mailto:dloayza@vialoop.cl">dloayza@vialoop.cl</a>
-            <a href="tel:+56974330586">+56 9 7433 0586</a>
+            <a href="mailto:dloayza@vialoop.cl"><Mail size={14} aria-hidden="true" />dloayza@vialoop.cl</a>
+            <a href="tel:+56974330586"><Phone size={14} aria-hidden="true" />+56 9 7433 0586</a>
             <a className={styles.instagram} href="https://www.instagram.com/vialoop.cl/" target="_blank" rel="noopener noreferrer">
               <Instagram size={15} aria-hidden="true" /> Instagram
             </a>
-            <Link className={styles.cta} href="/contacto">Cotizar proyecto <ArrowRight size={16} aria-hidden="true" /></Link>
+            <QuoteLink className={styles.cta}>Cotizar proyecto <ArrowRight size={16} aria-hidden="true" /></QuoteLink>
           </div>
         </RevealGroup>
 

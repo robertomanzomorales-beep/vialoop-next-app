@@ -4,7 +4,7 @@ import { ArrowRight, ChevronDown, Mail, Phone, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSiteNavigation } from "./NavigationMotion";
+import { QuoteLink, useSiteNavigation } from "./NavigationMotion";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import styles from "./MainMenu.module.css";
 
@@ -120,6 +120,8 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
       inicio: "", clientes: "#clientes", servicios: "#servicios",
       "experiencia-clientes": "#testimonios", "sistemas-para-empresas": "#servicios",
       testimonios: "#testimonios", contacto: "#contacto",
+    } : pathname === "/diseno-web" ? {
+      trabajos: "#portafolio-completo",
     } : pathname === "/software-a-medida" ? {
       seguridad: "#seguridad", auditoria: "#seguridad", soluciones: "#soluciones",
     } : {};
@@ -214,19 +216,54 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
   const references = navigation.filter(({ href }) => href === "/#clientes" || href === "/#testimonios");
   const mainLinks = navigation.filter(item => !references.includes(item) && item.href !== "/contacto");
   const workActive = references.some(item => isActive(item.href)) || activeSection === "#portafolio-completo" || activeSection === "#soluciones";
-  const service = pathname === "/diseno-web" ? "web"
-    : pathname === "/hosting" ? "hosting"
-    : pathname === "/software-a-medida" ? (activeSection === "#seguridad" ? "seguridad" : "sistema")
-    : "";
-  const quoteHref = pathname === "/contacto" ? "#contacto-vialoop"
-    : service ? `/contacto?servicio=${service}` : "/contacto";
+  const navRef = useRef<HTMLElement>(null);
+
+  // One underline follows the pointer or keyboard and returns to the current section.
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav || !("ResizeObserver" in window)) return;
+    const selector = `.${styles.navLink}`;
+    function place(preview?: Element | null) {
+      if (!nav || !nav.clientWidth) return;
+      const current = preview ?? nav.querySelector(`${selector}:is([aria-expanded="true"],:focus-visible)`)
+        ?? nav.querySelector(`${selector}:is([aria-current],[data-active])`);
+      nav.dataset.indicator = "";
+      nav.style.setProperty("--line-opacity", current ? "1" : "0");
+      if (!current) return;
+      const rect = current.getBoundingClientRect();
+      nav.style.setProperty("--line-x", `${rect.left - nav.getBoundingClientRect().left + 4}px`);
+      nav.style.setProperty("--line-width", `${rect.width - 8}px`);
+    }
+    function preview(event: Event) {
+      if (event instanceof PointerEvent && event.pointerType !== "mouse") return;
+      if (event.target instanceof Element) {
+        const link = event.target.closest(selector);
+        if (link) place(link);
+      }
+    }
+    const reset = () => place();
+    reset();
+    const observer = new ResizeObserver(reset);
+    observer.observe(nav);
+    nav.addEventListener("pointerover", preview);
+    nav.addEventListener("pointerleave", reset);
+    nav.addEventListener("focusin", preview);
+    nav.addEventListener("focusout", reset);
+    return () => {
+      observer.disconnect();
+      nav.removeEventListener("pointerover", preview);
+      nav.removeEventListener("pointerleave", reset);
+      nav.removeEventListener("focusin", preview);
+      nav.removeEventListener("focusout", reset);
+    };
+  }, [activeHref, workActive, portfolioOpen]);
 
   const quote = (mobile = false) => (
-    <Link href={quoteHref} onNavigate={event => followLink(event, quoteHref)}
+    <QuoteLink security={activeSection === "#seguridad"} onFollow={followLink}
       className={styles.quote} aria-current={isActive("/contacto") ? "page" : undefined}>
       <span>Cotizar<span className={!mobile ? styles.longLabel : undefined}> proyecto</span></span>
       <ArrowRight size={16} aria-hidden="true" />
-    </Link>
+    </QuoteLink>
   );
 
   function showcaseLinks(compact = false) {
@@ -238,7 +275,8 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
             <span className={styles.projectLabel}>{item.title}<small>{item.hint}</small></span>
             <ArrowRight size={15} aria-hidden="true" />
           </>;
-          return <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)}>{content}</Link>;
+          return <Link key={item.href} href={item.href} aria-current={pathname + activeSection === item.href ? "location" : undefined}
+            onNavigate={event => followLink(event, item.href)}>{content}</Link>;
         })}
       </div>
       <div className={styles.references}>
@@ -255,7 +293,7 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
     <header ref={headerRef} className={styles.header}>
       <div className={styles.bar}>
         <Link href="/" aria-label="Ir al inicio de Vialoop" className={styles.brand} onNavigate={event => followLink(event, "/")}><Brand /></Link>
-        <nav aria-label="Navegación principal" className={styles.desktopNav}>
+        <nav ref={navRef} aria-label="Navegación principal" className={styles.desktopNav}>
           {mainLinks.map(item => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)}
             className={styles.navLink} aria-current={!workActive && isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>{item.label}</Link>)}
           <div ref={portfolioRef} className={styles.portfolio}
@@ -296,6 +334,7 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
             className={styles.mobileLink} style={{ "--link-index": index } as CSSProperties}
             aria-current={!workActive && isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>
             <span>{item.label}</span>
+            <ArrowRight size={19} aria-hidden="true" />
           </Link>)}
           <p className={styles.menuEyebrow}>Portafolio</p>
           {showcaseLinks(true)}

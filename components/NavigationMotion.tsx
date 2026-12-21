@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useTransition, type ComponentProps, type ReactNode } from "react";
 import styles from "./NavigationMotion.module.css";
 
@@ -21,6 +21,22 @@ export default function SiteLink({ href, ...props }: Omit<ComponentProps<typeof 
     event.preventDefault();
     navigate(href);
   }} />;
+}
+
+// Header and footer should carry the same service into the inquiry.
+type QuoteProps = Pick<ComponentProps<typeof Link>, "className" | "children" | "aria-current"> & {
+  security?: boolean;
+  onFollow?: (event: { preventDefault: () => void }, href: string) => void;
+};
+export function QuoteLink({ security, onFollow, ...props }: QuoteProps) {
+  const path = usePathname();
+  const service = path === "/diseno-web" ? "web"
+    : path === "/hosting" ? "hosting"
+    : path === "/software-a-medida" ? (security ? "seguridad" : "sistema") : "";
+  const href = path === "/contacto" ? "#contacto-vialoop"
+    : service ? `/contacto?servicio=${service}` : "/contacto";
+  return onFollow ? <Link {...props} href={href} onNavigate={event => onFollow(event, href)} />
+    : <SiteLink {...props} href={href} />;
 }
 
 function anchor(url: URL) {

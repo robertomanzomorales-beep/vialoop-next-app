@@ -11,32 +11,49 @@
 .mark img { display: block; width: 29px; height: 29px; object-fit: contain; opacity: .84; filter: saturate(.82); transition: filter 250ms ease, opacity 250ms ease; }
 .mark:hover { color: #f2f7ff; }
 .mark:hover img { filter: none; opacity: 1; }
-.clients .rows { gap: 10px; }
-.clients .list { gap: 48px; padding-right: 48px; }
-.clients .mark { min-width: 142px; min-height: 82px; }
-.clients .mark img { width: auto; height: 76px; max-width: 210px; filter: grayscale(1) invert(1) brightness(1.45); mix-blend-mode: screen; opacity: .8; }
-.clients .mark:hover img { filter: grayscale(1) invert(1) brightness(1.45); opacity: 1; }
-.clients .track { animation-duration: 62s; }
-.clients .reverse { animation-duration: 70s; }
+.clients {
+  --mark-width: 146px;
+  --mark-height: 94px;
+  --mark-gap: clamp(34px, 3.7vw, 56px);
+}
+.clients .rows { gap: 0; padding-block: 5px; }
+.clients .list { gap: var(--mark-gap); padding-right: var(--mark-gap); }
+.clients .mark { min-width: 0; width: var(--mark-width); height: var(--mark-height); }
+.clients .mark img {
+  width: 100%;
+  height: 100%;
+  filter: grayscale(1) invert(1) brightness(1.68);
+  mix-blend-mode: screen;
+  opacity: .85;
+}
+.clients .mark:hover img { opacity: 1; }
+.clients .mark[data-brand="HotTap Chile"] img { filter: grayscale(1); mix-blend-mode: normal; }
+.clients .mark[data-brand="SyM Solar Chile"] img { width: 45%; }
+.clients .mark[data-brand="Afüen"] img { width: 84%; }
+.clients .mark[data-brand="Rerchar"] img { width: 88%; }
+.clients .track { animation-duration: 58s; }
+.clients .reverse { animation-duration: 60s; }
 @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-33.333333%); } }
 @media (max-width: 700px) {
   .rows { gap: 12px; padding-top: 8px; }
   .list { gap: 30px; padding-right: 30px; }
   .mark { min-width: 116px; gap: 10px; min-height: 47px; font-size: 14px; }
   .mark img { width: 26px; height: 26px; }
-  .clients .list { gap: 30px; padding-right: 30px; }
-  .clients .mark { min-width: 112px; min-height: 67px; }
-  .clients .mark img { height: 61px; max-width: 172px; }
+  .clients { --mark-width: 112px; --mark-height: 74px; --mark-gap: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .track { width: 100%; animation: none; transform: none; will-change: auto; }
   .list, .clients .list { width: 100%; padding: 0; flex-wrap: wrap; justify-content: center; gap: 18px 25px; }
+  .clients .list { display:grid; grid-template-columns:repeat(4,1fr); gap:0 14px; justify-items:center; }
+  .clients .mark { max-width:100%; }
   .list[aria-hidden="true"] { display: none; }
   .row { mask-image: none; }
   .mark, .mark img { transition: none; }
 }
 
-.clients .mark[data-brand="HotTap Chile"] img { width: clamp(129px, 13vw, 168px); height: auto; filter: grayscale(1); mix-blend-mode: normal; }
+@media (prefers-reduced-motion:reduce) and (max-width:700px) {
+  .clients .list { grid-template-columns:repeat(2,1fr); }
+}
 .clients[data-color] .mark img,.clients[data-color] .mark:hover img { filter:none; mix-blend-mode:normal; opacity:1; }
 .clients[data-color] .mark[data-brand="SyM Solar Chile"] img { filter: invert(1) hue-rotate(180deg); }
 

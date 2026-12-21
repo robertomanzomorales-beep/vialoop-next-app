@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { trackContactLead } from "@/lib/analytics/conversions";
 import { WHATSAPP_CONTACT_URL } from "@/lib/contact/whatsapp";
 import useScrollReveal from "../useScrollReveal";
@@ -43,6 +43,21 @@ export default function ContactForm({
   const [result, setResult] = useState<Result>({ status: "idle", message: "" });
   const sectionRef = useRef<HTMLElement>(null);
   useScrollReveal(sectionRef, "[data-scroll-reveal]", result.status === "success" ? 1 : 0);
+  const confirmation = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const panel = confirmation.current;
+    if (result.status !== "success" || !panel || document.activeElement !== document.body) return;
+    panel.focus({ preventScroll: true });
+    const rect = panel.getBoundingClientRect();
+    const top = document.querySelector("body > header")?.getBoundingClientRect().bottom ?? 0;
+    if (rect.top < top || rect.bottom > window.innerHeight) {
+      panel.scrollIntoView({
+        block: "start",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+    }
+  }, [result.status]);
+
   const Heading = embedded ? "h2" : "h1";
   const FormHeading = embedded ? "h3" : "h2";
   const securityReview = initialService === "seguridad";
@@ -136,7 +151,7 @@ export default function ContactForm({
         </div>
         <div className={styles.formColumn}>
           {result.status === "success" ? (
-            <div data-scroll-reveal className={styles.success} role="status" aria-live="polite">
+            <div ref={confirmation} tabIndex={-1} className={styles.success} role="status" aria-live="polite">
               <span className={styles.successMark} aria-hidden="true">
                 <ContactIcon name="check" />
               </span>

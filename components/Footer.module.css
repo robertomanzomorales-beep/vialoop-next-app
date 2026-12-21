@@ -60,22 +60,23 @@
 .grid nav a::after { content:""; position:absolute; inset:auto 0 3px; height:1px; background:#86b6fa; transform:scaleX(0); transform-origin:left; transition:transform .28s; }
 .grid nav a:is(:hover,:focus-visible)::after { transform:scaleX(1); }
 
+.contact a:not(.cta) svg { flex:none; color:#acbcd1; }
 .contact .instagram { color:#a6c1e7; }
 .contact .cta {
   padding:0 17px;
   min-height:44px;
   margin-top:14px;
   gap:16px;
-  border:1px solid #97c0f55c;
-  background:#648ac219;
-  color:#eff6ff;
-  font-weight:500;
-  border-radius:8px;
-  transition:background-color .2s,border-color .2s;
+  border:1px solid #e1ebfa85;
+  color:#f5f8fe;
+  font-weight:510;
+  border-radius:5px;
+  transition:color .28s,background-color .28s,border-color .28s;
 }
-.cta:hover { background:#2a5186a6; border-color:#92b6f899; }
-.cta svg,.top svg { color:#9fc5ff; transition:transform .28s; }
-.cta:hover svg { transform:translateX(3px); }
+.contact .cta:is(:hover,:focus-visible) { background:#f1f4fa; border-color:#f1f4fa; color:#09162c; }
+.cta svg,.top svg { transition:transform .28s; }
+.top svg { color:#9fc5ff; }
+.cta:is(:hover,:focus-visible) svg { transform:translateX(3px); }
 .top:hover svg { transform:translateY(-3px); }
 .bottom {
   position:relative;
@@ -128,12 +129,15 @@
     gap:0 8px;
   }
   .contact h2 { margin:0; }
-  .contact a { min-height:44px; }
+  .contact a { min-height:44px; white-space:nowrap; }
   .contact .instagram { grid-column:2; grid-row:1; justify-self:end; font-size:13px; }
   .contact .cta { grid-column:1/-1; justify-content:center; margin-top:10px; min-height:46px; }
   .legal { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
   .bottom { padding:16px 0 20px; }
   .bottom p { font-size:11px; }
+}
+@media(min-width:381px) and (max-width:420px) {
+  .contact a { font-size:13px; gap:6px; }
 }
 @media(max-width:380px) {
   .container { width:calc(100% - 32px); }
@@ -143,5 +147,5 @@
 }
 @media(prefers-reduced-motion:reduce) {
   .footer :is(a,button,svg), .grid nav a::after { transition:none; }
-  .cta:hover svg,.top:hover svg { transform:none; }
+  .cta:is(:hover,:focus-visible) svg,.top:hover svg { transform:none; }
 }

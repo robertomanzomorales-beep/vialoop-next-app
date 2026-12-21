@@ -14,91 +14,90 @@ const symSolar = {
   name: "SyM Solar Chile",
 };
 
-const clientLogos = [
-  {
-    src: "/logo-carrusel-afuen-v2.webp",
-    width: 352, height: 240,
-    name: "Afüen",
-  },
-  {
-    src: "/logo-carrusel-chr-v2.webp",
-    width: 636, height: 240,
-    name: "CHR Transportes",
-  },
-  {
-    src: "/logo-carrusel-empresas-hc-v2.webp",
-    width: 177, height: 240,
-    name: "Empresas HC",
-  },
-  {
-    src: "/logo-carrusel-gran-norte-v2.webp",
-    width: 195, height: 240,
-    name: "Gran Norte",
-  },
-  {
-    src: "/logo-carrusel-klp-servicios-v2.webp",
-    width: 118, height: 240,
-    name: "KLP Servicios",
-  },
-  {
-    src: "/logo-carrusel-loa-rental-v2.webp",
-    width: 589, height: 240,
-    name: "Loa Rental",
-  },
-  {
-    src: "/logo-carrusel-maryland-v2.webp",
-    width: 225, height: 240,
-    name: "Maryland",
-  },
-  {
-    src: "/logo-carrusel-profleet-v2.webp",
-    width: 502, height: 240,
-    name: "ProFleet",
-  },
-  {
-    src: "/logo-carrusel-promaq-v2.webp",
-    width: 245, height: 240,
-    name: "Promaq Servicios Industriales",
-  },
-  {
-    src: "/logo-carrusel-rerchar-v2.webp",
-    width: 384, height: 240,
-    name: "Rerchar",
-  },
-  {
-    src: "/logook-rio-loa-carrusel-240px.webp",
-    width: 384, height: 240,
-    name: "Ferretería Río Loa",
-  },
-  {
-    src: "/logo-carrusel-rohuer-ingenieria-v2.webp",
-    width: 264, height: 240,
-    name: "Rohuer Ingeniería",
-  },
-  {
-    src: "/logo-carrusel-romaa-v2.webp",
-    width: 136, height: 240,
-    name: "ROMAA",
-  },
-  {
-    src: "/logo-carrusel-serven-v2.webp",
-    width: 496, height: 240,
-    name: "Serven Supply Chain",
-  },
-  {
-    src: "/logo-carrusel-transportes-greducam-v2.webp",
-    width: 636, height: 240,
-    name: "Transportes Greducam",
-  },
+const afuen = {
+  src: "/logo-carrusel-afuen-v2.webp",
+  width: 352, height: 240,
+  name: "Afüen",
+};
+const hc = {
+  src: "/logo-carrusel-empresas-hc-v2.webp",
+  width: 177, height: 240,
+  name: "Empresas HC",
+};
+const granNorte = {
+  src: "/logo-carrusel-gran-norte-v2.webp",
+  width: 195, height: 240,
+  name: "Gran Norte",
+};
+const klp = {
+  src: "/logo-carrusel-klp-servicios-v2.webp",
+  width: 118, height: 240,
+  name: "KLP Servicios",
+};
+const loaRental = {
+  src: "/logo-carrusel-loa-rental-v2.webp",
+  width: 589, height: 240,
+  name: "Loa Rental",
+};
+const maryland = {
+  src: "/logo-carrusel-maryland-v2.webp",
+  width: 225, height: 240,
+  name: "Maryland",
+};
+const proFleet = {
+  src: "/logo-carrusel-profleet-v2.webp",
+  width: 502, height: 240,
+  name: "ProFleet",
+};
+const promaq = {
+  src: "/logo-carrusel-promaq-v2.webp",
+  width: 245, height: 240,
+  name: "Promaq Servicios Industriales",
+};
+const rerchar = {
+  src: "/logo-carrusel-rerchar-v2.webp",
+  width: 384, height: 240,
+  name: "Rerchar",
+};
+const rioLoa = {
+  src: "/logook-rio-loa-carrusel-240px.webp",
+  width: 384, height: 240,
+  name: "Ferretería Río Loa",
+};
+const rohuer = {
+  src: "/logo-carrusel-rohuer-ingenieria-v2.webp",
+  width: 264, height: 240,
+  name: "Rohuer Ingeniería",
+};
+const romaa = {
+  src: "/logo-carrusel-romaa-v2.webp",
+  width: 136, height: 240,
+  name: "ROMAA",
+};
+const serven = {
+  src: "/logo-carrusel-serven-v2.webp",
+  width: 496, height: 240,
+  name: "Serven Supply Chain",
+};
+const greducam = {
+  src: "/logo-carrusel-transportes-greducam-v2.webp",
+  width: 636, height: 240,
+  name: "Transportes Greducam",
+};
+
+// Alternate wide wordmarks and compact symbols to balance both tracks.
+const homeRows = [
+  [hotTap, granNorte, afuen, hc, loaRental, klp, proFleet, maryland],
+  [symSolar, rerchar, promaq, greducam, romaa, rioLoa, rohuer, serven],
 ];
+const webClients = [hotTap, afuen, symSolar, granNorte, promaq, loaRental, hc, rioLoa, klp, rohuer];
 
 export default function ClientsLoop({ appearance = "default", showProof = true }: { appearance?: "default" | "landing"; showProof?: boolean }) {
   if (appearance === "landing") {
-    const marks = [hotTap, clientLogos[0], symSolar, ...[3, 8, 5, 2, 10, 4, 11].map(index => clientLogos[index])];
     return <section id="clientes" className={`${styles.section} ${styles.landing}`} aria-labelledby="clientes-vialoop">
       <div className={styles.container}>
         <LandingReveal><h2 id="clientes-vialoop" className={styles.trustTitle}>Empresas que nos confiaron su sitio web.</h2></LandingReveal>
-        <LandingReveal motion="focus" delay={100}><BrandMarquee variant="clients" colored label="Logos de clientes" rows={[marks]} /></LandingReveal>
+        <LandingReveal motion="focus" delay={100}><BrandMarquee variant="clients" colored label="Logos de clientes" rows={[webClients]} /></LandingReveal>
         {showProof && <LandingReveal delay={160}><p className={styles.trustProof}><strong>+250 sitios web realizados.</strong> Para empresas de distintos rubros.</p></LandingReveal>}
       </div>
     </section>;
@@ -137,10 +136,7 @@ export default function ClientsLoop({ appearance = "default", showProof = true }
             </h2>
           </div>
         </LandingReveal>
-        <LandingReveal delay={100}><BrandMarquee variant="clients" label="Logos de clientes" rows={[
-          [hotTap, ...clientLogos.slice(0, 8)],
-          [symSolar, ...clientLogos.slice(8)],
-        ]} /></LandingReveal>
+        <LandingReveal delay={100}><BrandMarquee variant="clients" label="Logos de clientes" rows={homeRows} /></LandingReveal>
       </div>
     </section>
   );
