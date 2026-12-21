@@ -1,6 +1,6 @@
 import { hasAnalyticsConsent } from "../privacy/consent";
 
-const services = new Set(["web", "sistema", "google", "material", "hosting", "otro"]);
+const services = new Set(["web", "sistema", "seguridad", "google", "material", "hosting", "otro"]);
 
 function record(event: string, parameters: Record<string, string>): boolean {
   if (typeof window === "undefined") return false;

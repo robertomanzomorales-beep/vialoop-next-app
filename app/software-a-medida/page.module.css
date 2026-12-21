@@ -16,7 +16,9 @@
 .primary:active { transform: translateY(0); box-shadow: var(--action-shadow); }
 .secondary { padding: 8px 0; border-bottom: 1px solid #657b9c; }
 .secondary:hover { color: #fff; border-color: #a6c8fb; }
-.heroNote { margin: 21px 0 0; color: #8299b7; font-size: 11px; line-height: 1.8; }
+.heroNote { margin: 21px 0 0; color: #9cb0cb; font-size: 12px; line-height: 1.8; }
+.heroNote a { color: #b5cff5; text-decoration: underline; text-decoration-color: #739bd580; text-underline-offset: 4px; }
+.heroNote a:hover { color: #fff; }
 .heroStrip { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-top: 52px; padding: 24px 0; border-top: 1px solid #abc6ed20; border-bottom: 1px solid #abc6ed20; color: #8fa4c0; font-size: 11px; line-height: 1.6; letter-spacing: .02em; }
 .heroStrip a { color: #b0c9eb; text-decoration-color: #7b9dca80; text-underline-offset: 4px; }
 .heroStrip a:hover { color: #e4efff; }
@@ -43,6 +45,12 @@
 .capability svg { width: 34px; height: 34px; margin-bottom: 25px; color: #9cc6ff; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .capability h3, .steps h3 { max-width: 300px; margin: 0 0 13px; color: #e2ecfa; font-size: 18px; font-weight: 480; line-height: 1.45; letter-spacing: -.02em; }
 .capability p, .steps p { max-width: 320px; margin: 0; color: #96acc8; font-size: 13px; line-height: 1.9; }
+.security { padding: 74px 0; background: radial-gradient(ellipse at 72% 52%, #1d507641, transparent 64%), linear-gradient(105deg, #101f3566, #0c1a2d2e); }
+.securityLayout { display: grid; grid-template-columns: .92fr 1.08fr; gap: clamp(40px, 7vw, 100px); align-items: center; }
+.securityLayout > div { min-width: 0; }
+.securityCopy h2 em { display: block; }
+.securityCopy > p:not(.eyebrow) { margin: 19px 0 0; max-width: 53ch; color: #abc0db; font-size: 14px; line-height: 1.85; text-wrap: pretty; }
+.securityCopy .primary { margin-top: 26px; }
 .projectsSection { padding-top: 80px; padding-bottom: 85px; }
 .previewNote { margin: -23px 0 18px; color: #839bb9; font-size: 10px; line-height: 1.6; }
 .caseGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; align-items: stretch; }
@@ -102,6 +110,8 @@ details[open] > summary .plus::after { transform: rotate(0); }
   .faqLayout { gap: 60px; }
 }
 @media (max-width: 850px) {
+  .securityLayout { grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 610px; }
+  .securityCopy > p:not(.eyebrow) { max-width: none; }
   .hero { padding-top: 65px; }
   .hero h1 { font-size: 38px; }
   .section { padding: 72px 0; }
@@ -124,7 +134,7 @@ details[open] > summary .plus::after { transform: rotate(0); }
   .actions { gap: 22px; margin-top: 25px; }
   .primary { min-height: 46px; padding: 13px 17px; font-size: 12px; }
   .secondary { font-size: 12px; }
-  .heroNote { font-size: 10px; }
+  .heroNote a { display: block; }
   .heroStrip { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin-top: 34px; padding: 22px 0; text-align: center; font-size: 10px; }
   .softwareClients { padding: 31px 0; }
   .clientsInner { grid-template-columns: 1fr; gap: 18px; text-align: center; }

@@ -10,6 +10,7 @@ import styles from "./ContactForm.module.css";
 export type ContactService =
   | "web"
   | "sistema"
+  | "seguridad"
   | "google"
   | "material"
   | "hosting"
@@ -17,6 +18,7 @@ export type ContactService =
 const serviceNames: Record<ContactService, string> = {
   web: "Diseño web",
   sistema: "Software a medida",
+  seguridad: "Revisión de seguridad de software",
   google: "Google y visibilidad",
   material: "Material comercial",
   hosting: "Hosting y correos",
@@ -41,6 +43,7 @@ export default function ContactForm({
   useScrollReveal(sectionRef, "[data-scroll-reveal]", result.status === "success" ? 1 : 0);
   const Heading = embedded ? "h2" : "h1";
   const FormHeading = embedded ? "h3" : "h2";
+  const securityReview = initialService === "seguridad";
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (result.status === "sending") return;
@@ -100,13 +103,16 @@ export default function ContactForm({
     >
       <div className={styles.container}>
         <div className={styles.intro}>
-          <p data-scroll-reveal className={styles.eyebrow}>HABLEMOS DE TU PROYECTO</p>
+          <p data-scroll-reveal className={styles.eyebrow}>
+            {securityReview ? "SEGURIDAD Y AUDITORÍAS" : "HABLEMOS DE TU PROYECTO"}
+          </p>
           <Heading data-scroll-reveal data-scroll-delay="60" id={`${id}-title`}>
-            Conversemos de tu proyecto.
+            {securityReview ? "Revisemos tu sistema." : "Conversemos de tu proyecto."}
           </Heading>
           <p data-scroll-reveal data-scroll-delay="120">
-            Cuéntanos qué necesitas. Te ayudamos a darle forma y definir cómo
-            avanzar.
+            {securityReview
+              ? "Cuéntanos qué hace tu sistema y qué necesitas revisar. Para empezar basta una descripción general, sin claves ni datos de clientes."
+              : "Cuéntanos qué necesitas. Te ayudamos a darle forma y definir cómo avanzar."}
           </p>
           <div data-scroll-reveal data-scroll-delay="180" className={styles.direct}>
             <a href="mailto:dloayza@vialoop.cl">
@@ -225,13 +231,17 @@ export default function ContactForm({
                   </span>
                 </label>
                 <label htmlFor={`${id}-message`} className={styles.full}>
-                  <span className={styles.fieldLabel}>¿Qué te gustaría hacer? *</span>
+                  <span className={styles.fieldLabel}>
+                    {securityReview ? "¿Qué necesitas revisar?" : "¿Qué te gustaría hacer?"} *
+                  </span>
                   <span className={styles.control}>
                     <ContactIcon name="message" />
                     <textarea
                       id={`${id}-message`}
                       name="message"
-                      placeholder="Una web, un software o una idea que quieras conversar…"
+                      placeholder={securityReview
+                        ? "Por ejemplo: usamos un sistema de cotizaciones y queremos saber quién puede aprobarlas y qué queda registrado."
+                        : "Una web, un software o una idea que quieras conversar…"}
                       rows={4}
                       minLength={10}
                       maxLength={2000}

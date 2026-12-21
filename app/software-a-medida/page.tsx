@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import HomeAtmosphere from "@/components/HomeAtmosphere";
 import ContactForm from "@/components/contact/ContactForm";
 import ConnectionStudio from "@/components/software/ConnectionStudio";
 import ProjectPreview from "@/components/software/ProjectPreview";
 import IntegrationsSection from "@/components/software/IntegrationsSection";
+import SecurityExample from "@/components/software/SecurityExample";
 import LandingReveal from "@/components/web-design/LandingReveal";
 import Reveal, { RevealGroup } from "@/components/Reveal";
 import { softwareProjects } from "@/lib/software-projects";
@@ -13,11 +15,11 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Desarrollo de software a medida para empresas",
-  description: "Creamos software a medida para conectar procesos, equipos y datos. Conoce nuestros proyectos de gestión, cotizaciones y reservas en línea.",
+  description: "Desarrollamos software a medida y revisamos la seguridad de sistemas creados con IA. Conoce cómo preparar accesos, registros y respaldos para una auditoría.",
   alternates: { canonical: "/software-a-medida" },
   openGraph: {
     title: "Software que se adapta a tu empresa | Vialoop",
-    description: "Software de gestión, automatización y soluciones conectadas con la forma de trabajar de tu empresa.",
+    description: "Software a medida, automatización y revisión de seguridad para empresas que ya cuentan con un sistema o lo están creando con IA.",
     url: "/software-a-medida",
     siteName: "Vialoop",
     locale: "es_CL",
@@ -47,6 +49,14 @@ const questions = [
   {
     q: "¿El software se adapta a nuestra forma de trabajar?",
     a: "Sí. Partimos por conocer tus procesos, las personas que lo usarán y la información que necesitan. Con eso definimos el alcance y las funciones de la solución.",
+  },
+  {
+    q: "¿Pueden revisar un sistema que ya desarrollamos con IA?",
+    a: "Sí. Podemos partir por un proceso crítico, como la aprobación de cotizaciones, y revisar sus permisos, registros y respaldos. Según lo que encontremos, definimos contigo qué conviene mantener y qué corregir primero.",
+  },
+  {
+    q: "¿La revisión equivale a una auditoría formal?",
+    a: "No. Sirve para detectar brechas y reunir evidencias antes de una auditoría. Si un cliente o auditor ya te entregó una lista de requisitos, podemos usarla para definir el alcance de la revisión.",
   },
   {
     q: "¿Puedo comenzar con una necesidad puntual?",
@@ -85,7 +95,7 @@ export default function SoftwarePage() {
             <a href="/software-a-medida#contacto" className={styles.primary}>Conversemos de tu software</a>
             <a href="/software-a-medida#soluciones" className={styles.secondary}>Conoce nuestros proyectos</a>
           </div>
-          <p data-scroll-reveal data-scroll-delay="220" className={styles.heroNote}>Desde la primera conversación hasta una herramienta hecha para tu empresa.</p>
+          <p data-scroll-reveal data-scroll-delay="220" className={styles.heroNote}>¿Ya tienes un sistema? <a href="#seguridad">Revisa su seguridad antes de una auditoría.</a></p>
         </RevealGroup>
         <Reveal delay={200}><div className={styles.heroStrip} aria-label="Áreas de desarrollo">
           <span>Gestión de procesos</span><span>Automatización</span><span>Reservas y pagos</span><a href="/software-a-medida#integraciones">Integraciones</a>
@@ -118,6 +128,19 @@ export default function SoftwarePage() {
             <article className={styles.capability}><CapabilityIcon type={item.icon} /><h3>{item.title}</h3><p>{item.text}</p></article>
           </LandingReveal>)}
         </div>
+      </div>
+    </section>
+
+    <section id="seguridad" className={styles.section + " " + styles.security} aria-labelledby="security-title">
+      <div className={styles.container + " " + styles.securityLayout}>
+        <LandingReveal className={styles.securityCopy}>
+          <p className={styles.eyebrow}>SEGURIDAD DEL SOFTWARE</p>
+          <h2 id="security-title">¿Tu sistema está listo <em>para una auditoría?</em></h2>
+          <p>Si creaste tu software con IA, piensa en una cotización que ya enviaste. ¿Puedes demostrar quién aprobó el monto final y si tenía permiso para hacerlo?</p>
+          <p>En Vialoop revisamos contigo los accesos, el historial de cambios y los respaldos. Te ayudamos a definir qué corregir primero y cómo documentar las pruebas.</p>
+          <Link href="/contacto?servicio=seguridad" className={styles.primary}>Quiero revisar mi sistema</Link>
+        </LandingReveal>
+        <LandingReveal motion="focus" delay={100}><SecurityExample /></LandingReveal>
       </div>
     </section>
 

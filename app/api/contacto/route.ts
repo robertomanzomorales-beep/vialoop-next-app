@@ -7,6 +7,7 @@ const recipients = ["contacto@vialoop.cl", "dloayza@vialoop.cl"];
 const services: Record<string, string> = {
   web: "Diseño web",
   sistema: "Software a medida",
+  seguridad: "Revisión de seguridad de software",
   google: "Google y visibilidad",
   material: "Material comercial",
   hosting: "Hosting y correos",
