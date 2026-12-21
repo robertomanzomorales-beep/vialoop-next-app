@@ -50,7 +50,20 @@
 .securityLayout > div { min-width: 0; }
 .securityCopy h2 em { display: block; }
 .securityCopy > p:not(.eyebrow) { margin: 19px 0 0; max-width: 53ch; color: #abc0db; font-size: 14px; line-height: 1.85; text-wrap: pretty; }
-.securityCopy .primary { margin-top: 26px; }
+.securityCopy strong { color: #d9e7fa; font-weight: 500; }
+.securityCopy .primary, .securityCopy .secondary { margin-top: 26px; }
+.auditLink { display: block; width: fit-content; margin-top: 10px; padding: 10px 0; font-size: 13px; line-height: 1.6; color: #abc6ee; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #7c9acc80; }
+.auditLink:hover { color: #fff; }
+.audit { padding: 70px 0 42px; }
+.controls { border-top: 1px solid #a8caef38; }
+.controls details { border-bottom: 1px solid #a8caef38; }
+.controls summary { display: grid; grid-template-columns: 24px 1fr 20px; align-items: center; gap: 17px; padding: 19px 0; list-style: none; cursor: pointer; color: #dfebff; font-size: 16px; font-weight: 500; line-height: 1.45; letter-spacing: -.015em; }
+.controls summary::-webkit-details-marker { display: none; }
+.controls summary:hover, .controls details[open] summary { color: white; }
+.controls summary svg { fill: none; stroke: #9ebfeb; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+.controls details[open] svg, .controls summary:hover svg { stroke: #87ddce; }
+.controls summary small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.6; letter-spacing: normal; font-weight: 400; color: #a5bbd8; }
+.controls details p { margin: -2px 25px 22px 41px; padding-left: 16px; border-left: 2px solid #79cdbc8a; color: #c0d3ec; font-size: 13px; line-height: 1.8; text-wrap: pretty; }
 .projectsSection { padding-top: 80px; padding-bottom: 85px; }
 .previewNote { margin: -23px 0 18px; color: #839bb9; font-size: 10px; line-height: 1.6; }
 .caseGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; align-items: stretch; }
@@ -126,6 +139,8 @@ details[open] > summary .plus::after { transform: rotate(0); }
   .faqLayout { gap: 40px; }
 }
 @media (max-width: 700px) {
+  .controls summary { gap: 12px; padding: 17px 0; font-size: 15px; }
+  .controls details p { margin: 0 0 19px 36px; padding-left: 13px; }
   .container { width: calc(100% - 40px); }
   .hero { padding-top: 45px; }
   .hero h1 { max-width: 550px; font-size: clamp(29px, 7.7vw, 38px); line-height: 1.23; }

@@ -117,9 +117,9 @@ export default function SystemsSection() {
 
         <div data-scroll-reveal className={styles.softwareLinks}>
           <div>
-            <h3>¿Creaste tu software con IA?</h3>
-            <p>Revisa los accesos, el historial de cambios y los respaldos antes de una auditoría.</p>
-            <Link href="/software-a-medida#seguridad">Ver un ejemplo de revisión</Link>
+            <h3>¿Te pidieron una auditoría de software?</h3>
+            <p>Conoce qué registros y pruebas ayudan a demostrar quién aprobó una operación y cómo se pueden recuperar los datos.</p>
+            <Link href="/software-a-medida#auditoria">Ver un ejemplo de preparación</Link>
           </div>
           <div>
             <h3>Tu software también puede conectarse.</h3>

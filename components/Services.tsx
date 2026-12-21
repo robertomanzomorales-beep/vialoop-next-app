@@ -106,6 +106,18 @@ export default function Services() {
             </article>
           ))}
         </div>
+        <article data-scroll-reveal className={styles.security} aria-labelledby="home-security-title">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M16 2.5 5 7v7.5c0 7 5 12 11 15 6-3 11-8 11-15V7Z" />
+            <rect x="11.5" y="13.5" width="9" height="7.5" rx="1.5" />
+            <path d="M13 13.5V11a3 3 0 0 1 6 0v2.5M16 16.5v1.6" />
+          </svg>
+          <div>
+            <h3 id="home-security-title">¿Creaste tu software con IA? <em>Revisemos su seguridad.</em></h3>
+            <p>Revisamos el código, los accesos y las conexiones con otros servicios para detectar riesgos que podrían exponer los datos de tus clientes.</p>
+          </div>
+          <Link href="/software-a-medida#seguridad">Ver revisión de seguridad <span aria-hidden="true">→</span></Link>
+        </article>
         <div className={styles.complementaryGrid}>
           {services.slice(2).map((service, index) => (
             <article key={service.title} data-scroll-reveal data-scroll-delay={index * 70} className={styles.complementary}>

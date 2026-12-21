@@ -104,10 +104,10 @@ export default function ContactForm({
       <div className={styles.container}>
         <div className={styles.intro}>
           <p data-scroll-reveal className={styles.eyebrow}>
-            {securityReview ? "SEGURIDAD Y AUDITORÍAS" : "HABLEMOS DE TU PROYECTO"}
+            {securityReview ? "SEGURIDAD DE SOFTWARE" : "HABLEMOS DE TU PROYECTO"}
           </p>
           <Heading data-scroll-reveal data-scroll-delay="60" id={`${id}-title`}>
-            {securityReview ? "Revisemos tu sistema." : "Conversemos de tu proyecto."}
+            {securityReview ? "Revisemos la seguridad de tu sistema." : "Conversemos de tu proyecto."}
           </Heading>
           <p data-scroll-reveal data-scroll-delay="120">
             {securityReview
@@ -240,7 +240,7 @@ export default function ContactForm({
                       id={`${id}-message`}
                       name="message"
                       placeholder={securityReview
-                        ? "Por ejemplo: usamos un sistema de cotizaciones y queremos saber quién puede aprobarlas y qué queda registrado."
+                        ? "Por ejemplo: creamos un portal con IA y queremos comprobar que cada cliente solo pueda ver sus propios documentos."
                         : "Una web, un software o una idea que quieras conversar…"}
                       rows={4}
                       minLength={10}

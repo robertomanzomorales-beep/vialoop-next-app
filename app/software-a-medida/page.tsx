@@ -15,7 +15,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Desarrollo de software a medida para empresas",
-  description: "Desarrollamos software a medida y revisamos la seguridad de sistemas creados con IA. Conoce cómo preparar accesos, registros y respaldos para una auditoría.",
+  description: "Software a medida y revisión de seguridad para sistemas creados con IA. Revisamos código, sesiones, claves, API y protección de datos de clientes.",
   alternates: { canonical: "/software-a-medida" },
   openGraph: {
     title: "Software que se adapta a tu empresa | Vialoop",
@@ -45,6 +45,39 @@ const capabilities = [
   },
 ];
 
+const securityControls = [
+  {
+    title: "API y datos de clientes",
+    question: "¿Cada cliente accede solo a sus propios datos?",
+    check: "Comprobamos que el servidor valide los permisos y la empresa a la que pertenece cada documento antes de mostrarlo, modificarlo o permitir su descarga. Ocultar un botón no protege los datos.",
+    icon: "M12 2 3.5 5.5v6c0 5 4 8.5 8.5 10.5 4.5-2 8.5-5.5 8.5-10.5v-6L12 2Z M8.5 11.8l2.3 2.3 4.8-5",
+  },
+  {
+    title: "Inicio de sesión y cuentas",
+    question: "¿Qué pasa cuando alguien deja la empresa?",
+    check: "Verificamos que al desactivar una cuenta se bloqueen las sesiones abiertas. También revisamos la recuperación de contraseñas y el uso de un segundo factor para acceder al panel de administración.",
+    icon: "M15 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21v-2a6 6 0 0 1 6-6h4M15 18l2 2 5-6",
+  },
+  {
+    title: "Claves de servicios externos",
+    question: "¿Hay credenciales privadas expuestas en la aplicación?",
+    check: "Revisamos si las claves de correo, pagos o servicios de IA quedaron visibles en el navegador o en el código compartido. Si una clave se expuso, indicamos cómo reemplazarla y limitar sus permisos.",
+    icon: "M14 3a7 7 0 0 0-6.5 9.6L2 18v4h4v-3h3v-3l1.2-1.2A7 7 0 1 0 14 3ZM16 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z",
+  },
+  {
+    title: "Código generado con IA y dependencias",
+    question: "¿El sistema acepta cambios que debería rechazar?",
+    check: "Revisamos cómo el código valida los datos antes de guardarlos. Por ejemplo, comprobamos que el servidor rechace un precio no autorizado. También identificamos librerías con fallos de seguridad conocidos y priorizamos su actualización.",
+    icon: "m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16",
+  },
+  {
+    title: "Bases de datos y archivos",
+    question: "¿Los documentos privados quedan fuera del acceso público?",
+    check: "Revisamos los permisos de la base de datos, el almacenamiento de archivos y las copias de respaldo. Verificamos que los documentos privados requieran autorización y que los datos viajen cifrados.",
+    icon: "M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0Zm0 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0",
+  },
+];
+
 const questions = [
   {
     q: "¿El software se adapta a nuestra forma de trabajar?",
@@ -52,7 +85,11 @@ const questions = [
   },
   {
     q: "¿Pueden revisar un sistema que ya desarrollamos con IA?",
-    a: "Sí. Podemos partir por un proceso crítico, como la aprobación de cotizaciones, y revisar sus permisos, registros y respaldos. Según lo que encontremos, definimos contigo qué conviene mantener y qué corregir primero.",
+    a: "Sí. Partimos por los datos que maneja y quién debería tener acceso. Acordamos qué código, integraciones y configuraciones revisar. Con cuentas de prueba verificamos si los controles protegen la información y te indicamos qué corregir primero.",
+  },
+  {
+    q: "¿Qué pasa si encuentran un problema de seguridad?",
+    a: "Te explicamos qué información podría quedar expuesta y qué medidas conviene tomar. Podemos acordar la corrección y repetir la prueba para documentar el resultado.",
   },
   {
     q: "¿La revisión equivale a una auditoría formal?",
@@ -95,7 +132,7 @@ export default function SoftwarePage() {
             <a href="/software-a-medida#contacto" className={styles.primary}>Conversemos de tu software</a>
             <a href="/software-a-medida#soluciones" className={styles.secondary}>Conoce nuestros proyectos</a>
           </div>
-          <p data-scroll-reveal data-scroll-delay="220" className={styles.heroNote}>¿Ya tienes un sistema? <a href="#seguridad">Revisa su seguridad antes de una auditoría.</a></p>
+          <p data-scroll-reveal data-scroll-delay="220" className={styles.heroNote}>¿Creaste tu sistema con IA? <a href="#seguridad">Conoce nuestra revisión de seguridad</a></p>
         </RevealGroup>
         <Reveal delay={200}><div className={styles.heroStrip} aria-label="Áreas de desarrollo">
           <span>Gestión de procesos</span><span>Automatización</span><span>Reservas y pagos</span><a href="/software-a-medida#integraciones">Integraciones</a>
@@ -134,11 +171,37 @@ export default function SoftwarePage() {
     <section id="seguridad" className={styles.section + " " + styles.security} aria-labelledby="security-title">
       <div className={styles.container + " " + styles.securityLayout}>
         <LandingReveal className={styles.securityCopy}>
-          <p className={styles.eyebrow}>SEGURIDAD DEL SOFTWARE</p>
-          <h2 id="security-title">¿Tu sistema está listo <em>para una auditoría?</em></h2>
-          <p>Si creaste tu software con IA, piensa en una cotización que ya enviaste. ¿Puedes demostrar quién aprobó el monto final y si tenía permiso para hacerlo?</p>
-          <p>En Vialoop revisamos contigo los accesos, el historial de cambios y los respaldos. Te ayudamos a definir qué corregir primero y cómo documentar las pruebas.</p>
-          <Link href="/contacto?servicio=seguridad" className={styles.primary}>Quiero revisar mi sistema</Link>
+          <p className={styles.eyebrow}><span className={styles.statusDot} /> SEGURIDAD DE SOFTWARE</p>
+          <h2 id="security-title">¿Es seguro el sistema <em>que creaste con IA?</em></h2>
+          <p>Un cliente inicia sesión y ve sus facturas. ¿Qué impide que también pueda descargar las de otra empresa?</p>
+          <p>En Vialoop revisamos el código y la configuración del servidor. Con cuentas de prueba comprobamos qué datos puede consultar o modificar cada usuario.</p>
+          <p><strong>Te explicamos qué datos están en riesgo, qué corregir primero y cómo comprobar que la solución funciona.</strong></p>
+          <Link href="/contacto?servicio=seguridad" className={styles.primary}>Solicitar revisión de seguridad</Link>
+          <a href="#auditoria" className={styles.auditLink}>Preparación para auditorías</a>
+        </LandingReveal>
+        <LandingReveal motion="focus" delay={90} className={styles.controls}>
+          {securityControls.map((item, index) => (
+            <details key={item.title} name="security-controls" open={index === 0}>
+              <summary>
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d={item.icon} /></svg>
+                <span>{item.title}<small>{item.question}</small></span>
+                <span className={styles.plus} aria-hidden="true" />
+              </summary>
+              <p>{item.check}</p>
+            </details>
+          ))}
+        </LandingReveal>
+      </div>
+    </section>
+
+    <section id="auditoria" className={styles.section + " " + styles.audit} aria-labelledby="audit-title">
+      <div className={styles.container + " " + styles.securityLayout}>
+        <LandingReveal className={styles.securityCopy}>
+          <p className={styles.eyebrow}>PREPARACIÓN PARA AUDITORÍAS</p>
+          <h2 id="audit-title">¿Puedes demostrar <em>quién aprobó cada operación?</em></h2>
+          <p>Una auditoría puede pedirte el historial de una cotización, los permisos de quien la aprobó o el resultado de una prueba de recuperación.</p>
+          <p>Explora el ejemplo para ver qué evidencia conviene conservar. Si ya tienes los requisitos de un auditor, te ayudamos a identificar qué falta.</p>
+          <Link href="/contacto?servicio=seguridad" className={styles.secondary}>Preparar mi sistema para una auditoría</Link>
         </LandingReveal>
         <LandingReveal motion="focus" delay={100}><SecurityExample /></LandingReveal>
       </div>
