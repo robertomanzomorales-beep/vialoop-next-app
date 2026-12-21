@@ -1,15 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { ClipboardTextIcon } from "@phosphor-icons/react/dist/ssr/ClipboardText";
-import { UsersThreeIcon } from "@phosphor-icons/react/dist/ssr/UsersThree";
-import { FilesIcon } from "@phosphor-icons/react/dist/ssr/Files";
-import { PackageIcon } from "@phosphor-icons/react/dist/ssr/Package";
-import { WrenchIcon } from "@phosphor-icons/react/dist/ssr/Wrench";
-import { CertificateIcon } from "@phosphor-icons/react/dist/ssr/Certificate";
-import { MapPinIcon } from "@phosphor-icons/react/dist/ssr/MapPin";
-import { CalendarCheckIcon } from "@phosphor-icons/react/dist/ssr/CalendarCheck";
-import { CreditCardIcon } from "@phosphor-icons/react/dist/ssr/CreditCard";
+import {
+  CalendarCheckIcon,
+  ClipboardListIcon,
+  CreditCardIcon,
+  FileBadgeIcon,
+  FilesIcon,
+  MapPinIcon,
+  PackageIcon,
+  UsersRoundIcon,
+  WrenchIcon,
+} from "lucide-react";
 import styles from "./ConnectionStudio.module.css";
 
 const examples = [
@@ -18,8 +20,8 @@ const examples = [
     name: "Operaciones",
     description: "Coordina servicios y responsables.",
     inputs: [
-      { label: "Nueva solicitud", Icon: ClipboardTextIcon },
-      { label: "Equipo asignado", Icon: UsersThreeIcon },
+      { label: "Nueva solicitud", Icon: ClipboardListIcon },
+      { label: "Equipo asignado", Icon: UsersRoundIcon },
       { label: "Documentos", Icon: FilesIcon },
     ],
     outcome: "Un servicio con seguimiento",
@@ -33,7 +35,7 @@ const examples = [
     inputs: [
       { label: "Recepción", Icon: PackageIcon },
       { label: "Orden de trabajo", Icon: WrenchIcon },
-      { label: "Certificado", Icon: CertificateIcon },
+      { label: "Certificado", Icon: FileBadgeIcon },
     ],
     outcome: "El historial de cada equipo",
     connected: "El trabajo técnico y sus documentos se reúnen en un mismo flujo.",
@@ -93,7 +95,7 @@ export default function ConnectionStudio() {
               {example.inputs.map(({ label, Icon }) => (
                 <div className={styles.node} key={label}>
                   <span className={styles.nodeIcon} aria-hidden="true">
-                    <Icon size={21} weight="duotone" />
+                    <Icon size={16} />
                   </span>
                   <span>{label}</span>
                 </div>

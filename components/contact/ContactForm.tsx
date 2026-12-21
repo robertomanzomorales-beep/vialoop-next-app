@@ -116,11 +116,11 @@ export default function ContactForm({
           </p>
           <div data-scroll-reveal data-scroll-delay="180" className={styles.direct}>
             <a href="mailto:dloayza@vialoop.cl">
-              <ContactIcon name="mail" weight="duotone" />
+              <ContactIcon name="mail" />
               <span><small>Correo electrónico</small><strong>dloayza@vialoop.cl</strong></span>
             </a>
             <a href="tel:+56974330586">
-              <ContactIcon name="phone" weight="duotone" />
+              <ContactIcon name="phone" />
               <span><small>Teléfono</small><strong>+56 9 7433 0586</strong></span>
             </a>
             <a className={styles.whatsapp} href={WHATSAPP_CONTACT_URL} target="_blank" rel="noopener noreferrer" data-whatsapp-entry="contact_form">
@@ -128,7 +128,7 @@ export default function ContactForm({
               <span><small>Mensaje directo</small><strong>Escribir por WhatsApp</strong></span>
             </a>
             <p className={styles.location}>
-              <ContactIcon name="pin" weight="duotone" /><span>Desde Calama, para todo Chile.</span>
+              <ContactIcon name="pin" /><span>Desde Calama, para todo Chile.</span>
             </p>
           </div>
         </div>
@@ -136,7 +136,7 @@ export default function ContactForm({
           {result.status === "success" ? (
             <div data-scroll-reveal className={styles.success} role="status" aria-live="polite">
               <span className={styles.successMark} aria-hidden="true">
-                <ContactIcon name="check" weight="duotone" />
+                <ContactIcon name="check" />
               </span>
               <FormHeading>Gracias por escribirnos.</FormHeading>
               <p>{result.message}</p>
@@ -166,7 +166,7 @@ export default function ContactForm({
                 <FormHeading>Escríbenos</FormHeading>
                 {initialService && (
                   <span className={styles.context}>
-                    <ContactIcon name={securityReview ? "security" : "briefcase"} weight="duotone" />
+                    <ContactIcon name={securityReview ? "security" : "briefcase"} />
                     {serviceNames[initialService]}
                   </span>
                 )}

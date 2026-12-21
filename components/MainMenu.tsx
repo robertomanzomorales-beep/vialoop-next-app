@@ -1,15 +1,11 @@
 "use client";
 
-import { SignInIcon } from "@phosphor-icons/react/dist/ssr/SignIn";
-
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import FloatingWhatsApp from "./FloatingWhatsApp";
 import styles from "./MainMenu.module.css";
 
-const PORTAL_URL = "https://portal-vialoop.vercel.app/";
 type HomeScroll = { target: "inicio" | "servicios" | "clientes" | "testimonios"; behavior: ScrollBehavior };
 const navigation = [
   { href: "/", label: "Inicio" },
@@ -180,9 +176,7 @@ export default function MainMenu() {
           <div className={styles.desktopLinks}>
             {navigation.map(item => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)} className={`${styles.navLink} ${isActive(item.href) ? styles.active : ""}`} aria-current={isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>{item.label}</Link>)}
           </div>
-          <a href={PORTAL_URL} target="_blank" rel="noopener noreferrer" className={styles.portal}><SignInIcon size={19} weight="duotone" aria-hidden="true" /><span>Portal Vialoop</span></a>
         </nav>
-        <FloatingWhatsApp />
         <button ref={toggleRef} type="button" className={styles.toggle} aria-label="Abrir menú" aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => { restoreFocus.current = true; setClosing(false); setMobileOpen(true); }}><span className={styles.toggleLabel} aria-hidden="true">Menú</span><span className={styles.toggleGlyph} aria-hidden="true"><i /><i /></span></button>
       </div>
     </header>
@@ -201,7 +195,6 @@ export default function MainMenu() {
         <nav aria-label="Menú móvil" className={styles.mobileNav}>
           {navigation.map((item, index) => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)} className={isActive(item.href) ? styles.mobileActive : ""} style={{ "--link-index": index } as CSSProperties} aria-current={isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}><span className={styles.linkMask}><span className={styles.linkText}>{item.label}</span></span><span className={styles.currentMark} aria-hidden="true" /></Link>)}
         </nav>
-        <a href={PORTAL_URL} target="_blank" rel="noopener noreferrer" className={styles.mobilePortal} onClick={requestClose}><span className={styles.portalLabel}><SignInIcon size={19} weight="duotone" aria-hidden="true" /><span>Portal Vialoop</span></span><small>Acceso para clientes</small></a>
         <div className={styles.mobileBottom}><p>Conversemos de lo que viene.</p><a href="mailto:dloayza@vialoop.cl">dloayza@vialoop.cl</a><span>Desde Calama, para todo Chile.</span></div>
       </div>
     </dialog>

@@ -1,12 +1,14 @@
 "use client";
 
-import { TableIcon } from "@phosphor-icons/react/dist/ssr/Table";
-import { StackIcon } from "@phosphor-icons/react/dist/ssr/Stack";
-import { ArrowsClockwiseIcon } from "@phosphor-icons/react/dist/ssr/ArrowsClockwise";
-import { UsersThreeIcon } from "@phosphor-icons/react/dist/ssr/UsersThree";
-import { ChatsIcon } from "@phosphor-icons/react/dist/ssr/Chats";
-import { ChartLineUpIcon } from "@phosphor-icons/react/dist/ssr/ChartLineUp";
-import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import {
+  ArrowRightIcon,
+  ChartLineIcon,
+  LayersIcon,
+  MessagesSquareIcon,
+  RefreshCwIcon,
+  SheetIcon,
+  UsersRoundIcon,
+} from "lucide-react";
 
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
@@ -14,12 +16,12 @@ import useScrollReveal from "./useScrollReveal";
 import styles from "./SystemsSection.module.css";
 
 const challenges = [
-  { label: "Planillas que no dan abasto", Icon: TableIcon, color: "#80b9ef" },
-  { label: "Datos en distintos lugares", Icon: StackIcon, color: "#7fc5d2" },
-  { label: "Tareas manuales repetidas", Icon: ArrowsClockwiseIcon, color: "#92bad8" },
-  { label: "Equipos desconectados", Icon: UsersThreeIcon, color: "#adbce4" },
-  { label: "Seguimientos por mensajes", Icon: ChatsIcon, color: "#c2bca6" },
-  { label: "Decisiones sin datos claros", Icon: ChartLineUpIcon, color: "#d5b785" },
+  { label: "Planillas que no dan abasto", Icon: SheetIcon, color: "#80b9ef" },
+  { label: "Datos en distintos lugares", Icon: LayersIcon, color: "#85aaf0" },
+  { label: "Tareas manuales repetidas", Icon: RefreshCwIcon, color: "#92bad8" },
+  { label: "Equipos desconectados", Icon: UsersRoundIcon, color: "#adbce4" },
+  { label: "Seguimientos por mensajes", Icon: MessagesSquareIcon, color: "#91b0de" },
+  { label: "Decisiones sin datos claros", Icon: ChartLineIcon, color: "#9fbcf8" },
 ];
 
 function Connections({ mobile = false }: { mobile?: boolean }) {
@@ -38,8 +40,8 @@ function Connections({ mobile = false }: { mobile?: boolean }) {
     <svg className={styles.connections} viewBox="0 0 300 396" preserveAspectRatio="none" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="vialoop-flow-outlet" x1="230" y1="198" x2="300" y2="198" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#a9d9ec" />
-          <stop offset="1" stopColor="#d5b785" />
+          <stop stopColor="#abc8ed" />
+          <stop offset="1" stopColor="#9fbcf8" />
         </linearGradient>
       </defs>
       {challenges.map((challenge, index) => {
@@ -89,7 +91,7 @@ export default function SystemsSection() {
           <ul className={styles.challenges} aria-label="Desafíos que podemos ayudarte a resolver">
             {challenges.map((challenge, index) => (
               <li key={challenge.label} data-scroll-reveal data-scroll-delay={index * 30} className={styles.challenge} style={{ "--channel-color": challenge.color } as CSSProperties}>
-                <span className={styles.icon}><challenge.Icon weight="duotone" aria-hidden="true" /></span>
+                <span className={styles.icon}><challenge.Icon aria-hidden="true" /></span>
                 <span>{challenge.label}</span>
                 <span className={styles.port} aria-hidden="true" />
               </li>
@@ -114,12 +116,12 @@ export default function SystemsSection() {
           <div>
             <h3>¿Te pidieron una auditoría de software?</h3>
             <p>Conoce qué registros y pruebas ayudan a demostrar quién aprobó una operación y cómo se pueden recuperar los datos.</p>
-            <Link href="/software-a-medida#auditoria">Ver ejemplo de preparación <ArrowRightIcon size={17} aria-hidden="true" /></Link>
+            <Link href="/software-a-medida#auditoria">Ver ejemplo de preparación <ArrowRightIcon size={15} aria-hidden="true" /></Link>
           </div>
           <div>
             <h3>Tu software también puede conectarse.</h3>
             <p>WhatsApp, facturación compatible con SII, inteligencia artificial y pagos en línea.</p>
-            <Link href="/software-a-medida#integraciones">Explorar integraciones <ArrowRightIcon size={17} aria-hidden="true" /></Link>
+            <Link href="/software-a-medida#integraciones">Explorar integraciones <ArrowRightIcon size={15} aria-hidden="true" /></Link>
           </div>
         </div>
       </div>

@@ -1,14 +1,15 @@
-import { ShieldCheckIcon } from "@phosphor-icons/react/dist/ssr/ShieldCheck";
-import { FingerprintIcon } from "@phosphor-icons/react/dist/ssr/Fingerprint";
-import { KeyIcon } from "@phosphor-icons/react/dist/ssr/Key";
-import { CodeBlockIcon } from "@phosphor-icons/react/dist/ssr/CodeBlock";
-import { DatabaseIcon } from "@phosphor-icons/react/dist/ssr/Database";
-import { TreeStructureIcon } from "@phosphor-icons/react/dist/ssr/TreeStructure";
-import { FoldersIcon } from "@phosphor-icons/react/dist/ssr/Folders";
-import { LightningIcon } from "@phosphor-icons/react/dist/ssr/Lightning";
-import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
-import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
+import {
+  ArrowRightIcon,
+  ChevronDownIcon,
+  CodeXmlIcon,
+  DatabaseIcon,
+  FoldersIcon,
+  KeyRoundIcon,
+  LockKeyholeIcon,
+  UserRoundCheckIcon,
+  WorkflowIcon,
+  ZapIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -42,7 +43,7 @@ const capabilities = [
   {
     title: "Operación conectada",
     text: "Organiza servicios, tareas, responsables y avances en un espacio construido alrededor de tu trabajo.",
-    Icon: TreeStructureIcon,
+    Icon: WorkflowIcon,
   },
   {
     title: "Información a mano",
@@ -52,7 +53,7 @@ const capabilities = [
   {
     title: "Procesos que avanzan",
     text: "Automatiza pasos repetitivos y evalúa conexiones con las herramientas que tu empresa utiliza.",
-    Icon: LightningIcon,
+    Icon: ZapIcon,
   },
 ];
 
@@ -61,25 +62,25 @@ const securityControls = [
     title: "Acceso a datos de clientes",
     question: "¿Cada cliente accede solo a sus propios datos?",
     check: "Comprobamos que el servidor valide los permisos y la empresa a la que pertenece cada documento antes de mostrarlo, modificarlo o permitir su descarga. Ocultar un botón no protege los datos.",
-    Icon: ShieldCheckIcon,
+    Icon: LockKeyholeIcon,
   },
   {
     title: "Inicio de sesión y cuentas",
     question: "¿Qué pasa cuando alguien deja la empresa?",
     check: "Verificamos que al desactivar una cuenta se bloqueen las sesiones abiertas. También revisamos la recuperación de contraseñas y el uso de un segundo factor para acceder al panel de administración.",
-    Icon: FingerprintIcon,
+    Icon: UserRoundCheckIcon,
   },
   {
     title: "Claves de servicios externos",
     question: "¿Hay credenciales privadas expuestas en la aplicación?",
     check: "Revisamos si las claves de correo, pagos o servicios de IA quedaron visibles en el navegador o en el código compartido. Si una clave se expuso, indicamos cómo reemplazarla y limitar sus permisos.",
-    Icon: KeyIcon,
+    Icon: KeyRoundIcon,
   },
   {
     title: "Código generado con IA y librerías",
     question: "¿Podría un usuario cambiar el precio de una cotización sin permiso?",
     check: "Revisamos cómo el código valida los datos antes de guardarlos. Por ejemplo, comprobamos que el servidor rechace un precio no autorizado. También identificamos librerías con fallos de seguridad conocidos y priorizamos su actualización.",
-    Icon: CodeBlockIcon,
+    Icon: CodeXmlIcon,
   },
   {
     title: "Bases de datos y archivos",
@@ -167,7 +168,7 @@ export default function SoftwarePage() {
         </LandingReveal>
         <div className={styles.capabilities}>
           {capabilities.map((item, index) => <LandingReveal key={item.title} delay={index * 80}>
-            <article className={styles.capability}><item.Icon size={35} weight="duotone" aria-hidden="true" /><h3>{item.title}</h3><p>{item.text}</p></article>
+            <article className={styles.capability}><h3><item.Icon size={18} aria-hidden="true" />{item.title}</h3><p>{item.text}</p></article>
           </LandingReveal>)}
         </div>
       </div>
@@ -181,16 +182,16 @@ export default function SoftwarePage() {
           <p>Tu cliente entra al portal para descargar una factura. ¿Qué impide que pueda ver también las de otra empresa?</p>
           <p>Revisamos el código y el servidor. Con cuentas de prueba comprobamos qué datos puede ver o modificar cada usuario.</p>
           <p><strong>Te mostramos los riesgos, qué corregir primero y cómo verificar cada solución.</strong></p>
-          <Link href="/contacto?servicio=seguridad" className={styles.primary}>Solicitar revisión de seguridad <ArrowRightIcon aria-hidden="true" size={18} /></Link>
+          <Link href="/contacto?servicio=seguridad" className={styles.primary}>Solicitar revisión de seguridad <ArrowRightIcon aria-hidden="true" size={16} /></Link>
           <a href="#auditoria" className={styles.auditLink}>Preparación para auditorías</a>
         </LandingReveal>
         <LandingReveal motion="focus" delay={90} className={styles.controls}>
           {securityControls.map((item, index) => (
             <details key={item.title} name="security-controls" open={index === 0}>
               <summary>
-                <span className={styles.controlIcon}><item.Icon size={28} weight="duotone" aria-hidden="true" /></span>
+                <item.Icon size={18} className={styles.controlIcon} aria-hidden="true" />
                 <span>{item.title}<small>{item.question}</small></span>
-                <CaretDownIcon size={18} weight="bold" className={styles.chevron} aria-hidden="true" />
+                <ChevronDownIcon size={16} className={styles.chevron} aria-hidden="true" />
               </summary>
               <p>{item.check}</p>
             </details>
@@ -233,7 +234,7 @@ export default function SoftwarePage() {
               <details className={styles.caseDetails}>
                 <summary>Conocer el proyecto <span className={styles.plus} aria-hidden="true" /></summary>
                 <div><p>{project.description}</p><ul>{project.capabilities.map(capability => <li key={capability}>{capability}</li>)}</ul>
-                  {project.website && <a href={project.website} target="_blank" rel="noopener noreferrer">Visitar sitio web <ArrowUpRightIcon aria-hidden="true" size={16} /></a>}
+                  {project.website && <a href={project.website} target="_blank" rel="noopener noreferrer">Visitar sitio web <ArrowRightIcon aria-hidden="true" size={14} /></a>}
                 </div>
               </details>
             </article>

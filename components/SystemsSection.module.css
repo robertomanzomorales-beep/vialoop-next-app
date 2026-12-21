@@ -89,19 +89,9 @@
   transition: border-color 300ms ease, background 300ms ease, box-shadow 300ms ease;
 }
 
-.icon {
-  display: grid;
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--channel-color) 28%, transparent);
-  border-radius: 9px;
-  background: #050e1c80;
-  color: var(--channel-color);
-}
+.icon { display: flex; flex: none; color: #9eb9df; }
+.icon svg { width: 17px; height: 17px; }
 
-.icon svg { width: 24px; height: 24px; }
 
 .port {
   position: absolute;
@@ -175,9 +165,9 @@
   vector-effect: non-scaling-stroke;
 }
 
-.hubHalo { fill: #89cad325; filter: blur(6px); }
-.hubRing { stroke: #a9d9ec33; stroke-width: 1; }
-.hubCore { fill: #d6f4ff; filter: drop-shadow(0 0 5px #a7e9fa); }
+.hubHalo { fill: #8aacf125; filter: blur(6px); }
+.hubRing { stroke: #a4c6f333; stroke-width: 1; }
+.hubCore { fill: #dbeaff; filter: drop-shadow(0 0 5px #afcbff); }
 .mobileConnections { display: none; }
 
 .flow[data-running="true"] .signal,
@@ -201,8 +191,8 @@
   z-index: 0;
   inset: -50px -35px;
   background:
-    radial-gradient(ellipse at 18% 28%, #247b8d24, transparent 65%),
-    radial-gradient(ellipse at 85% 85%, #93653b1c, transparent 62%);
+    radial-gradient(ellipse at 18% 28%, #315f9a24, transparent 65%),
+    radial-gradient(ellipse at 85% 85%, #485d941c, transparent 62%);
   filter: blur(24px);
   pointer-events: none;
   content: "";
@@ -219,7 +209,7 @@
   border-radius: 22px;
   background:
     linear-gradient(135deg, #101e2c, #101b2a 55%, #181d27) padding-box,
-    linear-gradient(130deg, #86c7d461, #99bbe324 46%, #cfaf7c57) border-box;
+    linear-gradient(130deg, #749ddd61, #99bbe324 46%, #809ecd57) border-box;
   box-shadow: 0 18px 60px #00000014, inset 0 1px #e1f0ff04;
   text-align: center;
 }
@@ -244,10 +234,10 @@
 }
 
 .solution h3 em {
-  color: #a2d0e0;
+  color: #a2bfe6;
   font-style: normal;
   font-weight: 450;
-  background: linear-gradient(100deg, #9ec5fc, #9ed6dd 55%, #d6c4a2);
+  background: linear-gradient(100deg, #9ec5fc, #93b2ed 55%, #b4c9f0);
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -311,8 +301,6 @@
   .flow { display: block; max-width: 560px; }
   .challenges { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(76px, auto); gap: 10px; }
   .challenge { padding: 12px 13px; gap: 11px; font-size: 14px; line-height: 1.45; }
-  .icon { width: 31px; height: 31px; border-radius: 8px; }
-  .icon svg { width: 22px; height: 22px; }
   .port { display: none; }
   .connections { display: none; }
   .mobileConnections { display: block; width: 100%; height: 52px; overflow: visible; }
@@ -330,8 +318,6 @@
   .eyebrow { font-size: 12px; margin-bottom: 18px; }
   .challenges { grid-auto-rows: minmax(76px, auto); }
   .challenge { padding: 11px 10px; gap: 9px; font-size: 14px; }
-  .icon { width: 28px; height: 30px; }
-  .icon svg { width: 21px; height: 21px; }
   .solution { padding: 27px 20px 24px; border-radius: 18px; }
   .solutionEyebrow { font-size: 9px; margin-bottom: 15px; }
   .solution h3 { font-size: 26px; }

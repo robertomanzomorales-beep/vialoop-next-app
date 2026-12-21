@@ -1,7 +1,6 @@
 "use client";
 
-import { SlidersHorizontalIcon } from "@phosphor-icons/react/dist/ssr/SlidersHorizontal";
-import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
+import { SlidersHorizontalIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { acceptAnalyticsCookies, rejectAnalyticsCookies, getStoredConsent, CONSENT_UPDATED_EVENT, OPEN_COOKIE_SETTINGS_EVENT } from "@/lib/privacy/consent";

@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play";
-import { PauseIcon } from "@phosphor-icons/react/dist/ssr/Pause";
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
+import { ArrowRightIcon, PauseIcon, PlayIcon } from "lucide-react";
 import LandingReveal from "./LandingReveal";
 import styles from "./MobileWebShowcase.module.css";
 
@@ -42,7 +40,7 @@ function MobilePreview() {
 
       </div>
     </div>
-    <div className={styles.caption}><div className={styles.captionTitle}><h3>{project.name}</h3><button type="button" className={styles.playback} onClick={toggle} aria-label={`${playing ? "Pausar" : "Reproducir"} versión móvil de ${project.name}`}>{playing ? <PauseIcon size={18} weight="fill" aria-hidden="true" /> : <PlayIcon size={18} weight="fill" aria-hidden="true" />}</button></div><p>{project.detail}</p><a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`Visitar ${project.name} en otra pestaña`}>Visitar sitio <ArrowUpRightIcon size={16} aria-hidden="true" /></a></div>
+    <div className={styles.caption}><div className={styles.captionTitle}><h3>{project.name}</h3><button type="button" className={styles.playback} onClick={toggle} aria-label={`${playing ? "Pausar" : "Reproducir"} versión móvil de ${project.name}`}>{playing ? <PauseIcon size={16} aria-hidden="true" /> : <PlayIcon size={16} aria-hidden="true" />}</button></div><p>{project.detail}</p><a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`Visitar ${project.name} en otra pestaña`}>Visitar sitio <ArrowRightIcon size={14} aria-hidden="true" /></a></div>
   </LandingReveal>;
 }
 

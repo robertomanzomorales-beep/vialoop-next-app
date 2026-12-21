@@ -1,9 +1,6 @@
 "use client";
 
-import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
-import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
-import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play";
-import { PauseIcon } from "@phosphor-icons/react/dist/ssr/Pause";
+import { ArrowLeftIcon, ArrowRightIcon, PauseIcon, PlayIcon } from "lucide-react";
 
 import useScrollReveal from "./useScrollReveal";
 import { useEffect, useRef, useState } from "react";
@@ -221,7 +218,7 @@ export default function Testimonials() {
 
             <div className="flex items-center gap-2">
               <button data-carousel-play type="button" onClick={() => setPlaying(value => !value)} aria-label={playing ? "Pausar testimonios automáticos" : "Activar testimonios automáticos"} aria-pressed={playing} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#a6c3e535] bg-[#a6c3e50a] text-[#c6d9f3] transition hover:bg-[#a6c3e518] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8fbaff]">
-                {playing ? <PauseIcon size={18} weight="fill" aria-hidden="true" /> : <PlayIcon size={18} weight="fill" aria-hidden="true" />}
+                {playing ? <PauseIcon size={16} aria-hidden="true" /> : <PlayIcon size={16} aria-hidden="true" />}
               </button>
               {(["prev", "next"] as const).map((direction) => (
                 <button
@@ -233,7 +230,7 @@ export default function Testimonials() {
                   aria-label={direction === "prev" ? "Ver testimonios anteriores" : "Ver más testimonios"}
                   className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#a6c3e535] bg-[#a6c3e50a] text-[#c6d9f3] transition duration-300 hover:border-[#8fbaff70] hover:bg-[#a6c3e518] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8fbaff] disabled:cursor-default disabled:opacity-30"
                 >
-                  {direction === "prev" ? <ArrowLeftIcon size={19} aria-hidden="true" /> : <ArrowRightIcon size={19} aria-hidden="true" />}
+                  {direction === "prev" ? <ArrowLeftIcon size={16} aria-hidden="true" /> : <ArrowRightIcon size={16} aria-hidden="true" />}
                 </button>
               ))}
             </div>

@@ -1,9 +1,6 @@
 "use client";
 
-import { SpeakerSlashIcon } from "@phosphor-icons/react/dist/ssr/SpeakerSlash";
-import { SpeakerHighIcon } from "@phosphor-icons/react/dist/ssr/SpeakerHigh";
-import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play";
-import { PauseIcon } from "@phosphor-icons/react/dist/ssr/Pause";
+import { PauseIcon, PlayIcon, Volume2Icon, VolumeXIcon } from "lucide-react";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -131,12 +128,12 @@ export default function ClientTestimonial() {
             <Image src="/osvaldo-testimonio-poster.webp" alt="" aria-hidden="true" fill unoptimized sizes="(max-width: 700px) 244px, 286px" className={styles.videoPoster} />
             <div className={styles.videoShade} aria-hidden="true" />
             <button type="button" className={styles.soundControl} onClick={toggleSound} aria-pressed={!muted} aria-label={muted ? "Escuchar testimonio de Osvaldo" : "Silenciar testimonio de Osvaldo"}>
-              {muted ? <SpeakerSlashIcon weight="fill" aria-hidden="true" /> : <SpeakerHighIcon weight="fill" aria-hidden="true" />}
+              {muted ? <VolumeXIcon aria-hidden="true" /> : <Volume2Icon aria-hidden="true" />}
               <span>{muted ? "Escuchar testimonio" : "Silenciar audio"}</span>
             </button>
             <div className={styles.videoSignature}><span>Osvaldo</span><span>GM Especialistas</span></div>
             <button type="button" className={styles.playback} onClick={togglePlayback} aria-label={playing ? "Pausar video de Osvaldo" : "Reproducir video de Osvaldo"}>
-              {playing ? <PauseIcon weight="fill" aria-hidden="true" /> : <PlayIcon weight="fill" aria-hidden="true" />}
+              {playing ? <PauseIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}
             </button>
           </div>
           <p className={styles.videoCaption}><span aria-hidden="true" />Personas detrás de cada proyecto.</p>

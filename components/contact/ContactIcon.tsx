@@ -1,38 +1,39 @@
-import { BriefcaseIcon } from "@phosphor-icons/react/dist/ssr/Briefcase";
-import { BuildingsIcon } from "@phosphor-icons/react/dist/ssr/Buildings";
-import { ChatTeardropTextIcon } from "@phosphor-icons/react/dist/ssr/ChatTeardropText";
-import { CheckCircleIcon } from "@phosphor-icons/react/dist/ssr/CheckCircle";
-import { EnvelopeSimpleIcon } from "@phosphor-icons/react/dist/ssr/EnvelopeSimple";
-import { MapPinIcon } from "@phosphor-icons/react/dist/ssr/MapPin";
-import { PaperPlaneTiltIcon } from "@phosphor-icons/react/dist/ssr/PaperPlaneTilt";
-import { PhoneIcon } from "@phosphor-icons/react/dist/ssr/Phone";
-import { ShieldCheckIcon } from "@phosphor-icons/react/dist/ssr/ShieldCheck";
-import { SpinnerGapIcon } from "@phosphor-icons/react/dist/ssr/SpinnerGap";
-import { UserIcon } from "@phosphor-icons/react/dist/ssr/User";
-import { WarningCircleIcon } from "@phosphor-icons/react/dist/ssr/WarningCircle";
+import {
+  BriefcaseBusinessIcon,
+  Building2Icon,
+  CircleAlertIcon,
+  CircleCheckIcon,
+  LoaderCircleIcon,
+  LockKeyholeIcon,
+  MailIcon,
+  MapPinIcon,
+  MessageSquareTextIcon,
+  PhoneIcon,
+  SendHorizontalIcon,
+  UserRoundIcon,
+} from "lucide-react";
 
 const icons = {
-  user: UserIcon,
-  mail: EnvelopeSimpleIcon,
-  building: BuildingsIcon,
+  user: UserRoundIcon,
+  mail: MailIcon,
+  building: Building2Icon,
   phone: PhoneIcon,
-  message: ChatTeardropTextIcon,
+  message: MessageSquareTextIcon,
   pin: MapPinIcon,
-  check: CheckCircleIcon,
-  loader: SpinnerGapIcon,
-  send: PaperPlaneTiltIcon,
-  alert: WarningCircleIcon,
-  briefcase: BriefcaseIcon,
-  security: ShieldCheckIcon,
+  check: CircleCheckIcon,
+  loader: LoaderCircleIcon,
+  send: SendHorizontalIcon,
+  alert: CircleAlertIcon,
+  briefcase: BriefcaseBusinessIcon,
+  security: LockKeyholeIcon,
 };
 
 type Props = {
   name: keyof typeof icons;
-  weight?: "regular" | "duotone";
   className?: string;
 };
 
-export default function ContactIcon({ name, weight = "regular", className }: Props) {
+export default function ContactIcon({ name, className }: Props) {
   const Icon = icons[name];
-  return <Icon weight={weight} className={className} aria-hidden="true" focusable="false" />;
+  return <Icon className={className} aria-hidden="true" focusable="false" />;
 }

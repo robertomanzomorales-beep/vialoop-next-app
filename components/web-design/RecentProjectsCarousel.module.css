@@ -18,7 +18,26 @@
   cursor: pointer;
   transition: background .25s, border-color .25s, color .25s;
 }
-.buttons .mode { padding: 0 10px; font-size: 14px; border-radius: 7px; border-color: transparent; color: #b5d1f6; }
+.mode, .return {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 7px;
+  border: 1px solid var(--action-border);
+  background: var(--action-background);
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.mode:hover { background: var(--action-hover-background); }
+.mode:focus-visible, .return:focus-visible { outline: 2px solid #9fc4ff; outline-offset: 4px; }
+.return { display:flex; width:fit-content; margin:28px auto 0; color:#d2e4ff; background:transparent; border-color:#89aff266; }
+.return:hover { border-color: #b4d3ff; }
 .buttons button:hover:not(:disabled) { color: #fff; background: #19365499; border-color: #9abef17a; }
 .buttons button:disabled { opacity: .38; cursor: default; }
 .track, .grid { position: relative; gap: 32px 24px; margin: 0; padding: 6px; list-style: none; }
@@ -41,7 +60,7 @@
 .slide img { user-select: none; -webkit-user-drag: none; }
 .track .slide a:focus-visible { outline-offset: 3px; }
 .progress { height: 2px; margin-top: 22px; background: #a4bce525; overflow: hidden; }
-.progress span { display: block; height: 100%; background: linear-gradient(90deg, #739fe9, #89dcd0); transition: width .3s ease; }
+.progress span { display: block; height: 100%; background: linear-gradient(90deg, #739fe9, #9cbbf9); transition: width .3s ease; }
 .buttons button:focus-visible, .track:focus-visible { outline: 2px solid #9fc4ff; outline-offset: 4px; }
 @media (max-width: 1100px) {
   .slide { flex-basis: calc((100% - 24px)/2); }
@@ -53,7 +72,12 @@
   .track { gap: 16px; }
   .toolbar { margin-bottom: 12px; }
   .buttons { gap: 6px; }
-  .buttons .mode { font-size: 13px; padding-inline: 6px; gap: 6px; }
+  .mode { font-size: 13px; padding-inline: 14px; }
   .toolbar p { font-size: 13px; }
+}
+@media (max-width: 470px) {
+  .toolbar { flex-direction: column; align-items: stretch; gap: 12px; }
+  .buttons p { margin-right: auto; }
+  .mode { width: 100%; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .buttons button, .progress span { transition: none; } }

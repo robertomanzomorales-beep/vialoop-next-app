@@ -1,7 +1,7 @@
-.stage { --light: #3f9b9d; position: relative; isolation: isolate; display: grid; align-items: end; min-width: 0; min-height: 260px; padding: 37px 8px 31px; }
+.stage { --light: #527cca; position: relative; isolation: isolate; display: grid; align-items: end; min-width: 0; min-height: 260px; padding: 37px 8px 31px; }
 .laboratory { --light: #497de3; }
 .reservations { --light: #a78761; }
-.quotations { --light: #6acb9d; }
+.quotations { --light: #528dee; }
 .quotations .phone { aspect-ratio: .77; }
 .quotations .phoneScreen { background: #fff; }
 .vialoop { --light: #528dee; min-height: 390px; padding: 58px 22px 43px; }

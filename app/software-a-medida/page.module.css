@@ -42,7 +42,8 @@
 .sectionHeading > p, .faqIntro > p:not(.eyebrow) { max-width: 445px; margin: 0; color: #9bb0ca; font-size: 14px; line-height: 1.9; }
 .capabilities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 42px; }
 .capability { height: 100%; padding-top: 27px; border-top: 1px solid #b3c8e52b; }
-.capability svg { width: 34px; height: 34px; margin-bottom: 25px; color: #99c3ff; }
+.capability h3 { display: flex; align-items: center; gap: 11px; }
+.capability svg { flex: none; color: #97b4e0; }
 .capability h3, .steps h3 { max-width: 300px; margin: 0 0 13px; color: #e2ecfa; font-size: 18px; font-weight: 480; line-height: 1.45; letter-spacing: -.02em; }
 .capability p, .steps p { max-width: 320px; margin: 0; color: #96acc8; font-size: 14px; line-height: 1.9; }
 .security { padding: 74px 0; background: radial-gradient(ellipse at 72% 52%, #1d507641, transparent 64%), linear-gradient(105deg, #101f3566, #0c1a2d2e); }
@@ -59,42 +60,28 @@
 .controls details { border-bottom: 1px solid #a8caef38; }
 .controls summary {
   display: grid;
-  grid-template-columns: 48px 1fr 20px;
+  grid-template-columns: 18px minmax(0,1fr) 16px;
   align-items: center;
-  gap: 18px;
-  padding: 20px 0;
+  gap: 14px;
+  padding: 18px 0;
   list-style: none;
   cursor: pointer;
   color: #e5efff;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 520;
   line-height: 1.4;
   letter-spacing: -.016em;
 }
 .controls summary::-webkit-details-marker { display: none; }
 .controls summary:hover, .controls details[open] summary { color: white; }
-.controlIcon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  color: #a5ceff;
-  background: linear-gradient(145deg, #85b6ff21, #5b88db0d);
-  box-shadow: inset 0 0 0 1px #95beff22;
-}
-.controls details[open] .controlIcon, .controls summary:hover .controlIcon {
-  color: #8ce4d3;
-  background: linear-gradient(145deg, #44cdb735, #48afc110);
-  box-shadow: inset 0 0 0 1px #82e2dc38;
-}
-.chevron { justify-self: end; color: #95adce; }
-.controls details[open] .chevron { transform: rotate(180deg); color: #8ce4d3; }
+.controlIcon { align-self: start; margin-top: 2px; color: #94add1; }
+.controls details[open] .controlIcon, .controls summary:hover .controlIcon { color: #a7caff; }
+.chevron { justify-self: end; color: #879fbe; }
+.controls details[open] .chevron { transform: rotate(180deg); color: #a7caff; }
 .controls summary small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.55; letter-spacing: normal; font-weight: 400; color: #a6bcd6; }
-.controls details p { margin: -3px 25px 24px 66px; color: #c0d3ec; font-size: 14px; line-height: 1.8; text-wrap: pretty; }
+.controls details p { margin: -4px 30px 22px 32px; color: #c0d3ec; font-size: 14px; line-height: 1.8; text-wrap: pretty; }
 @media (prefers-reduced-motion:no-preference) {
-  .controlIcon, .chevron { transition: transform .25s ease, color .25s ease, box-shadow .25s ease; }
-  .controls summary:hover .controlIcon { transform: translateY(-2px); }
+  .controlIcon, .chevron { transition: transform .25s ease, color .25s ease; }
   .controls details[open] p { animation: showCheck .28s ease-out; }
   @keyframes showCheck { from { opacity: .25; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 }
@@ -173,11 +160,9 @@ details[open] > summary .plus::after { transform: rotate(0); }
   .faqLayout { gap: 40px; }
 }
 @media (max-width: 700px) {
-  .controls summary { grid-template-columns: 41px 1fr 16px; align-items: start; gap: 12px; padding: 18px 0; font-size: 16px; }
-  .controlIcon { width: 41px; height: 41px; border-radius: 12px; }
-  .controlIcon svg { width: 25px; height: 25px; }
-  .chevron { margin-top: 4px; width: 16px; }
-  .controls details p { margin: -3px 0 20px; padding-left: 15px; border-left: 2px solid #86e9db59; }
+  .controls summary { align-items: start; gap: 11px; padding: 18px 0; }
+  .chevron { margin-top: 3px; }
+  .controls details p { margin: -4px 0 20px 29px; }
   .container { width: calc(100% - 40px); }
   .hero { padding-top: 45px; }
   .hero h1 { max-width: 550px; font-size: clamp(29px, 7.7vw, 38px); line-height: 1.23; }
@@ -204,10 +189,9 @@ details[open] > summary .plus::after { transform: rotate(0); }
   .page h2 { font-size: 28px; }
   .sectionHeading > p { max-width: 440px; }
   .capabilities, .steps { grid-template-columns: 1fr; gap: 27px; }
-  .capability { display: grid; grid-template-columns: 34px 1fr; gap: 0 20px; padding-top: 25px; }
-  .capability svg { grid-row: span 2; margin-top: 2px; }
+  .capability { padding-top: 20px; }
   .capability h3 { margin-bottom: 8px; }
-  .capability p { grid-column: 2; max-width: none; }
+  .capability p { max-width: none; }
   .projectsSection { padding-top: 55px; padding-bottom: 55px; }
   .swipeHint { display: block; margin: 0 0 13px; color: #819bbd; font-size: 12px; line-height: 1.6; }
 

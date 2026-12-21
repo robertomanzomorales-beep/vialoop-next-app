@@ -1,11 +1,13 @@
 "use client";
 
-import { BrowsersIcon } from "@phosphor-icons/react/dist/ssr/Browsers";
-import { StackIcon } from "@phosphor-icons/react/dist/ssr/Stack";
-import { TrendUpIcon } from "@phosphor-icons/react/dist/ssr/TrendUp";
-import { PresentationChartIcon } from "@phosphor-icons/react/dist/ssr/PresentationChart";
-import { ShieldCheckIcon } from "@phosphor-icons/react/dist/ssr/ShieldCheck";
-import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import {
+  ArrowRightIcon,
+  LayersIcon,
+  LockKeyholeIcon,
+  PanelsTopLeftIcon,
+  PresentationIcon,
+  ChartNoAxesColumnIncreasingIcon,
+} from "lucide-react";
 
 import Link from "next/link";
 import HomeServiceMockup from "./HomeServiceMockup";
@@ -19,7 +21,7 @@ const services = [
     text: "Sitios rápidos y claros, diseñados para mostrar lo que haces y facilitar el contacto.",
     href: "/diseno-web",
     link: "Ver sitios web",
-    Icon: BrowsersIcon,
+    Icon: PanelsTopLeftIcon,
     preview: {
       src: "/projects/sym-solar-portada.webp",
       alt: "Portada de SyM Solar Chile con kits solares para hogares y empresas",
@@ -33,7 +35,7 @@ const services = [
     text: "Centraliza cotizaciones, reservas y órdenes de trabajo en una herramienta para tu equipo.",
     href: "/software-a-medida",
     link: "Explorar el software",
-    Icon: StackIcon,
+    Icon: LayersIcon,
     preview: {
       src: "/software/capturas/gm-escritorio.webp",
       alt: "Panel del software de GM Especialistas, con recepción de equipos, órdenes y gestión del laboratorio",
@@ -47,14 +49,14 @@ const services = [
     text: "SEO, presencia local y campañas para que tus clientes encuentren tus servicios.",
     href: "/contacto?servicio=google",
     link: "Mejorar mi visibilidad",
-    Icon: TrendUpIcon,
+    Icon: ChartNoAxesColumnIncreasingIcon,
   },
   {
     title: "Material comercial",
     text: "Brochures y presentaciones que comunican tu propuesta con claridad y coherencia.",
     href: "/contacto?servicio=material",
     link: "Preparar mi material",
-    Icon: PresentationChartIcon,
+    Icon: PresentationIcon,
   },
 ];
 
@@ -78,11 +80,11 @@ export default function Services() {
             <article key={service.title} data-scroll-reveal data-scroll-delay={index * 70} className={styles.card}>
               <div className={styles.cardBody}>
                 <div className={styles.cardTop}>
-                  <span className={styles.serviceIcon}><service.Icon weight="duotone" aria-hidden="true" /></span>
+                  <span className={styles.serviceIcon}><service.Icon aria-hidden="true" /></span>
                   <h3>{service.title}</h3>
                 </div>
                 <p className={styles.cardText}>{service.text}</p>
-                <Link href={service.href} className={styles.serviceLink}>{service.link}<ArrowRightIcon size={17} aria-hidden="true" /></Link>
+                <Link href={service.href} className={styles.serviceLink}>{service.link}<ArrowRightIcon size={15} aria-hidden="true" /></Link>
               </div>
               {service.preview && (
                 <HomeServiceMockup
@@ -98,21 +100,21 @@ export default function Services() {
           ))}
         </div>
         <article data-scroll-reveal className={styles.security} aria-labelledby="home-security-title">
-          <ShieldCheckIcon size={40} weight="duotone" aria-hidden="true" />
+          <LockKeyholeIcon size={20} aria-hidden="true" />
           <div>
             <h3 id="home-security-title">¿Creaste tu software con IA? <em>Revisemos su seguridad.</em></h3>
             <p>Descubre qué revisar en el código y los accesos para proteger los datos de tus clientes.</p>
           </div>
-          <Link href="/software-a-medida#seguridad">Ver qué revisamos <ArrowRightIcon size={18} aria-hidden="true" /></Link>
+          <Link href="/software-a-medida#seguridad">Ver qué revisamos <ArrowRightIcon size={16} aria-hidden="true" /></Link>
         </article>
         <div className={styles.complementaryGrid}>
           {services.slice(2).map((service, index) => (
             <article key={service.title} data-scroll-reveal data-scroll-delay={index * 70} className={styles.complementary}>
-              <span className={styles.serviceIcon}><service.Icon weight="duotone" aria-hidden="true" /></span>
+              <span className={styles.serviceIcon}><service.Icon aria-hidden="true" /></span>
               <div>
                 <h3>{service.title}</h3>
                 <p className={styles.cardText}>{service.text}</p>
-                <Link href={service.href} className={styles.serviceLink}>{service.link}<ArrowRightIcon size={17} aria-hidden="true" /></Link>
+                <Link href={service.href} className={styles.serviceLink}>{service.link}<ArrowRightIcon size={15} aria-hidden="true" /></Link>
               </div>
             </article>
           ))}

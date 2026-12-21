@@ -47,7 +47,7 @@
 .flow { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(18px, .35fr) 114px minmax(18px, .35fr) minmax(130px, 1fr); align-items: center; margin: 33px 0 26px; }
 .inputs { display: grid; gap: 10px; min-width: 0; }
 .node { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 9px 10px; border: 1px solid #8badd230; border-radius: 7px; background: #0b1d33cb; color: #c6d8ed; font-size: 12px; line-height: 1.35; }
-.nodeIcon { display: grid; place-items: center; width: 31px; height: 31px; flex-shrink: 0; border-radius: 6px; background: #92bfff12; color: #a9cbfa; }
+.nodeIcon { display: flex; flex-shrink: 0; color: #a2bde4; }
 .linkLine { position: relative; height: 1px; background: linear-gradient(90deg, #7097ca4d, #8fc1ffb3); }
 .linkLine i { position: absolute; top: -2px; left: 0; width: 5px; height: 5px; border-radius: 50%; background: #b4d7ff; box-shadow: 0 0 12px #9ecaff; animation: signal 2.8s ease-in-out infinite; }
 .studio[data-connected="false"] .linkLine { background: repeating-linear-gradient(90deg, #8292a638 0 4px, transparent 4px 9px); }
@@ -84,14 +84,13 @@
 @media (max-width: 480px) {
   .topbar { align-items: flex-start; }
   .modes { width: 100%; }
-  .modes button { flex: 1; }
+  .modes button { flex: 1; padding-inline: 5px; }
   .exampleList strong { font-size: 12px; }
   .exampleList { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .exampleList button { padding: 8px 3px; justify-content: center; text-align: center; min-height: 48px; }
   .exampleDot { display: none; }
   .canvasHead { flex-wrap: wrap; }
   .node { padding: 8px; gap: 7px; }
-  .nodeIcon { width: 26px; height: 26px; }
   .canvasHead h3 { font-size: 18px; }
   .state { font-size: 11px; padding: 6px 8px; }
   .flow { grid-template-columns: minmax(0, 1fr) 20px 100px; gap: 0; margin: 25px 0 20px; }

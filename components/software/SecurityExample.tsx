@@ -1,4 +1,4 @@
-import { ClipboardTextIcon } from "@phosphor-icons/react/dist/ssr/ClipboardText";
+import { ClipboardListIcon } from "lucide-react";
 import { Fragment } from "react";
 import styles from "./SecurityExample.module.css";
 
@@ -40,7 +40,7 @@ export default function SecurityExample() {
     <fieldset className={styles.example}>
       <legend className="sr-only">Revisa los controles de una cotización de ejemplo</legend>
       <div className={styles.header}>
-        <ClipboardTextIcon size={27} weight="duotone" aria-hidden="true" />
+        <ClipboardListIcon size={18} aria-hidden="true" />
         <span>Cotización N.º 1042</span>
         <span className={styles.sample}>Ejemplo</span>
       </div>

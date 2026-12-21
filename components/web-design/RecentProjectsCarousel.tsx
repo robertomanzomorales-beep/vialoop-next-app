@@ -1,14 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
-import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
-import { SquaresFourIcon } from "@phosphor-icons/react/dist/ssr/SquaresFour";
-import { SlideshowIcon } from "@phosphor-icons/react/dist/ssr/Slideshow";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { ArrowLeftIcon, ArrowRightIcon, GalleryHorizontalIcon, LayoutGridIcon } from "lucide-react";
 import styles from "./RecentProjectsCarousel.module.css";
 
 type Position = { index: number; count: number; end: boolean };
 type Drag = { pointer: number; x: number; scroll: number; moved: boolean };
+
+function subscribeToView(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
+const allSites = () => window.location.hash === "#portafolio-completo";
+const initialView = () => false;
 
 export default function RecentProjectsCarousel({ children, names }: { children: ReactNode[]; names: string[] }) {
   const trackRef = useRef<HTMLUListElement>(null);
@@ -16,7 +21,7 @@ export default function RecentProjectsCarousel({ children, names }: { children: 
   const suppressClick = useRef(false);
   const targetIndexRef = useRef<number | null>(null);
   const frameRef = useRef(0);
-  const [expanded, setExpanded] = useState(false);
+  const expanded = useSyncExternalStore(subscribeToView, allSites, initialView);
   const [position, setPosition] = useState<Position>({ index: 0, count: 1, end: false });
 
   const measure = useCallback(() => {
@@ -116,26 +121,26 @@ export default function RecentProjectsCarousel({ children, names }: { children: 
 
   const first = expanded ? 1 : position.index + 1;
   const last = expanded ? names.length : Math.min(names.length, position.index + position.count);
-  return <div className={styles.carousel} role="region" aria-roledescription={expanded ? undefined : "carrusel"} aria-label="Últimos trabajos de diseño web">
+  return <div className={styles.carousel} role="region" aria-roledescription={expanded ? undefined : "carrusel"} aria-label="Portafolio de diseño web">
     <div className={styles.toolbar}>
-      <p aria-live="polite" aria-atomic="true">{first}{last > first && `–${last}`} de {names.length}</p>
-      <div className={styles.buttons}>
-        <button type="button" className={styles.mode} aria-expanded={expanded} aria-controls="recent-web-projects" onClick={() => {
+      <a className={styles.mode} href={expanded ? "#trabajos" : "#portafolio-completo"}
+        aria-controls="web-projects-list" onClick={() => {
           targetIndexRef.current = null;
           suppressClick.current = false;
-          setExpanded(!expanded);
         }}>
-          {expanded ? <><SlideshowIcon size={19} aria-hidden="true" /> Ver carrusel</> : <><SquaresFourIcon size={19} aria-hidden="true" /> Ver todos</>}
-        </button>
+        {expanded ? <><GalleryHorizontalIcon size={16} aria-hidden="true" /> Volver al carrusel</> : <><LayoutGridIcon size={16} aria-hidden="true" /> Ver los {names.length} sitios web</>}
+      </a>
+      <div className={styles.buttons}>
+        <p aria-live="polite" aria-atomic="true">{expanded ? names.length + " sitios web" : <>{first}{last > first && <span>–{last}</span>} de {names.length}</>}</p>
         {!expanded && <>
-          <button type="button" aria-label="Ver proyectos anteriores" aria-controls="recent-web-projects" disabled={position.index === 0} onClick={() => move(-1)}><ArrowLeftIcon size={20} aria-hidden="true" /></button>
-          <button type="button" aria-label="Ver proyectos siguientes" aria-controls="recent-web-projects" disabled={position.end} onClick={() => move(1)}><ArrowRightIcon size={20} aria-hidden="true" /></button>
+          <button type="button" aria-label="Ver proyectos anteriores" aria-controls="web-projects-list" disabled={position.index === 0} onClick={() => move(-1)}><ArrowLeftIcon size={16} aria-hidden="true" /></button>
+          <button type="button" aria-label="Ver proyectos siguientes" aria-controls="web-projects-list" disabled={position.end} onClick={() => move(1)}><ArrowRightIcon size={16} aria-hidden="true" /></button>
         </>}
       </div>
     </div>
-    <ul id="recent-web-projects" ref={trackRef} className={expanded ? styles.grid : styles.track} tabIndex={expanded ? undefined : 0} aria-label={expanded ? "Proyectos recientes" : "Proyectos recientes; usa las flechas del teclado para recorrerlos"} onKeyDown={keyboard} onWheel={() => { targetIndexRef.current = null; }} onPointerDown={expanded ? undefined : pointerDown} onPointerMove={pointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag} onDragStart={event => event.preventDefault()} onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
+    <ul id="web-projects-list" ref={trackRef} className={expanded ? styles.grid : styles.track} tabIndex={expanded ? undefined : 0} aria-label={expanded ? "Sitios web realizados" : "Sitios web realizados; usa las flechas del teclado para recorrerlos"} onKeyDown={keyboard} onWheel={() => { targetIndexRef.current = null; }} onPointerDown={expanded ? undefined : pointerDown} onPointerMove={pointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag} onDragStart={event => event.preventDefault()} onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
       {children.map((child, index) => <li key={names[index]} className={styles.slide} aria-label={`${names[index]}, proyecto ${index + 1} de ${names.length}`}>{child}</li>)}
     </ul>
-    {!expanded && <div className={styles.progress} aria-hidden="true"><span style={{ width: `${100 * last / names.length}%` }} /></div>}
+    {expanded ? <a className={styles.return} href="#trabajos">Volver al carrusel</a> : <div className={styles.progress} aria-hidden="true"><span style={{ width: `${100 * last / names.length}%` }} /></div>}
   </div>;
 }

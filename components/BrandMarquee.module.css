@@ -33,6 +33,7 @@
   .mark, .mark img { transition: none; }
 }
 
+.clients .mark[data-brand="HotTap Chile"] img { width: clamp(129px, 13vw, 168px); height: auto; filter: grayscale(1); mix-blend-mode: normal; }
 .clients[data-color] .mark img,.clients[data-color] .mark:hover img { filter:none; mix-blend-mode:normal; opacity:1; }
 .clients[data-color] .mark[data-brand="SyM Solar Chile"] img { filter: invert(1) hue-rotate(180deg); }
 

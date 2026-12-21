@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowDownIcon } from "@phosphor-icons/react/dist/ssr/ArrowDown";
-import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { ArrowDownIcon, ArrowRightIcon } from "lucide-react";
 import HomeAtmosphere from "@/components/HomeAtmosphere";
 import ClientsLoop from "@/components/ClientsLoop";
 import ContactForm from "@/components/contact/ContactForm";
@@ -9,6 +8,7 @@ import { RevealGroup } from "@/components/Reveal";
 import WebDesignStory from "@/components/web-design/WebDesignStory";
 import WebTestimonials from "@/components/web-design/WebTestimonials";
 import MobileWebShowcase from "@/components/web-design/MobileWebShowcase";
+import { webProjects } from "@/lib/web-design-projects";
 import WebProjects from "@/components/web-design/WebProjects";
 import styles from "@/components/web-design/WebDesign.module.css";
 import homeStyles from "@/app/page.module.css";
@@ -41,8 +41,8 @@ export default function WebDesignPage() {
           <h1 data-scroll-reveal data-scroll-delay="60" id="web-design-title">Tu sitio web, <em>a la medida de tu empresa.</em></h1>
           <p data-scroll-reveal data-scroll-delay="120" className={styles.heroLead}>Diseñamos sitios corporativos, catálogos y cotizadores para que tus clientes encuentren lo que necesitan y puedan contactarte desde cualquier pantalla.</p>
           <div data-scroll-reveal data-scroll-delay="180" className={styles.actions}>
-            <a href="#contacto" className={styles.primary}>Cotizar mi sitio web <ArrowRightIcon size={18} aria-hidden="true" /></a>
-            <a href="#trabajos" className={styles.secondary}>Ver portafolio <ArrowDownIcon size={17} aria-hidden="true" /></a>
+            <a href="#contacto" className={styles.primary}>Cotizar mi sitio web <ArrowRightIcon size={16} aria-hidden="true" /></a>
+            <a href="#portafolio-completo" className={styles.portfolioLink}>Ver los {webProjects.length} sitios web <ArrowDownIcon size={15} aria-hidden="true" /></a>
           </div>
         </RevealGroup>
       </div>

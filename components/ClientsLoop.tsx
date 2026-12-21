@@ -2,6 +2,12 @@ import LandingReveal from "./web-design/LandingReveal";
 import BrandMarquee from "./BrandMarquee";
 import styles from "./ClientsLoop.module.css";
 
+const hotTap = {
+  src: "/logo-hottap-chile.svg",
+  width: 304, height: 90,
+  name: "HotTap Chile",
+};
+
 const symSolar = {
   src: "/software/sym-solar-logo.webp",
   width: 237, height: 237,
@@ -88,7 +94,7 @@ const clientLogos = [
 
 export default function ClientsLoop({ appearance = "default", showProof = true }: { appearance?: "default" | "landing"; showProof?: boolean }) {
   if (appearance === "landing") {
-    const marks = [clientLogos[0], symSolar, ...[3, 8, 5, 2, 10, 4, 11].map(index => clientLogos[index])];
+    const marks = [hotTap, clientLogos[0], symSolar, ...[3, 8, 5, 2, 10, 4, 11].map(index => clientLogos[index])];
     return <section id="clientes" className={`${styles.section} ${styles.landing}`} aria-labelledby="clientes-vialoop">
       <div className={styles.container}>
         <LandingReveal><h2 id="clientes-vialoop" className={styles.trustTitle}>Empresas que ya dieron el paso con Vialoop.</h2></LandingReveal>
@@ -119,7 +125,7 @@ export default function ClientsLoop({ appearance = "default", showProof = true }
           </div>
         </LandingReveal>
         <LandingReveal delay={100}><BrandMarquee variant="clients" label="Logos de clientes" rows={[
-          clientLogos.slice(0, 8),
+          [hotTap, ...clientLogos.slice(0, 8)],
           [symSolar, ...clientLogos.slice(8)],
         ]} /></LandingReveal>
       </div>

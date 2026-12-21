@@ -7,7 +7,7 @@
   box-shadow: inset 0 1px #ffffff08, 0 20px 48px #02081638;
 }
 .header { display: flex; align-items: center; gap: 12px; color: #e5f1ff; font-size: 16px; font-weight: 500; letter-spacing: -.02em; }
-.header svg { color: #86d3cb; }
+.header svg { color: #9fbde6; }
 .sample { margin-left: auto; font-size: 10px; color: #a6c3e7; letter-spacing: .11em; text-transform: uppercase; }
 .options { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 15px; }
 .options label {
@@ -31,8 +31,8 @@
 .panel dl > div { display: grid; grid-template-columns: minmax(110px, 32%) 1fr; column-gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid #a9c7ef20; font-size: 13px; line-height: 1.6; }
 .panel dt { color: #aecef8; font-variant-numeric: tabular-nums; }
 .panel dd { margin: 0; color: #c7d6e9; }
-.panel p { margin: 23px 0 0; border-left: 2px solid #7bc9bc99; padding-left: 15px; font-size: 13px; line-height: 1.75; color: #b2c6df; text-wrap: pretty; }
-.panel strong { display: block; margin-bottom: 5px; font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #91ddce; }
+.panel p { margin: 23px 0 0; border-left: 2px solid #779bd599; padding-left: 15px; font-size: 13px; line-height: 1.75; color: #b2c6df; text-wrap: pretty; }
+.panel strong { display: block; margin-bottom: 5px; font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #aecfff; }
 @media (max-width: 540px) {
   .example { padding: 19px 16px 22px; }
   .header { font-size: 14px; gap: 8px; }

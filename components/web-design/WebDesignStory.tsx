@@ -1,15 +1,12 @@
 import Image from "next/image";
-import { ArticleIcon } from "@phosphor-icons/react/dist/ssr/Article";
-import { PaletteIcon } from "@phosphor-icons/react/dist/ssr/Palette";
-import { CursorClickIcon } from "@phosphor-icons/react/dist/ssr/CursorClick";
-import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { ArrowRightIcon, FileTextIcon, MouseIcon, PenToolIcon } from "lucide-react";
 import LandingReveal from "./LandingReveal";
 import styles from "./WebDesignStory.module.css";
 
 const benefits = [
-  { icon: ArticleIcon, title: "Que se entienda lo que haces.", text: "Tus servicios y lo que distingue a tu empresa, presentados con un orden claro." },
-  { icon: PaletteIcon, title: "Que se sienta tu marca.", text: "Una propuesta visual que conecta tu identidad con la forma de mostrar tu negocio." },
-  { icon: CursorClickIcon, title: "Que sea fácil dar el siguiente paso.", text: "Navegación simple y contacto a mano, desde el computador o el celular." },
+  { icon: FileTextIcon, title: "Que se entienda lo que haces.", text: "Tus servicios y lo que distingue a tu empresa, presentados con un orden claro." },
+  { icon: PenToolIcon, title: "Que se sienta tu marca.", text: "Una propuesta visual que conecta tu identidad con la forma de mostrar tu negocio." },
+  { icon: MouseIcon, title: "Que sea fácil dar el siguiente paso.", text: "Navegación simple y contacto a mano, desde el computador o el celular." },
 ];
 const steps = [
   { title: "Lo conversamos.", text: "Conocemos tu empresa, tus servicios y a quién quieres llegar. Te orientamos con los contenidos y definimos el alcance." },
@@ -25,8 +22,8 @@ export default function WebDesignStory() {
           <p className={styles.eyebrow}>PRESENCIA DIGITAL CON INTENCIÓN</p>
           <h2 id="web-value-title">Tu próxima primera impresión.<em>A la altura de tu empresa.</em></h2>
           <p className={styles.lead}>Tu web es un espacio para contar quién eres, mostrar lo que haces y abrir nuevas conversaciones. Diseñamos cada parte para que esas tres cosas conecten.</p>
-          <div className={styles.benefits}>{benefits.map(item => <div key={item.title}><item.icon size={26} weight="duotone" aria-hidden="true" /><div><h3>{item.title}</h3><p>{item.text}</p></div></div>)}</div>
-          <a href="#contacto" className={styles.textLink}>Conversemos de tu nueva web <ArrowRightIcon size={18} aria-hidden="true" /></a>
+          <div className={styles.benefits}>{benefits.map(item => <div key={item.title}><item.icon size={18} aria-hidden="true" /><div><h3>{item.title}</h3><p>{item.text}</p></div></div>)}</div>
+          <a href="#contacto" className={styles.textLink}>Conversemos de tu nueva web <ArrowRightIcon size={16} aria-hidden="true" /></a>
         </LandingReveal>
         <LandingReveal motion="right" delay={130} className={styles.visual}>
           <div className={styles.visualLight} aria-hidden="true" />

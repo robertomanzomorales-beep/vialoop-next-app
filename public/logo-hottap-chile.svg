@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 90" role="img" aria-label="HotTap Chile"><defs>
+  <linearGradient id="copper"><stop stop-color="#faa65c"/><stop offset=".42" stop-color="#f28534"/><stop offset="1" stop-color="#c46128"/></linearGradient>
+  <linearGradient id="depth" x2=".35" y2="1"><stop stop-color="#0d679d"/><stop offset="1" stop-color="#159ac8"/></linearGradient>
+</defs>
+<g fill="#123548"><circle cx="35" cy="57" r="32"/><path d="M17 16h3v18h-3zM50 16h3v18h-3z"/></g>
+<circle cx="35" cy="57" r="28" fill="url(#depth)"/>
+<path d="M7 57q7-10 23-4t33-3A28 28 0 0 1 7 57" fill="#26abd0"/>
+<path d="M9 67c22 9 30-13 51-1a27.2 27.2 0 0 1-51 1" fill="#80d7e6"/>
+<path d="M33 42h4v12l-2 3-2-3" fill="#153140"/>
+<path d="M31 1h8v26h-8z" fill="url(#copper)"/>
+<path d="M3 12h17v15L12 17H3zm64 0H50v15l8-10h9z" fill="#ef8836"/>
+<path fill="url(#copper)" d="M21 22h28v24l-6-2-1 3-5-2-2 3-4-3-3 2-2-3-5 2z"/>
+<path fill="#ffbd7d" d="M21 22h28v2H21z"/><g fill="#ffffff" fill-rule="evenodd">
+<path d="M82 15h9v16h15V15h9v41h-9V39H91v17h-9z"/>
+<path d="M141 14.2a21.25 21.25 0 1 1 0 42.5a21.25 21.25 0 1 1 0-42.5M141 22.7a12.8 12.8 0 1 0 0 25.6a12.8 12.8 0 1 0 0-25.6"/>
+<path d="M163 15h33v8h-12v33h-9V23h-12zm36.5 0h33v8h-12v33h-9V23h-12z"/>
+<path d="M226 56l15.5-41h11l15.6 41h-9.7l-2.9-8.3h-17.1l-3 8.3zm15-16h11.7l-5.9-16.6z"/>
+<path d="M271 15h17c20 0 20 28.5-.2 28.5H280V56h-9zm9 8v12.5h7.3c8.8 0 8.8-12.5 0-12.5z"/>
+</g>
+<g fill="#ffffff" transform="translate(83 65) scale(1.095 .92)">
+<path d="M18 4l-3 2.2c-3.9-5-11.2-2.1-11.2 3.8s7.4 8.6 11.2 3.8l3 2.2C12 24.2 0 20.1 0 10S12-4.3 18 4M51 0h3.7v8h9.4V0H68v20h-3.9v-8.5h-9.4V20H51zm50 0h3.9v20H101zm37 0h3.9v16.5H153V20h-15zm47 0h14v3.5h-10.2V8h9.1v3.5h-9.1v5H199V20h-14z"/>
+</g></svg>

@@ -2,6 +2,13 @@ export type WebProject = { name: string; type: string; description: string; href
 
 export const recentWebProjects: WebProject[] = [
   {
+    "name": "HotTap Chile",
+    "type": "Hot Tapping y servicios industriales",
+    "href": "https://hottapchileservicios.cl/",
+    "image": "/projects/hottap-chile.webp",
+    "description": "Sitio autoadministrable de Hot Tapping, Line Stop y reparación de tuberías en servicio."
+  },
+  {
     "name": "SyM Solar Chile",
     "type": "Catálogo solar y multicotizador",
     "href": "https://www.symsolarchile.cl/",
@@ -250,13 +257,6 @@ export const moreWebProjects: WebProject[] = [
     "image": "/portfolio/mockup_sitio_web_lote2_03_600x310.webp"
   },
   {
-    "name": "Hottap Chile Servicios",
-    "type": "Servicios",
-    "description": "Sitio web para comunicar servicios, diferenciales y contacto de manera simple.",
-    "href": "https://hottapchileservicios.cl/",
-    "image": "/portfolio/mockup_sitio_web_lote2_05_600x310.webp"
-  },
-  {
     "name": "Grúas y Servicios The Marine",
     "type": "Grúas / Servicios",
     "description": "Sitio tipo landing para servicios de grúas, operación en terreno y contacto rápido.",
@@ -306,3 +306,5 @@ export const moreWebProjects: WebProject[] = [
     "image": "/portfolio/mockup_sitio_web_lote3_04_600x310.webp"
   }
 ];
+
+export const webProjects = [...recentWebProjects, ...moreWebProjects];

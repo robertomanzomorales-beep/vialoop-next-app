@@ -13,7 +13,7 @@
   background:
     radial-gradient(ellipse 85vw 760px at 5% 18%, #75442d1f, transparent 75%),
     radial-gradient(ellipse 95vw 1100px at 100% 38%, #183b6e2c, transparent 75%),
-    radial-gradient(ellipse 90vw 1000px at 0% 70%, #125a5721, transparent 75%),
+    radial-gradient(ellipse 90vw 1000px at 0% 70%, #233d7321, transparent 75%),
     radial-gradient(ellipse 80vw 800px at 90% 93%, #5f3e5220, transparent 75%);
 }
 
@@ -32,7 +32,7 @@
 
 .near {
   background:
-    radial-gradient(ellipse 54% 42% at 52% 91%, #1c6d7720, transparent 80%),
+    radial-gradient(ellipse 54% 42% at 52% 91%, #26488520, transparent 80%),
     radial-gradient(ellipse 55% 50% at 10% 12%, #394b7920, transparent 76%);
 }
 

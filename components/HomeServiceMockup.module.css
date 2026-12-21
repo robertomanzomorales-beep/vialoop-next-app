@@ -3,7 +3,7 @@
   margin: 0;
   min-width: 0;
 }
-.web { --device-light: #59c3be; }
+.web { --device-light: #668fd9; }
 .software { --device-light: #668fd9; }
 .stage {
   position: relative;

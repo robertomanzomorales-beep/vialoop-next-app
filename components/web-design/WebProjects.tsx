@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
+import { ArrowRightIcon } from "lucide-react";
 import LandingReveal from "./LandingReveal";
 import RecentProjectsCarousel from "./RecentProjectsCarousel";
-import { moreWebProjects, recentWebProjects, type WebProject } from "@/lib/web-design-projects";
+import { webProjects, type WebProject } from "@/lib/web-design-projects";
 import styles from "./WebDesign.module.css";
 
 function BrowserPreview({ project }: { project: WebProject }) {
@@ -18,7 +18,7 @@ function Project({ project }: { project: WebProject }) {
       <BrowserPreview project={project} />
       <div className={styles.projectInfo}>
         <div><h3>{project.name}</h3><p className={styles.projectType}>{project.type}</p></div>
-        <span className={styles.visit}>Visitar sitio <ArrowUpRightIcon size={17} aria-hidden="true" /></span>
+        <span className={styles.visit}>Visitar sitio <ArrowRightIcon size={15} aria-hidden="true" /></span>
       </div>
     </a>
   </article>;
@@ -26,17 +26,16 @@ function Project({ project }: { project: WebProject }) {
 
 export default function WebProjects() {
   return <section id="trabajos" className={`${styles.section} ${styles.workSection}`} aria-labelledby="web-projects-title">
-    <div className={styles.container}>
-      <LandingReveal className={styles.sectionHeading}><div><p className={styles.eyebrow}>PORTAFOLIO WEB</p><h2 id="web-projects-title">Proyectos <em>recientes.</em></h2></div><p>Explora una selección de sitios que diseñamos para empresas de distintos rubros. Cada proyecto se abre en una pestaña nueva.</p></LandingReveal>
-      <LandingReveal delay={100}>
-      <RecentProjectsCarousel names={recentWebProjects.map(project => project.name)}>
-        {recentWebProjects.map(project => <Project key={project.href} project={project} />)}
-      </RecentProjectsCarousel>
+    <div id="portafolio-completo" className={styles.container}>
+      <LandingReveal className={styles.sectionHeading}>
+        <div><p className={styles.eyebrow}>PORTAFOLIO WEB</p><h2 id="web-projects-title">Sitios web <em>realizados.</em></h2></div>
+        <p>Conoce los sitios que diseñamos para empresas de minería, industria, comercio y servicios.</p>
       </LandingReveal>
-      <details className={styles.moreProjects}>
-        <summary><span>Más proyectos de Vialoop<small>{moreWebProjects.length} sitios para seguir explorando</small></span><span className={styles.plus} aria-hidden="true" /></summary>
-        <div className={styles.archiveGrid}>{moreWebProjects.map(project => <Project key={project.href} project={project} />)}</div>
-      </details>
+      <LandingReveal delay={100}>
+        <RecentProjectsCarousel names={webProjects.map(project => project.name)}>
+          {webProjects.map(project => <Project key={project.href} project={project} />)}
+        </RecentProjectsCarousel>
+      </LandingReveal>
     </div>
   </section>;
 }
