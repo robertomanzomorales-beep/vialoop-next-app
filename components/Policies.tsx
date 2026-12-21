@@ -22,17 +22,22 @@ const policies = [
     content: <p>Los plazos para revisar avances y entregar observaciones se acuerdan en la propuesta o calendario del proyecto. Las observaciones deben enviarse de forma consolidada para mantener la continuidad del trabajo.</p>,
   },
   {
-    title: "4. Suspensión y reactivación del proyecto",
+    title: "4. Abandono del proyecto y suspensión del sitio web",
     content: (
       <>
         <p>
-          Si Vialoop solicita información, materiales, observaciones o una aprobación
-          necesaria para avanzar y el cliente no responde en un plazo de{" "}
-          <strong>10 días hábiles</strong> desde la solicitud, el proyecto queda suspendido.
+          El cliente tiene <strong>10 días hábiles</strong> para responder a
+          las solicitudes de información, materiales, revisión, aprobación o pago
+          relacionadas con el proyecto. El plazo se cuenta desde la solicitud de Vialoop.
         </p>
         <p>
-          Para reactivar el proyecto, el cliente debe abonar un{" "}
-          <strong>25&nbsp;% adicional del saldo pendiente</strong>.
+          Si el plazo vence sin respuesta, el proyecto se considera{" "}
+          <strong>abandonado</strong>. Vialoop suspende los trabajos y, si el
+          sitio web ya está publicado, lo deja fuera de línea.
+        </p>
+        <p>
+          El proyecto y el sitio web permanecerán suspendidos hasta que el
+          cliente pague el <strong>100% de la deuda pendiente</strong> del proyecto.
         </p>
       </>
     ),
@@ -278,7 +283,7 @@ export default function Policies() {
     title: policy.title.replace(/^\d+\. /, ""),
     content: policy.content,
   }));
-  return <LegalPage current="terms" title="Condiciones de servicio" updated
+  return <LegalPage current="terms" title="Condiciones de servicio"
     description="Cómo organizamos el desarrollo, las revisiones y la entrega de nuestros proyectos web, software y servicios de diseño."
     overview={<p>Cada proyecto comienza con una propuesta a medida. Su alcance, las condiciones de pago y el calendario se definen antes de iniciar el trabajo.</p>}
     navigation={[0, 3, 5, 8, 11, 14, 20].map(index => sections[index])}

@@ -121,7 +121,6 @@ export default function RecentProjectsCarousel({ children, names }: { children: 
     else move(event.key === "ArrowRight" ? 1 : -1);
   }
 
-  const first = expanded ? 1 : position.index + 1;
   const last = expanded ? names.length : Math.min(names.length, position.index + position.count);
   return <div className={styles.carousel} role="region" aria-roledescription={expanded ? undefined : "carrusel"} aria-label="Portafolio de diseño web">
     <div className={expanded ? `${styles.toolbar} ${styles.pinned}` : styles.toolbar}>
@@ -130,20 +129,22 @@ export default function RecentProjectsCarousel({ children, names }: { children: 
           targetIndexRef.current = null;
           suppressClick.current = false;
         }}>
-        {expanded ? <><GalleryHorizontalIcon size={16} aria-hidden="true" /> Volver al carrusel</> : <><LayoutGridIcon size={16} aria-hidden="true" /> Ver los {names.length} sitios web</>}
+        {expanded ? <><GalleryHorizontalIcon size={16} aria-hidden="true" /> Volver al carrusel</> : <><LayoutGridIcon size={16} aria-hidden="true" /> Ver todos los sitios web</>}
       </a>
-      <div className={styles.buttons}>
-        <p aria-live="polite" aria-atomic="true">{expanded ? names.length + " sitios web" : <>{first}{last > first && <span>–{last}</span>} de {names.length}</>}</p>
-        {!expanded && <>
+      {!expanded && (
+        <div className={styles.buttons}>
+          <span className="sr-only" aria-live="polite" aria-atomic="true">
+            {names.slice(position.index, last).join(", ")}
+          </span>
           <button type="button" aria-label="Ver proyectos anteriores" aria-controls="web-projects-list" disabled={position.index === 0} onClick={() => move(-1)}><ArrowLeftIcon size={16} aria-hidden="true" /></button>
           <button type="button" aria-label="Ver proyectos siguientes" aria-controls="web-projects-list" disabled={position.end} onClick={() => move(1)}><ArrowRightIcon size={16} aria-hidden="true" /></button>
-        </>}
-      </div>
+        </div>
+      )}
     </div>
     <ul id="web-projects-list" data-scene="gallery" ref={trackRef} className={expanded ? styles.grid : styles.track} tabIndex={expanded ? undefined : 0} aria-label={expanded ? "Sitios web realizados" : "Sitios web realizados; usa las flechas del teclado para recorrerlos"} onKeyDown={keyboard} onWheel={() => { targetIndexRef.current = null; }} onPointerDown={expanded ? undefined : pointerDown} onPointerMove={pointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag} onDragStart={event => event.preventDefault()} onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
       {children.map((child, index) => <li key={names[index]} className={styles.slide}
         data-scroll-reveal={expanded && index >= 3 ? "" : undefined}
-        aria-label={`${names[index]}, proyecto ${index + 1} de ${names.length}`}>{child}</li>)}
+        aria-label={names[index]}>{child}</li>)}
     </ul>
     {expanded ? <a className={styles.return} href="#trabajos">Volver al carrusel</a> : <div className={styles.progress} aria-hidden="true"><span style={{ width: `${100 * last / names.length}%` }} /></div>}
   </div>;

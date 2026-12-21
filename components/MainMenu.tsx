@@ -32,9 +32,9 @@ function ContactLinks() {
   );
 }
 
-type MenuProps = { siteCount: number; softwareCount: number; featuredSite: string };
+type MenuProps = { featuredSite: string };
 
-export default function MainMenu({ siteCount, softwareCount, featuredSite }: MenuProps) {
+export default function MainMenu({ featuredSite }: MenuProps) {
   const [portfolioOpen, setPortfolioOpen] = useState(false);
   const portfolioRef = useRef<HTMLDivElement>(null);
   const portfolioButton = useRef<HTMLButtonElement>(null);
@@ -210,8 +210,8 @@ export default function MainMenu({ siteCount, softwareCount, featuredSite }: Men
   }
 
   const showcases = [
-    { href: "/diseno-web#portafolio-completo", title: "Sitios web", hint: `Ver los ${siteCount} sitios`, image: featuredSite },
-    { href: "/software-a-medida#soluciones", title: "Software a medida", hint: `Ver los ${softwareCount} proyectos`, image: "/software/capturas/gm-escritorio.webp" },
+    { href: "/diseno-web#portafolio-completo", title: "Sitios web", hint: "Ver todos los sitios", image: featuredSite },
+    { href: "/software-a-medida#soluciones", title: "Software a medida", hint: "Ver proyectos", image: "/software/capturas/gm-escritorio.webp" },
   ];
   const references = navigation.filter(({ href }) => href === "/#clientes" || href === "/#testimonios");
   const mainLinks = navigation.filter(item => !references.includes(item) && item.href !== "/contacto");

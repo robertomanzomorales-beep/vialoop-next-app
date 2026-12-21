@@ -30,7 +30,7 @@ export default function LegalPage({ current, title, description, sections, navig
           <p data-scroll-reveal className={styles.eyebrow}>{eyebrow}</p>
           <h1 data-scroll-reveal data-scroll-delay="60">{title}</h1>
           <p data-scroll-reveal data-scroll-delay="120" className={styles.lead}>{description}</p>
-          {updated && <p data-scroll-reveal data-scroll-delay="180" className={styles.date}>Última actualización <span aria-hidden="true">·</span> {current === "terms" ? <time dateTime="2026-12-21">21 de diciembre de 2026</time> : <time dateTime="2026-11-07">7 de noviembre de 2026</time>}</p>}
+          {updated && <p data-scroll-reveal data-scroll-delay="180" className={styles.date}>Última actualización <span aria-hidden="true">·</span> <time dateTime="2026-11-07">7 de noviembre de 2026</time></p>}
         </RevealGroup>
       </header>
 

@@ -175,11 +175,10 @@ export default function Testimonials() {
           onPointerLeave={() => setHovering(false)}
           onFocusCapture={(event) => { if (!(event.target as HTMLElement).closest("[data-carousel-play]")) setPlaying(false); }}
         >
-          <div className="mb-4 flex items-center justify-between gap-2">
-            <p className="text-[14px] tabular-nums text-[var(--vl-copy)]" aria-live={playing ? "off" : "polite"} aria-atomic="true">
-              {activeIndex + 1}{visibleCards > 1 && `–${Math.min(testimonials.length, activeIndex + visibleCards)}`} de {testimonials.length}
-              <span className="hidden sm:inline"> reseñas</span>
-            </p>
+          <div className="mb-4 flex items-center justify-end gap-2">
+            <span className="sr-only" aria-live={playing ? "off" : "polite"} aria-atomic="true">
+              {testimonials.slice(activeIndex, activeIndex + visibleCards).map(item => item.name).join(", ")}
+            </span>
 
             <div className="flex items-center gap-2">
               <button data-carousel-play type="button" onClick={() => setPlaying(value => !value)} aria-label={playing ? "Pausar testimonios automáticos" : "Activar testimonios automáticos"} aria-pressed={playing} className={controlStyle}>
@@ -219,8 +218,8 @@ export default function Testimonials() {
             }}
             className="grid auto-cols-[100%] grid-flow-col items-stretch gap-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-2 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:auto-cols-[calc((100%-16px)/2)] lg:auto-cols-[calc((100%-32px)/3)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--vl-blue)]"
           >
-            {testimonials.map((item, index) => (
-              <div key={item.name} role="group" aria-roledescription="diapositiva" aria-label={`${index + 1} de ${testimonials.length}`} className="min-w-0 snap-start snap-always">
+            {testimonials.map(item => (
+              <div key={item.name} role="group" aria-roledescription="diapositiva" aria-label={item.name} className="min-w-0 snap-start snap-always">
                 <Card name={item.name} detail={item.detail} quote={item.quote} />
               </div>
             ))}

@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link, { QuoteLink } from "@/components/NavigationMotion";
 import { ArrowRight, ArrowUp, Instagram, Mail, Phone } from "lucide-react";
 import CookieSettingsButton from "@/components/privacy/CookieSettingsButton";
-import { webProjects } from "@/lib/web-design-projects";
 import { RevealGroup } from "./Reveal";
 import styles from "./Footer.module.css";
 
@@ -83,7 +82,7 @@ export default function Footer() {
 
           <nav aria-label="Proyectos y clientes" data-scroll-reveal data-scroll-delay="90">
             <h2>Portafolio</h2>
-            <Link href="/diseno-web#portafolio-completo">{webProjects.length} sitios web</Link>
+            <Link href="/diseno-web#portafolio-completo">Sitios web</Link>
             {studio.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           </nav>
 

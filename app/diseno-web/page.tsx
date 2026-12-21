@@ -9,7 +9,6 @@ import { RevealGroup } from "@/components/Reveal";
 import WebDesignStory from "@/components/web-design/WebDesignStory";
 import WebTestimonials from "@/components/web-design/WebTestimonials";
 import MobileWebShowcase from "@/components/web-design/MobileWebShowcase";
-import { webProjects } from "@/lib/web-design-projects";
 import WebProjects from "@/components/web-design/WebProjects";
 import styles from "@/components/web-design/WebDesign.module.css";
 import homeStyles from "@/app/page.module.css";
@@ -43,7 +42,7 @@ export default function WebDesignPage() {
           <p data-scroll-reveal data-scroll-delay="120" className={styles.heroLead}>Diseñamos sitios corporativos, catálogos y cotizadores para que tus clientes conozcan tu oferta y puedan pedir un presupuesto. <strong>Hosting y dominio incluidos.</strong></p>
           <div data-scroll-reveal data-scroll-delay="180" className={styles.actions}>
             <Link href="#contacto" className={styles.primary}>Cotizar mi sitio web <ArrowRightIcon size={16} aria-hidden="true" /></Link>
-            <Link href="#portafolio-completo" className={styles.portfolioLink}>Ver los {webProjects.length} sitios web <ArrowDownIcon size={15} aria-hidden="true" /></Link>
+            <Link href="#portafolio-completo" className={styles.portfolioLink}>Ver todos los sitios web <ArrowDownIcon size={15} aria-hidden="true" /></Link>
           </div>
         </RevealGroup>
       </div>
