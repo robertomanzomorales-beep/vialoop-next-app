@@ -1,11 +1,35 @@
 import styles from "./HomeAtmosphere.module.css";
 
-export default function HomeAtmosphere() {
+// Two families of contour lines meet at the horizon. Keep the centre open
+// for the variable-width headline, even when the page is very wide.
+function Contours({ east = false }: { east?: boolean }) {
   return (
-    <div className={styles.atmosphere} aria-hidden="true">
-      <div className={styles.wash} />
-      <div className={styles.far} data-parallax-layer="far" />
-      <div className={styles.near} data-parallax-layer="near" />
-    </div>
+    <svg className={east ? styles.east : styles.west} viewBox="0 0 520 390"
+      preserveAspectRatio="none" fill="none" stroke="currentColor">
+      <g strokeWidth=".75">
+        {Array.from({ length: 28 }, (_, i) => {
+          const d = east
+            ? `M-10 ${102+i*7} C70 ${165+i*3} 106 ${42+i*9} 194 ${129+i*6} S326 ${268-i*1.1} 538 ${219+i*4}`
+            : `M-5 ${58+i*7} C140 ${92+i*6} 162 ${258-i*3} 290 ${190+i*2} S432 ${145+i*5} 540 ${211+i*3}`;
+          return <path key={i} d={d} opacity={0.65 - i*.017} />;
+        })}
+      </g>
+      <g strokeWidth=".8" className={styles.near}>
+        {Array.from({ length: 24 }, (_, i) => (
+          <path key={i} opacity={0.76 - i*.029}
+            d={east
+              ? `M-5 ${63+i*8} C73 ${210+i*3} 165 ${128+i*6} 282 ${222+i*3} S431 ${263+i*3} 526 ${223+i*4}`
+              : `M-5 ${211+i*6} C98 ${194+i*6} 151 ${115+i*9} 240 ${200+i*3} S399 ${211+i*5} 536 ${207+i*5}`} />
+        ))}
+      </g>
+      {east && <circle cx="130" cy="62" r="10" fill="var(--vl-sun)" stroke="none" />}
+    </svg>
   );
+}
+
+export default function HomeAtmosphere() {
+  return <div className={styles.atmosphere} aria-hidden="true">
+    <Contours />
+    <Contours east />
+  </div>;
 }

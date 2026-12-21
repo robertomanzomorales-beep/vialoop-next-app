@@ -97,7 +97,7 @@ export default function ClientsLoop({ appearance = "default", showProof = true }
     const marks = [hotTap, clientLogos[0], symSolar, ...[3, 8, 5, 2, 10, 4, 11].map(index => clientLogos[index])];
     return <section id="clientes" className={`${styles.section} ${styles.landing}`} aria-labelledby="clientes-vialoop">
       <div className={styles.container}>
-        <LandingReveal><h2 id="clientes-vialoop" className={styles.trustTitle}>Empresas que ya dieron el paso con Vialoop.</h2></LandingReveal>
+        <LandingReveal><h2 id="clientes-vialoop" className={styles.trustTitle}>Empresas que nos confiaron su sitio web.</h2></LandingReveal>
         <LandingReveal motion="focus" delay={100}><BrandMarquee variant="clients" colored label="Logos de clientes" rows={[marks]} /></LandingReveal>
         {showProof && <LandingReveal delay={160}><p className={styles.trustProof}><strong>+250 sitios web realizados.</strong> Para empresas de distintos rubros.</p></LandingReveal>}
       </div>
@@ -120,7 +120,7 @@ export default function ClientsLoop({ appearance = "default", showProof = true }
             <p className={styles.description}>Para empresas de distintos rubros.</p>
           </div>
           <div className={styles.heading}>
-            <p className={styles.eyebrow}>Relaciones que perduran</p>
+            <p className={styles.eyebrow}>Minería, comercio y servicios</p>
             <h2 id="clientes-vialoop">Empresas que han<br className={styles.desktopBreak} /> confiado en <em>Vialoop.</em></h2>
           </div>
         </LandingReveal>

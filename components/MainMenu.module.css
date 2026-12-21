@@ -4,7 +4,7 @@
   top:0;
   z-index:110;
   height:var(--header-height);
-  background:#070f1dde;
+  background:#071329fa;
   color:#edf4ff;
   backdrop-filter: blur(22px) saturate(125%);
   transition: background-color .4s ease, box-shadow .4s ease;
@@ -16,7 +16,7 @@
   height:1px;
   background:linear-gradient(90deg,#91bafa0c,#91bafa30 25%,#97bbf328 70%,#91bafa0c);
 }
-.header[data-scrolled="true"] { background:#07101dfc; box-shadow:0 6px 32px #02091650; }
+.header[data-scrolled="true"] { background:#071329fa; box-shadow:0 4px 14px #0209161c; }
 .bar,.mobileTop { display:flex; align-items:center; justify-content:space-between; }
 .bar { width:min(calc(100% - 80px),1192px); margin:auto; height:100%; gap:22px; }
 .brand { display:inline-flex; align-items:center; min-height:44px; }
@@ -33,7 +33,7 @@
   font-size:14px;
   letter-spacing:-.012em;
   font-weight:450;
-  color:#b5c6df;
+  color:#ccd8eb;
   transition:color .25s;
 }
 .navLink::after {
@@ -42,7 +42,7 @@
   inset:auto 4px 3px;
   height:1.5px;
   border-radius:1px;
-  background:linear-gradient(90deg,#72a8ff,#c4ddff);
+  background:var(--vl-sun);
   transform:scaleX(0);
   transform-origin:left center;
   transition:transform .32s cubic-bezier(.23,.8,.25,1);
@@ -59,9 +59,9 @@
   min-height:44px;
   gap:14px;
   padding:0 18px;
-  border:1px solid #91b9fb69;
-  border-radius:8px;
-  background:linear-gradient(112deg,#20406a99,#13274e80);
+  border:1px solid #dfecff63;
+  border-radius:5px;
+  background:#132747;
   color:#e8f3ff;
   font-size:14px;
   font-weight:510;
@@ -71,6 +71,7 @@
   transition:border-color .28s,background-color .28s,box-shadow .28s;
 }
 .quote svg,.showcases svg,.references svg { color:#a5c9ff; transition:transform .24s,color .24s; }
+.quote svg { color:var(--vl-sun); }
 .quote:is(:hover,:focus-visible,[aria-current]) { border-color:#90baffb3; background-color:#244d92; box-shadow:0 6px 18px #04133452; }
 .quote:is(:hover,:focus-visible) svg,.references a:hover svg,.showcases a:hover svg { transform:translateX(3px); color:#fff; }
 .header :is(a,button):focus-visible,.dialog :is(a,button):focus-visible { outline:2px solid #9bc2ff; outline-offset:3px; border-radius:6px; }
@@ -133,7 +134,7 @@
   max-height:none;
   padding:0;
   border:0;
-  background:radial-gradient(ellipse 80% 58% at 110% 0,#21487970,transparent 85%),#060f1d;
+  background:radial-gradient(ellipse 72% 51% at 0 98%,#183c8554,transparent),var(--vl-night);
   color:#edf3fd;
   overflow-y:auto;
   overscroll-behavior:contain;
@@ -145,13 +146,13 @@
 .dialog[data-closing] { opacity:0; transition:opacity 210ms cubic-bezier(.44,0,.5,1); pointer-events:none; }
 .dialog::backdrop { background:transparent; }
 @starting-style { .dialog[open] { opacity:0; } }
-.mobileTop { position:sticky; top:0; z-index:2; flex:none; height:var(--header-height); padding-inline:24px; background:#071120f7; border-bottom:1px solid #adc7ed23; }
+.mobileTop { position:sticky; top:0; z-index:2; flex:none; height:var(--header-height); padding-inline:24px; background:#071329fc; border-bottom:1px solid #adc7ed23; }
 .mobilePanel { display:flex; flex:1 0 auto; flex-direction:column; width:min(100% - 48px,540px); margin:0 auto; padding:20px 0 calc(14px + env(safe-area-inset-bottom,0px)); }
 .mobileLink { display:flex; align-items:center; justify-content:space-between; min-height:clamp(46px,6.35dvh,62px); border-bottom:1px solid #bed3f21a; color:#c8d8ef; font-size:clamp(19px,2.7dvh,24px); font-weight:430; letter-spacing:-.026em; }
 .mobileLink[aria-current] { color:#fff; }
-.mobileLink[aria-current]::after { content:""; width:22px; height:2px; background:#8fbafa; }
+.mobileLink[aria-current]::after { content:""; width:22px; height:2px; background:var(--vl-sun); }
 .mobileLink span { animation:enter 420ms cubic-bezier(.22,.72,.22,1) calc(35ms + var(--link-index)*34ms) backwards; }
-.menuEyebrow { font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:#a6bee0; margin:25px 0 8px; }
+.menuEyebrow { font-size:11px; text-transform:uppercase; letter-spacing:.14em; font-family:var(--vl-label); color:var(--vl-sun); margin:25px 0 8px; }
 .mobileNav .showcases a { padding:8px 4px; }
 .mobileNav .references { margin:12px 0 0; border-bottom:1px solid #a1bfdf24; }
 .mobileNav .references a { font-size:14px; }

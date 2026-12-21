@@ -96,9 +96,9 @@ export default function ClientTestimonial() {
     <section ref={sectionRef} id="experiencia-clientes" className={styles.section} aria-labelledby="client-testimonial-title">
       <div className={styles.container}>
         <header data-scroll-reveal className={styles.intro}>
-          <p className={styles.eyebrow}><span aria-hidden="true" />Experiencia de cliente</p>
-          <h2 id="client-testimonial-title">Así se vive <em>trabajar con Vialoop.</em></h2>
-          <p className={styles.description}>Diseño web, fotografía y producción audiovisual para GM Especialistas en Calibración.</p>
+          <p className={styles.eyebrow}><span aria-hidden="true" />Testimonio · Calama</p>
+          <h2 id="client-testimonial-title">GM Especialistas <em>en Calibración</em></h2>
+          <p className={styles.description}>Para mostrar cómo trabaja el equipo en su taller de Calama, combinamos diseño web, fotografía y video.</p>
         </header>
 
         <div data-scroll-reveal data-scroll-delay="90" className={styles.quoteColumn}>

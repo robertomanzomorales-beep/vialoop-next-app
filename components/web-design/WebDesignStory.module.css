@@ -23,13 +23,14 @@
   line-height: 1.6;
   letter-spacing: .13em;
   text-transform: uppercase;
-  color: #a4bbd9;
+  color: var(--vl-sun);
+  font-family:var(--vl-label);
 }
 .eyebrow::before {
   content: "";
   width: 25px;
   height: 1px;
-  background: #87b7ff;
+  background: var(--vl-sun);
 }
 .section h2 {
   margin: 0;
@@ -40,7 +41,7 @@
   letter-spacing: -.035em;
   text-wrap: balance;
 }
-.section h2 em { color: #a6c7ff; font-weight: 440; }
+.section h2 em { color:var(--vl-sky); font-weight: 500; font-style:normal; }
 .valueGrid h2 em { display: block; margin-top: 3px; }
 .benefits, .steps { margin: 0; padding: 0; list-style: none; }
 .benefits { margin-top: 28px; }
@@ -143,7 +144,7 @@
 
 .processIntro { text-align: center; }
 .processIntro .eyebrow { justify-content: center; }
-.processIntro .eyebrow::after { content: ""; height: 1px; width: 25px; background: #87b7ff; }
+.processIntro .eyebrow::after { content: ""; height: 1px; width: 25px; background: var(--vl-sun); }
 .steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -193,7 +194,7 @@
   width: 5px;
   height: 5px;
   flex-shrink: 0;
-  background: #ffc324;
+  background:var(--vl-sun);
   border-radius: 50%;
   box-shadow: 0 0 12px #ffc32440;
 }

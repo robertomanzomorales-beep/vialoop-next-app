@@ -5,7 +5,7 @@
   padding: 88px 0 92px;
   scroll-margin-top: 0;
   color: #edf3fd;
-  background: #080f1b;
+  background: #0e2346;
 }
 
 .section::before {
@@ -34,8 +34,8 @@
 .embedded { border-top: 1px solid #a9c8f014; }
 .container { display: grid; grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr); gap: clamp(36px, 5vw, 78px); align-items: start; width: min(1192px, calc(100% - 80px)); margin: 0 auto; }
 .intro { padding-top: 22px; }
-.eyebrow { display: flex; align-items: center; gap: 11px; margin: 0 0 18px; color: #abc3df; font-size: 11px; font-weight: 500; letter-spacing: .13em; line-height: 1.7; }
-.eyebrow::before { content: ""; width: 24px; height: 1px; background: #83a9e4; }
+.eyebrow { display: flex; align-items: center; gap: 11px; margin: 0 0 18px; color:var(--vl-sun); font-family:var(--vl-label); font-size: 11px; font-weight: 500; letter-spacing: .13em; line-height: 1.7; }
+.eyebrow::before { content: ""; width: 24px; height: 1px; background:var(--vl-sun); }
 .section .intro h1, .section .intro h2 { max-width: 400px; margin: 0; color: #eaf1fc; font-size: clamp(30px, 3.2vw, 39px); font-weight: 500; letter-spacing: -.035em; line-height: 1.22; text-wrap: balance; }
 .intro > p:not(.eyebrow) { max-width: 42ch; margin: 20px 0 0; color: #b2c3da; font-size: 15px; line-height: 1.8; text-wrap: pretty; }
 

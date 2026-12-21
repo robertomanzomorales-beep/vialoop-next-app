@@ -1,81 +1,39 @@
 .atmosphere {
   position: absolute;
   z-index: -1;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 660px;
   overflow: clip;
   pointer-events: none;
+  background:
+    radial-gradient(ellipse 32% 49% at 97% 31%, #ce623629, transparent),
+    radial-gradient(ellipse 40% 62% at 0 37%, #194fac5c, transparent),
+    linear-gradient(#071329, #0a1934 54%, var(--vl-night));
 }
-
-/* One canvas for the whole homepage. No section owns an opaque backdrop. */
-.wash {
+.east, .west {
   position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 85vw 760px at 5% 18%, #75442d1f, transparent 75%),
-    radial-gradient(ellipse 95vw 1100px at 100% 38%, #183b6e2c, transparent 75%),
-    radial-gradient(ellipse 90vw 1000px at 0% 70%, #233d7321, transparent 75%),
-    radial-gradient(ellipse 80vw 800px at 90% 93%, #5f3e5220, transparent 75%);
+  top: 106px;
+  width: min(38%,720px);
+  height: 376px;
+  mask-image: linear-gradient(90deg,#000 4%,#000a 45%,transparent 82%);
 }
-
-.far,
-.near {
-  position: fixed;
-  inset: -18vh 0;
-  transform: translate3d(0, 0, 0);
+.west { left: 0; color: #659eff; }
+.east { right: 0; transform: scaleX(-1); color: #f29a62; }
+.west .near { color: #9acaff; }
+.east .near { color: #ffa469; }
+@media (max-width:1100px) {
+  .east, .west { width: 33%; top: 135px; height: 310px; }
 }
-
-.far {
-  background:
-    radial-gradient(ellipse 75% 55% at 94% 24%, #214a8738, transparent 78%),
-    radial-gradient(ellipse 68% 67% at -5% 88%, #8d563325, transparent 75%);
+@media (max-width:850px) {
+  .east, .west { width: 29%; top: 140px; height: 280px; opacity:.72; }
 }
-
-.near {
-  background:
-    radial-gradient(ellipse 54% 42% at 52% 91%, #26488520, transparent 80%),
-    radial-gradient(ellipse 55% 50% at 10% 12%, #394b7920, transparent 76%);
+@media (max-width:700px) {
+  .atmosphere { height: 550px; }
+  .east, .west { width: 220px; height: 152px; top: -4px; }
+  .east { right: -27px; }
+  .west { left: -35px; }
 }
-
-/* Native scroll timelines keep the parallax off React's render cycle. */
-@supports (animation-timeline: scroll()) {
-  .far {
-    animation: far-depth linear both;
-    animation-timeline: scroll(root block);
-  }
-
-  .near {
-    animation: near-depth linear both;
-    animation-timeline: scroll(root block);
-  }
-}
-
-@keyframes far-depth {
-  from { transform: translate3d(0, 12vh, 0); }
-  to { transform: translate3d(0, -12vh, 0); }
-}
-
-@keyframes near-depth {
-  from { transform: translate3d(0, -8vh, 0); }
-  to { transform: translate3d(0, 16vh, 0); }
-}
-
-@media (max-width: 700px) {
-  .far { opacity: .85; }
-  .near { opacity: .7; }
-  @keyframes far-depth {
-    from { transform: translate3d(0, 4vh, 0); }
-    to { transform: translate3d(0, -4vh, 0); }
-  }
-  @keyframes near-depth {
-    from { transform: translate3d(0, -3vh, 0); }
-    to { transform: translate3d(0, 5vh, 0); }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .far,
-  .near {
-    animation: none;
-    transform: none;
-  }
+@media (max-width:480px) {
+  .east, .west { width: 153px; height: 110px; top: 0; opacity:.95; }
+  .east { right:-8px; }
 }

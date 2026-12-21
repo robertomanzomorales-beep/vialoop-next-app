@@ -22,7 +22,8 @@
   justify-content: center;
   gap: 10px;
   margin: 0 0 19px;
-  color: #98acca;
+  color: var(--vl-sun);
+  font-family: var(--vl-label);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: .14em;
@@ -34,8 +35,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #ffc324;
-  box-shadow: 0 0 15px #ffc32430;
+  background: var(--vl-sun);
 }
 
 .header h2 {
@@ -49,9 +49,9 @@
 .header h2 em {
   display: block;
   margin-top: 3px;
-  color: #9fbff5;
-  font-style: italic;
-  font-weight: 430;
+  color: var(--vl-sky);
+  font-style: normal;
+  font-weight: 480;
 }
 
 .flow {
@@ -205,18 +205,17 @@
   align-items: center;
   min-height: 327px;
   padding: 33px 30px 29px;
-  border: 1px solid transparent;
-  border-radius: 22px;
-  background:
-    linear-gradient(135deg, #101e2c, #101b2a 55%, #181d27) padding-box,
-    linear-gradient(130deg, #749ddd61, #99bbe324 46%, #809ecd57) border-box;
+  border: 1px solid #789ad063;
+  border-radius: 8px;
+  background: #112b56;
   box-shadow: 0 18px 60px #00000014, inset 0 1px #e1f0ff04;
   text-align: center;
 }
 
 .solutionEyebrow {
   margin: 0 0 17px;
-  color: #95b5ca;
+  color: var(--vl-sun);
+  font-family: var(--vl-label);
   font-size: 12px;
   font-weight: 500;
   letter-spacing: .12em;
@@ -237,15 +236,13 @@
   color: #a2bfe6;
   font-style: normal;
   font-weight: 450;
-  background: linear-gradient(100deg, #9ec5fc, #93b2ed 55%, #b4c9f0);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+
 }
 
 .solutionText {
   max-width: 36ch;
   margin: 17px 0 24px;
-  color: #a8b9cf;
+  color: #c3d4f1;
   font-size: 14px;
   line-height: 1.8;
 }

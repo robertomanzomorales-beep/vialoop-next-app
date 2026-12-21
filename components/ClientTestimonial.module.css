@@ -1,18 +1,18 @@
-.section { position:relative; overflow:clip; padding:var(--section-space) 0; background:transparent; color:#edf3fd; }
+.section { position:relative; overflow:clip; padding:var(--section-space) 0; background:#0b2041; color:#edf3fd; }
 .container { display:grid; grid-template-columns:minmax(0,570px) 286px; grid-template-areas:"intro video" "quote video"; align-content:center; justify-content:center; align-items:center; column-gap:clamp(70px,9vw,135px); row-gap:29px; width:min(1120px,calc(100% - 80px)); margin:0 auto; }
 .intro { grid-area:intro; align-self:end; min-width:0; }
-.eyebrow { display:flex; align-items:center; gap:11px; margin:0 0 21px; color:#99adca; font-size:11px; font-weight:500; letter-spacing:.13em; line-height:1.5; text-transform:uppercase; }
-.eyebrow > span { width:24px; height:1px; background:#84b6f4; }
+.eyebrow { display:flex; align-items:center; gap:11px; margin:0 0 21px; color:var(--vl-sun); font-family:var(--vl-label); font-size:11px; font-weight:500; letter-spacing:.13em; line-height:1.5; text-transform:uppercase; }
+.eyebrow > span { width:24px; height:1px; background:var(--vl-sun); }
 .intro h2 { margin:0; color:#edf3fd; font-size:var(--font-section-title); font-weight:500; letter-spacing:-.038em; line-height:1.25; }
-.intro h2 em { display:block; margin-top:3px; color:#a2c1f6; font-style:italic; font-weight:430; }
+.intro h2 em { display:block; margin-top:3px; color:var(--vl-sky); font-style:normal; font-weight:500; }
 .description { max-width:43ch; margin:18px 0 0; color:#aabedb; font-size:15px; line-height:1.75; }
 .quoteColumn { grid-area:quote; align-self:start; min-width:0; }
 .rating { display:flex; align-items:center; gap:10px; margin:0 0 14px; }
-.rating > span:first-child { color:#edb956; font-size:15px; letter-spacing:.12em; line-height:1; }
+.rating > span:first-child { color:var(--vl-sun); font-size:15px; letter-spacing:.12em; line-height:1; }
 .rating > span:last-child { color:#91a4c1; font-size:11px; line-height:1; }
 .quote { margin:0; }
 .quote p { max-width:34ch; margin:0; color:#e2ebfa; font-size:clamp(21px,2.05vw,27px); font-weight:430; line-height:1.5; letter-spacing:-.026em; text-wrap:pretty; }
-.quote em { color:#accdfa; font-style:italic; font-weight:430; }
+.quote em { color:#ffe4c8; font-style:italic; font-weight:430; }
 .author { display:flex; align-items:center; gap:13px; margin-top:24px; }
 .authorMark { display:grid; place-items:center; width:39px; height:39px; flex-shrink:0; border:1px solid #9ebee52d; border-radius:50%; background:#93b9e507; color:#a9c5eb; font-size:11px; font-weight:500; letter-spacing:-.02em; }
 .author div { display:grid; gap:5px; }

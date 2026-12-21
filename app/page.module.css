@@ -2,6 +2,6 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background: #060e1b;
+  background: var(--vl-night);
   color: #edf3fd;
 }

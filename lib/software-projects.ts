@@ -13,11 +13,11 @@ export const softwareProjects: SoftwareProject[] = [
     variant: "operations",
     name: "RERCHAR",
     category: "Economía circular y gestión de materiales",
-    title: "Una operación conectada, de la solicitud al cierre.",
+    title: "Seguimiento de materiales y despachos.",
     description:
       "Una plataforma a medida para relacionar la gestión comercial con la operación de RERCHAR. Reúne clientes, cotizaciones, servicios, guías y materiales en un mismo entorno de trabajo.",
     focus:
-      "Conectar los documentos y movimientos de cada servicio para facilitar su seguimiento entre las distintas áreas de la empresa.",
+      "Desde una solicitud, el equipo puede revisar la cotización, las guías de despacho y los movimientos de material asociados al servicio.",
     capabilities: [
       "Clientes, documentos y cotizaciones",
       "Solicitudes, agenda y despachos",
@@ -34,11 +34,11 @@ export const softwareProjects: SoftwareProject[] = [
     variant: "laboratory",
     name: "GM Especialistas",
     category: "Calibración y servicios técnicos",
-    title: "Cada equipo con su historia, cada servicio con su respaldo.",
+    title: "Historial de calibración por equipo.",
     description:
       "Software de gestión para vincular la recepción de equipos, las órdenes de trabajo, los registros técnicos y los certificados. La información del laboratorio y la gestión comercial se organizan alrededor de cada servicio.",
     focus:
-      "Dar continuidad al trabajo técnico y administrativo, conservando la relación entre cada equipo, su documentación y las atenciones realizadas.",
+      "Cuando un instrumento vuelve al taller, el técnico puede consultar las órdenes de trabajo anteriores, los registros de calibración y sus certificados.",
     capabilities: [
       "Recepción de equipos y órdenes de trabajo",
       "Historial de equipos y registros técnicos",
@@ -55,9 +55,9 @@ export const softwareProjects: SoftwareProject[] = [
     variant: "reservations",
     name: "Martín Atacama Transfers",
     category: "Reservas de traslados y pagos en línea",
-    title: "Del trayecto al pago, en una sola experiencia.",
+    title: "Reservas de traslados con pago por Flow.",
     description: "Software de reservas integrado al sitio web para solicitar traslados, coordinar cada servicio y gestionar su pago mediante Flow. Reúne los datos del viaje, la comunicación con el pasajero y el seguimiento del equipo.",
-    focus: "Conectar la solicitud, la revisión de disponibilidad y el pago del traslado, con información organizada para el pasajero y el equipo de administración.",
+    focus: "El pasajero solicita el viaje desde la web. El equipo revisa la disponibilidad y puede consultar el estado de la reserva y del pago.",
     capabilities: [
       "Origen, destino, fecha, horario y pasajeros",
       "Panel de administración y seguimiento de reservas",
@@ -75,7 +75,7 @@ export const softwareProjects: SoftwareProject[] = [
     variant: "quotations",
     name: "SyM Solar Chile",
     category: "Energía solar · Gestión comercial",
-    title: "Sistema de cotización a medida.",
+    title: "Multicotizador a medida con panel de gestión.",
     description:
       "Desarrollamos un multicotizador para que cada cliente pueda elegir varios kits y equipos solares, indicar las cantidades y enviar una sola solicitud por WhatsApp o correo. El equipo de SyM Solar recibe el detalle en su panel y puede retomar cada cotización sin tener que reconstruir el pedido desde los mensajes.",
     focus:

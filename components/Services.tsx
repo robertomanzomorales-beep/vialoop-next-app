@@ -72,7 +72,7 @@ export default function Services() {
             <p className={styles.eyebrow}><span aria-hidden="true" />Cómo te ayudamos</p>
             <h2 id="servicios-title" className={styles.heading}>Una web para vender.{" "}<em>Software para operar.</em></h2>
           </div>
-          <p data-scroll-reveal data-scroll-delay="90" className={styles.introText}>Desde la primera consulta hasta la entrega de un pedido, diseñamos las herramientas que usan tus clientes y tu equipo.</p>
+          <p data-scroll-reveal data-scroll-delay="90" className={styles.introText}>Tus clientes pueden pedir una cotización en la web. Tu equipo puede convertirla en una orden de trabajo sin volver a escribir los datos.</p>
         </header>
 
         <div className={styles.cardsGrid}>

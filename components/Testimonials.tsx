@@ -15,7 +15,7 @@ function Rating() {
       className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.18em] text-[#b88700]"
       aria-label="5 estrellas"
     >
-      <span className="text-[13px] leading-none tracking-[0.08em] text-[#f4b400]">
+      <span className="text-[13px] leading-none tracking-[0.08em] text-[#ffb478]">
         ★★★★★
       </span>
       <span className="text-[#9bacc6]">5.0</span>
@@ -33,7 +33,7 @@ function Card({
   quote: string;
 }) {
   return (
-    <article className="group relative flex h-full min-h-[276px] w-full min-w-0 flex-col overflow-hidden rounded-[13px] border border-[#a4bce524] bg-gradient-to-br from-[#14243c]/85 to-[#0b172a]/85 p-6 sm:p-7 transition-colors duration-300 hover:border-[#8fbaff57] motion-reduce:transition-none">
+    <article className="group relative flex h-full min-h-[276px] w-full min-w-0 flex-col overflow-hidden rounded-[6px] border border-[#a4bce524] bg-[#0e2140] p-6 sm:p-7 transition-colors duration-300 hover:border-[#8fbaff57] motion-reduce:transition-none">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-400/[0.025] via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
 
 
@@ -179,8 +179,8 @@ export default function Testimonials() {
         >
           <div>
             <div className="mb-3 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#8fb1e7]/60" />
-              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#93a7c4]">
+              <span className="h-px w-9 bg-[var(--vl-sun)]" />
+              <span className="text-[11px] font-medium uppercase tracking-[0.12em] font-mono text-[var(--vl-sun)]">
                 Testimonios
               </span>
             </div>
@@ -189,7 +189,7 @@ export default function Testimonials() {
               id="testimonios-title"
               className="max-w-[660px] text-balance text-[length:var(--font-section-title)] font-medium leading-[1.24] tracking-[-0.035em] text-[#e2ebfb]"
             >
-              Empresas del norte de Chile{" "}<em className="block font-[450] text-[#a1c2fc]">ya confiaron en Vialoop.</em>
+              Empresas del norte de Chile{" "}<em className="block not-italic font-medium text-[var(--vl-sky)]">ya confiaron en Vialoop.</em>
             </h2>
 
             <p className="mt-3 max-w-[580px] text-[15px] leading-[1.75] text-[#aabedb]">

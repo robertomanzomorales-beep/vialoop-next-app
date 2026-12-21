@@ -7,16 +7,16 @@
 }
 .container { width: min(1192px, calc(100% - 80px)); margin: 0 auto; padding: 70px 0 64px; }
 .intro { max-width: 860px; margin: 0 auto; text-align: center; }
-.eyebrow { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 0 0 25px; color: #a5b4cc; font-size: 11px; font-weight: 500; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; }
-.eyebrow > span { width: 5px; height: 5px; border-radius: 50%; background: #ffc324; box-shadow: 0 0 13px #ffc32430; }
+.eyebrow { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 0 0 25px; color: #c3cfe3; font-family: var(--vl-label); font-size: 11px; font-weight: 500; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; }
+.eyebrow > span { width: 5px; height: 5px; border-radius: 50%; background: var(--vl-sun); }
 .title { margin: 0; font-size: clamp(36px, 3.7vw, 48px); font-weight: 530; letter-spacing: -.045em; line-height: 1.2; }
 .line { display: block; overflow: hidden; padding: 0 .08em .12em; margin-bottom: -.12em; }
 .line > span, .line > em { display: block; }
 .line > em { font-weight: 450; font-style: italic; letter-spacing: -.04em; color: #91b9ff; background: linear-gradient(105deg, #bfd9ff 0%, #73a8ff 50%, #8e9dfa 100%); background-clip: text; -webkit-text-fill-color: transparent; }
-.description { max-width: 57ch; margin: 24px auto 0; color: #a4b2c8; font-size: 15px; font-weight: 400; line-height: 1.85; text-wrap: pretty; }
+.description { max-width: 57ch; margin: 24px auto 0; color: #becde5; font-size: 15px; font-weight: 400; line-height: 1.85; text-wrap: pretty; }
 .actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 25px; margin-top: 28px; }
 .primaryButton, .secondaryButton { display: inline-flex; align-items: center; justify-content: center; min-height: 47px; font-size: 13px; font-weight: 500; line-height: 1.5; text-decoration: none; }
-.primaryButton { padding: 0 24px; border: 1px solid var(--action-border); border-radius: 7px; color: #fff; background: var(--action-background); box-shadow: var(--action-shadow); transition: background 220ms ease, border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease; }
+.primaryButton { padding: 0 24px; border: 1px solid var(--action-border); border-radius: 5px; color: #fff; background: var(--action-background); box-shadow: var(--action-shadow); transition: background 220ms ease, border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease; }
 .primaryButton:hover { background: var(--action-hover-background); border-color: var(--action-hover-border); transform: translateY(-1px); box-shadow: var(--action-hover-shadow); }
 .primaryButton:active { transform: translateY(0); box-shadow: var(--action-shadow); }
 .secondaryButton { position: relative; color: #d2dded; transition: color 220ms ease; }
@@ -25,22 +25,22 @@
 .secondaryButton:hover::after { transform: scaleX(.68); background: #9dbffa; }
 .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 42px; max-width: 1000px; margin: 53px auto 0; padding: 26px 0 0; border-top: 1px solid #adc9f020; list-style: none; }
 .service { display: flex; align-items: flex-start; gap: 13px; min-width: 0; padding: 0; }
-.serviceIcon { display: flex; width: 22px; margin-top: 1px; flex-shrink: 0; color: #8cabe0; }
+.serviceIcon { display: flex; width: 22px; margin-top: 1px; flex-shrink: 0; color: #a9c9ff; }
 .serviceIcon svg { display: block; width: 100%; height: 22px; }
 .serviceContent { display: flex; flex-direction: column; gap: 6px; }
 .serviceContent > strong { color: #dce6f4; font-size: 13px; font-weight: 500; line-height: 1.5; letter-spacing: -.01em; }
-.serviceContent > span { color: #95a6bd; font-size: 11px; line-height: 1.75; }
-.support .serviceIcon { width: 20px; color: #8193ac; }
+.serviceContent > span { color: #b5c7df; font-size: 12px; line-height: 1.6; }
+.support .serviceIcon { width: 20px; color: #a9c9ff; }
 .support .serviceIcon svg { height: 20px; }
-.support .serviceContent > strong { color: #b2c0d2; font-size: 12px; font-weight: 450; }
-.support .serviceContent > span { color: #899ab1; }
+.support .serviceContent > strong { color: #dce6f4; }
+.support .serviceContent > span { color: #adbfda; }
 .footnote { display: flex; align-items: center; justify-content: center; gap: 17px; margin-top: 25px; }
-.footnote p { margin: 0; color: #8c9eb8; font-size: 11px; line-height: 1.6; }
+.footnote p { margin: 0; color: #a8bad4; font-size: 12px; line-height: 1.6; }
 .footnote > span { width: 2px; height: 2px; border-radius: 50%; background: #506887; }
 .hero a:focus-visible { outline: 2px solid #a7c8ff; outline-offset: 5px; border-radius: 5px; }
 @media (min-width: 1500px) { .container { padding-top: 93px; padding-bottom: 74px; } .services { margin-top: 61px; } }
 @media (max-width: 1100px) { .container { width: calc(100% - 56px); } .services { column-gap: 28px; } .serviceContent > span { max-width: 27ch; } }
-@media (max-width: 800px) { .container { width: calc(100% - 48px); padding-top: 58px; padding-bottom: 58px; } .title { font-size: clamp(34px, 5.6vw, 44px); } .description { max-width: 49ch; } .services { margin-top: 43px; column-gap: 24px; } .service { gap: 10px; } .serviceContent > strong { font-size: 12px; } .serviceContent > span { font-size: 11px; } }
+@media (max-width: 800px) { .container { width: calc(100% - 48px); padding-top: 58px; padding-bottom: 58px; } .title { font-size: clamp(34px, 5.6vw, 44px); } .description { max-width: 49ch; } .services { margin-top: 43px; column-gap: 24px; } .service { gap: 10px; } .serviceContent > strong { font-size: 12px; } .serviceContent > span { font-size: 12px; } }
 @media (max-width: 560px) {
   .container { width: calc(100% - 40px); padding-top: 42px; padding-bottom: 43px; }
   .eyebrow { font-size: 10px; letter-spacing: .085em; margin-bottom: 23px; }
@@ -55,16 +55,16 @@
   .serviceIcon svg { height: 19px; }
   .serviceContent { gap: 5px; }
   .serviceContent > strong { font-size: 12px; }
-  .serviceContent > span { font-size: 11px; max-width: none; }
+  .serviceContent > span { max-width: none; }
   .support { grid-column: 1 / -1; align-items: center; justify-content: center; gap: 9px; }
   .support .serviceIcon { width: 17px; margin-top: 0; }
   .support .serviceIcon svg { height: 17px; }
   .support .serviceContent { display: block; }
-  .support .serviceContent > strong { display: block; font-size: 11px; }
-  .support .serviceContent > span { display: block; margin-top: 2px; font-size: 10px; }
+  .support .serviceContent > strong { display: block; font-size: 12px; }
+  .support .serviceContent > span { display: block; margin-top: 2px; font-size: 12px; }
   .footnote { margin-top: 24px; gap: 0; flex-direction: column; }
   .footnote > span { display: none; }
-  .footnote p { font-size: 10px; line-height: 1.8; }
+  .footnote p { font-size: 11px; line-height: 1.8; }
   .footnote p:last-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hero *, .hero *::before, .hero *::after { animation: none; transition: none; } .primaryButton:hover { transform: none; } }
@@ -72,9 +72,9 @@
 .line > .typingLine { display: grid; position: relative; place-items: center; background: none; -webkit-text-fill-color: initial; }
 .typingSizer, .typedPhrase { grid-area: 1 / 1; min-width: 0; max-width: 100%; }
 .typingSizer { visibility: hidden; pointer-events: none; }
-.typedPhrase { color: #9dbdf8; background: none; -webkit-text-fill-color: currentColor; }
+.typedPhrase { color: var(--vl-sky); background: none; -webkit-text-fill-color: currentColor; }
 .cursorSpace { display: inline-block; width: 7px; }
-.typingCursor { display: inline-block; width: 0; height: .8em; margin-left: 5px; border-left: 2px solid #9fc6ff; vertical-align: -.035em; animation: caret 1.05s steps(1) infinite; animation-play-state: paused; }
+.typingCursor { display: inline-block; width: 0; height: .8em; margin-left: 5px; border-left: 2px solid var(--vl-sun); vertical-align: -.035em; animation: caret 1.05s steps(1) infinite; animation-play-state: paused; }
 .typingLine[data-typing-active] .typingCursor { animation-play-state: running; }
 @keyframes caret { 0%, 45% { opacity: 1; } 46%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .typingCursor { display: none; } }

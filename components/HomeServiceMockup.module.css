@@ -4,7 +4,7 @@
   min-width: 0;
 }
 .web { --device-light: #668fd9; }
-.software { --device-light: #668fd9; }
+.software { --device-light: #b87654; }
 .stage {
   position: relative;
   isolation: isolate;
@@ -29,7 +29,7 @@
   left: 0;
   bottom: 8%;
   width: 90%;
-  filter: drop-shadow(0 17px 13px #00000052);
+  filter: drop-shadow(0 17px 13px #121e3930);
 }
 .display {
   position: relative;
@@ -130,11 +130,11 @@
   justify-content: space-between;
   gap: 3px 12px;
   margin: 0 28px 23px;
-  color: #b3c5df;
+  color: var(--vl-copy);
   font-size: 12px;
   line-height: 1.7;
 }
-.caption > span:last-child { color: #93a9c8; font-size: 11px; }
+.caption > span:last-child { color: #4b5a6f; font-size: 11px; }
 @media (max-width: 1000px) {
   .caption > span:last-child { display: none; }
 }

@@ -222,8 +222,8 @@ export default function SoftwarePage() {
     <section id="soluciones" className={styles.section + " " + styles.projectsSection} aria-labelledby="projects-title">
       <div className={styles.container}>
         <LandingReveal className={styles.sectionHeading}>
-          <div><p className={styles.eyebrow}>PORTAFOLIO DE SOFTWARE</p><h2 id="projects-title">Sistemas a medida<br /><em>para empresas reales.</em></h2></div>
-          <p>Desde el historial de un equipo de calibración hasta el pago de un traslado. Explora las pantallas y funciones que desarrollamos para cada empresa.</p>
+          <div><p className={styles.eyebrow}>PORTAFOLIO DE SOFTWARE</p><h2 id="projects-title">Del taller de Calama<br /><em>a las rutas de Atacama.</em></h2></div>
+          <p>Así diseñamos cada sistema para una tarea concreta: seguir el recorrido de materiales, consultar una calibración, reservar un traslado o cotizar un kit solar.</p>
         </LandingReveal>
         <p className={styles.swipeHint}>Desliza para conocer los proyectos</p>
         <div className={styles.caseGrid} role="region" aria-label="Proyectos de software">
@@ -287,8 +287,8 @@ export default function SoftwarePage() {
     <section className={styles.section + " " + styles.methodSection} aria-labelledby="method-title">
       <div className={styles.container}>
         <LandingReveal className={styles.sectionHeading}>
-          <div><p className={styles.eyebrow}>UN PROCESO CLARO</p><h2 id="method-title">Primero escuchamos.<br /><em>Después construimos.</em></h2></div>
-          <p>Te acompañamos para transformar una necesidad concreta en una solución útil para tu empresa y tu equipo.</p>
+          <div><p className={styles.eyebrow}>DESARROLLO A MEDIDA</p><h2 id="method-title">Cómo desarrollamos<br /><em>tu sistema.</em></h2></div>
+          <p>Partimos con un caso de tu empresa. Por ejemplo, qué ocurre con una orden de trabajo desde que llega al taller hasta que se factura.</p>
         </LandingReveal>
         <div className={styles.steps}>
           <LandingReveal><article><span className={styles.stepMark} aria-hidden="true" /><h3>Conocemos tu trabajo</h3><p>Conversamos sobre los procesos, las personas y los desafíos que quieres resolver.</p></article></LandingReveal>
@@ -300,7 +300,7 @@ export default function SoftwarePage() {
 
     <section className={styles.section} aria-labelledby="faq-title">
       <div className={styles.container + " " + styles.faqLayout}>
-        <LandingReveal className={styles.faqIntro}><p className={styles.eyebrow}>ANTES DE COMENZAR</p><h2 id="faq-title">Hablemos con<br /><em>las cosas claras.</em></h2><p>Algunas preguntas para dar el primer paso hacia tu software.</p><Link href="/software-a-medida#contacto" className={styles.secondary}>Tengo otra consulta</Link></LandingReveal>
+        <LandingReveal className={styles.faqIntro}><p className={styles.eyebrow}>ANTES DE COMENZAR</p><h2 id="faq-title">Preguntas sobre<br /><em>tu software.</em></h2><p>Plazos, costos, integración con otras herramientas y revisión de seguridad.</p><Link href="/software-a-medida#contacto" className={styles.secondary}>Tengo otra consulta</Link></LandingReveal>
         <LandingReveal motion="right" delay={100} className={styles.faqList}>{questions.map(item => <details key={item.q} name="software-faq"><summary>{item.q}<span className={styles.plus} aria-hidden="true" /></summary><p>{item.a}</p></details>)}</LandingReveal>
       </div>
     </section>

@@ -4,7 +4,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  background: radial-gradient(ellipse at 50% 42%, #0e213e 0, #081526 48%, #060e1b 92%);
+  background: var(--vl-night);
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
@@ -23,7 +23,7 @@
 /* Only a perceptible wait deserves the brand mark. Fast routes just dissolve. */
 .loop {
   width: 68px;
-  color: #a3c9ff;
+  color:var(--vl-sun);
   opacity: 0;
   transition: opacity 160ms ease;
 }

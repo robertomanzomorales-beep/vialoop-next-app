@@ -34,9 +34,9 @@ export default function ServiceTools() {
     <section ref={sectionRef} className={styles.tools} aria-labelledby="herramientas-title">
       <div className={styles.container}>
         <header data-scroll-reveal className={styles.header}>
-          <p className={styles.eyebrow}>Tecnología y herramientas</p>
-          <h2 id="herramientas-title">Detrás de cada proyecto,{" "}<em>las herramientas adecuadas.</em></h2>
-          <p className={styles.description}>Desarrollo, visibilidad y diseño, con herramientas elegidas según lo que tu empresa necesita.</p>
+          <p className={styles.eyebrow}>Herramientas del estudio</p>
+          <h2 id="herramientas-title">Con qué diseñamos y desarrollamos en Vialoop.</h2>
+          <p className={styles.description}>Usamos React y Next.js para construir sitios y sistemas, Illustrator para diseñar y Google Analytics para medir las visitas.</p>
         </header>
         <div data-scroll-reveal data-scroll-delay="100">
           <BrandMarquee label="Logos de herramientas" rows={toolRows.map(row => row.map(([slug, name]) => ({
