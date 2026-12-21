@@ -1,112 +1,113 @@
 "use client";
 
 import {
-  ArrowRightIcon,
-  ChartLineIcon,
-  LayersIcon,
-  MessagesSquareIcon,
-  RefreshCwIcon,
-  SheetIcon,
-  UsersRoundIcon,
+  ArrowRightIcon, ChartLineIcon, LayersIcon, MessagesSquareIcon,
+  RefreshCwIcon, SheetIcon, UsersRoundIcon,
 } from "lucide-react";
-
 import Link from "@/components/NavigationMotion";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useRef, useState } from "react";
 import useScrollReveal from "./useScrollReveal";
 import styles from "./SystemsSection.module.css";
 
 const challenges = [
-  { label: "Planillas que no dan abasto", Icon: SheetIcon, color: "#80b9ef" },
-  { label: "Datos en distintos lugares", Icon: LayersIcon, color: "#85aaf0" },
-  { label: "Tareas manuales repetidas", Icon: RefreshCwIcon, color: "#92bad8" },
-  { label: "Equipos desconectados", Icon: UsersRoundIcon, color: "#adbce4" },
-  { label: "Seguimientos por mensajes", Icon: MessagesSquareIcon, color: "#91b0de" },
-  { label: "Decisiones sin datos claros", Icon: ChartLineIcon, color: "#9fbcf8" },
+  {
+    id: "ordenes", label: "Planillas que no dan abasto", Icon: SheetIcon,
+    category: "Gestión comercial",
+    title: "De la cotización", result: "a la orden de trabajo.",
+    text: "Cuando el cliente aprueba una cotización, el equipo abre la orden con los mismos datos, precios y plazos.",
+  },
+  {
+    id: "equipos", label: "Datos en distintos lugares", Icon: LayersIcon,
+    category: "Historial técnico",
+    title: "Cada equipo", result: "con su historial.",
+    text: "Al recibir un instrumento en el taller, el técnico busca su número de serie y encuentra las revisiones y los certificados anteriores.",
+  },
+  {
+    id: "despachos", label: "Tareas manuales repetidas", Icon: RefreshCwIcon,
+    category: "Documentos",
+    title: "Un solo registro", result: "para cada entrega.",
+    text: "Al cerrar un despacho, el sistema prepara el comprobante con los datos del cliente, los materiales y las cantidades registradas en bodega.",
+  },
+  {
+    id: "terreno", label: "Equipos desconectados", Icon: UsersRoundIcon,
+    category: "Coordinación en terreno",
+    title: "Del terreno", result: "a la oficina.",
+    text: "El supervisor marca el trabajo como terminado desde su celular. Administración ve el aviso y puede iniciar la facturación.",
+  },
+  {
+    id: "ventas", label: "Seguimientos por mensajes", Icon: MessagesSquareIcon,
+    category: "Seguimiento de ventas",
+    title: "Cada solicitud", result: "con un responsable.",
+    text: "El vendedor abre la solicitud de cotización y ve qué pidió el cliente, quién lo atendió y cuándo corresponde volver a llamarlo.",
+  },
+  {
+    id: "reportes", label: "Decisiones sin datos claros", Icon: ChartLineIcon,
+    category: "Control de gestión",
+    title: "Qué está pendiente", result: "y desde cuándo.",
+    text: "Antes de la reunión, revisa las órdenes atrasadas por área, los servicios terminados y los montos pendientes de facturación.",
+  },
 ];
 
-function Connections({ mobile = false }: { mobile?: boolean }) {
-  if (mobile) {
-    return (
-      <svg className={styles.mobileConnections} viewBox="0 0 500 80" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        <path className={styles.mobileWire} d="M125 0C125 40 250 18 250 54M375 0C375 40 250 18 250 54M250 54V80" />
-        <path className={styles.mobileSignal} d="M125 0C125 40 250 18 250 54M375 0C375 40 250 18 250 54M250 54V80" />
-        <circle className={styles.hubHalo} cx="250" cy="54" r="13" />
-        <circle className={styles.hubCore} cx="250" cy="54" r="3.5" />
-      </svg>
-    );
-  }
-
+function Connections({ selected }: { selected: number }) {
   return (
-    <svg className={styles.connections} viewBox="0 0 300 396" preserveAspectRatio="none" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="vialoop-flow-outlet" x1="230" y1="198" x2="300" y2="198" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#abc8ed" />
-          <stop offset="1" stopColor="#9fbcf8" />
-        </linearGradient>
-      </defs>
-      {challenges.map((challenge, index) => {
-        const y = 28 + index * 68;
-        const path = `M0 ${y} C128 ${y} 138 198 232 198`;
-        return (
-          <g key={challenge.label} className={styles.channel} data-channel={index} style={{ "--channel-color": challenge.color, "--signal-delay": `${index * -.73}s` } as CSSProperties}>
-            <path className={styles.wire} d={path} />
-            <path className={styles.signal} d={path} pathLength="100" />
-          </g>
-        );
-      })}
-      <path className={styles.outlet} d="M232 198H300" />
-      <path className={styles.outletSignal} d="M232 198H300" />
-      <circle className={styles.hubHalo} cx="232" cy="198" r="16" />
-      <circle className={styles.hubRing} cx="232" cy="198" r="9" />
-      <circle className={styles.hubCore} cx="232" cy="198" r="3.5" />
-    </svg>
+    <div className={styles.connector} aria-hidden="true">
+      <svg className={styles.connections} viewBox="0 0 300 396" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        {challenges.map(({ label }, i) => {
+          const y = 28 + i * 68;
+          return <path key={label} className={styles.wire} d={`M0 ${y} C128 ${y} 138 198 232 198`} />;
+        })}
+        <path className={styles.wire} d="M232 198H300" />
+        <path className={styles.route} key={selected} pathLength="1"
+          d={`M0 ${28 + selected * 68} C128 ${28 + selected * 68} 138 198 232 198H300`} />
+      </svg>
+      <svg className={styles.mobileConnections} viewBox="0 0 500 80" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path className={styles.route} key={selected} pathLength="1" d="M250 0V80" />
+      </svg>
+    </div>
   );
 }
 
 export default function SystemsSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const diagramRef = useRef<HTMLDivElement>(null);
+  const [choice, setChoice] = useState<number | null>(null);
+  const selected = choice ?? 0;
+  const quoteLink = "/contacto?servicio=sistema" + (choice === null ? "" : "&proceso=" + challenges[choice].id);
   useScrollReveal(sectionRef);
-
-  useEffect(() => {
-    const diagram = diagramRef.current;
-    if (!diagram || !("IntersectionObserver" in window)) return;
-    let visible = false;
-    const sync = () => { diagram.dataset.running = String(visible && !document.hidden); };
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: .12 });
-    observer.observe(diagram);
-    document.addEventListener("visibilitychange", sync);
-    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", sync); };
-  }, []);
 
   return (
     <section ref={sectionRef} id="sistemas-para-empresas" className={styles.section} aria-labelledby="systems-title">
       <div className={styles.container}>
         <header data-scroll-reveal className={styles.header}>
-          <p className={styles.eyebrow}><span aria-hidden="true" />Software a medida</p>
+          <p className={styles.eyebrow}>Software a medida</p>
           <h2 id="systems-title">¿Cuántas veces registras <em>el mismo dato?</em></h2>
+          <p className={styles.hint}>Elige un problema para ver cómo lo resolveríamos.</p>
         </header>
 
-        <div ref={diagramRef} className={styles.flow}>
-          <ul className={styles.challenges} aria-label="Desafíos que podemos ayudarte a resolver">
-            {challenges.map((challenge, index) => (
-              <li key={challenge.label} data-scroll-reveal data-scroll-delay={index * 30} className={styles.challenge} style={{ "--channel-color": challenge.color } as CSSProperties}>
-                <span className={styles.icon}><challenge.Icon aria-hidden="true" /></span>
-                <span>{challenge.label}</span>
+        <div className={styles.flow} data-scene="flow">
+          <div className={styles.challenges} role="group" aria-label="Problemas de tu operación">
+            {challenges.map(({ label, Icon }, index) => (
+              <button type="button" key={label} data-scroll-reveal data-scroll-delay={index * 30}
+                className={styles.challenge} onClick={() => setChoice(index)}
+                aria-controls="software-solution" aria-pressed={selected === index}>
+                <span className={styles.icon}><Icon aria-hidden="true" /></span>
+                <span>{label}</span>
                 <span className={styles.port} aria-hidden="true" />
-              </li>
+              </button>
             ))}
-          </ul>
-
-          <Connections />
-          <Connections mobile />
-
+          </div>
+          <Connections selected={selected} />
           <div data-scroll-reveal data-scroll-delay="150" className={styles.solutionWrap}>
-            <article className={styles.solution} aria-labelledby="software-solution-title">
-              <p className={styles.solutionEyebrow}>Todo en un mismo flujo</p>
-              <h3 id="software-solution-title">Una sola fuente<br /><em>para todo tu equipo.</em></h3>
-              <p className={styles.solutionText}>Convierte una cotización aprobada en una orden de trabajo y sigue su avance hasta la facturación.</p>
-              <Link href="/contacto?servicio=sistema" className={styles.cta}>Cotizar mi software</Link>
+            <article className={styles.solution}>
+              <div id="software-solution" className={styles.examples} aria-live="polite" aria-atomic="true">
+                {challenges.map((item, index) => (
+                  <div key={item.label} className={styles.example} aria-hidden={index !== selected}>
+                    <p className={styles.solutionEyebrow}>{item.category}</p>
+                    <h3>{item.title}<br /><em>{item.result}</em></h3>
+                    <p className={styles.solutionText}>{item.text}</p>
+                  </div>
+                ))}
+              </div>
+              <Link href={quoteLink} className={styles.cta}>Cotizar mi software</Link>
               <span className={styles.solutionNote}>Partimos por conocer tu proceso actual.</span>
             </article>
           </div>

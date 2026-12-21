@@ -1,18 +1,28 @@
 "use client";
 
 import Link from "@/components/NavigationMotion";
-import { PauseIcon, PlayIcon, Volume2Icon, VolumeXIcon } from "lucide-react";
+import { ArrowRightIcon, PauseIcon, PlayIcon, Volume2Icon, VolumeXIcon } from "lucide-react";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import styles from "./ClientTestimonial.module.css";
 import useScrollReveal from "./useScrollReveal";
 
+// 68 RMS samples from the testimonial. The browser never needs to decode audio
+// separately to render the seek bar.
+const peaks = [17,18,11,15,12,11,13,10,10,16,15,11,12,12,9,15,11,13,8,14,17,8,6,17,17,9,7,15,7,12,10,17,15,9,13,12,10,15,24,18,15,13,15,13,13,14,10,17,17,12,11,18,13,15,9,11,8,10,12,18,15,14,16,13,15,20,13,5];
+const wave = peaks.map((height, i) => `M${i * 3 + 1.5} ${13-height/2}v${height}`).join("");
+const clock = (seconds: number) => `0:${Math.floor(seconds).toString().padStart(2, "0")}`;
+
 export default function ClientTestimonial() {
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
+  const interacted = useRef(false);
+  const progress = useRef<HTMLInputElement>(null);
+  const elapsed = useRef<HTMLSpanElement>(null);
+  const [duration, setDuration] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [started, setStarted] = useState(false);
@@ -28,10 +38,11 @@ export default function ClientTestimonial() {
 
     function syncPlayback() {
       clearTimeout(startTimer);
-      if (!visible || document.hidden || preference.matches || userPaused.current) {
+      if (!visible || document.hidden) {
         if (!video!.paused) video!.pause();
-      } else if (video!.paused) {
+      } else if (video!.paused && video!.muted && !preference.matches && !userPaused.current) {
         startTimer = setTimeout(() => {
+          if (!video!.muted || userPaused.current || !video!.paused) return;
           void video!.play().catch(() => { /* Manual playback remains available. */ });
         }, 160);
       }
@@ -56,20 +67,34 @@ export default function ClientTestimonial() {
     }, { rootMargin: "240px 0px", threshold: 0 });
     preparation.observe(frame);
     document.addEventListener("visibilitychange", syncPlayback);
-    preference.addEventListener("change", syncPlayback);
+    function onPreferenceChange() {
+      if (preference.matches && !interacted.current) video!.pause();
+      syncPlayback();
+    }
+    preference.addEventListener("change", onPreferenceChange);
     return () => {
       observer.disconnect();
       preparation.disconnect();
       clearTimeout(startTimer);
       document.removeEventListener("visibilitychange", syncPlayback);
-      preference.removeEventListener("change", syncPlayback);
+      preference.removeEventListener("change", onPreferenceChange);
       video.pause();
     };
   }, []);
 
+  function updateTimeline(video: HTMLVideoElement) {
+    if (!progress.current || !elapsed.current || !Number.isFinite(video.duration) || !video.duration) return;
+    const time = video.currentTime;
+    progress.current.value = String(time);
+    progress.current.setAttribute("aria-valuetext", `${Math.floor(time)} de ${Math.floor(video.duration)} segundos`);
+    progress.current.parentElement?.style.setProperty("--played", `${time / video.duration * 100}%`);
+    elapsed.current.textContent = clock(time);
+  }
+
   function togglePlayback() {
     const video = videoRef.current;
     if (!video) return;
+    interacted.current = true;
     if (video.paused) {
       userPaused.current = false;
       void video.play().catch(() => {});
@@ -86,7 +111,8 @@ export default function ClientTestimonial() {
     video.muted = !listen;
     setMuted(video.muted);
     if (listen) {
-      video.currentTime = 0;
+      if (!interacted.current) video.currentTime = 0;
+      interacted.current = true;
       userPaused.current = false;
       void video.play().catch(() => {});
     }
@@ -98,7 +124,7 @@ export default function ClientTestimonial() {
         <header data-scroll-reveal className={styles.intro}>
           <p className={styles.eyebrow}><span aria-hidden="true" />Testimonio · Calama</p>
           <h2 id="client-testimonial-title">GM Especialistas <em>en Calibración</em></h2>
-          <p className={styles.description}>Para mostrar cómo trabaja el equipo en su taller de Calama, combinamos diseño web, fotografía y video.</p>
+          <p className={styles.description}>Diseñamos el sitio de GM con fotos y video de su equipo en el taller de Calama.</p>
         </header>
 
         <div data-scroll-reveal data-scroll-delay="90" className={styles.quoteColumn}>
@@ -107,10 +133,13 @@ export default function ClientTestimonial() {
             <p>“El proceso fue <em>cercano, profesional</em> y el resultado superó nuestras expectativas.”</p>
           </blockquote>
           <div className={styles.author}>
-            <span className={styles.authorMark} aria-hidden="true">GM</span>
+            <Image className={styles.authorMark} src="/software/gm-especialistas-logo.png" alt="" width={46} height={46} />
             <div><strong>Osvaldo</strong><span>GM Especialistas en Calibración</span></div>
           </div>
-          <Link href="#contacto" className={styles.contactLink}>Conversemos de tu proyecto</Link>
+          <div className={styles.actions}>
+            <Link href="#contacto" className={styles.contactLink}>Conversemos de tu proyecto</Link>
+            <a href="https://gmespecialistas.cl/" target="_blank" rel="noopener noreferrer" className={styles.visit}>Ver sitio de GM <ArrowRightIcon size={16} aria-hidden="true" /></a>
+          </div>
           <details className={styles.transcript}>
             <summary>Leer testimonio completo<span aria-hidden="true">+</span></summary>
             <div>
@@ -122,22 +151,43 @@ export default function ClientTestimonial() {
           </details>
         </div>
 
-        <div className={styles.videoColumn}>
+        <div className={styles.videoColumn} data-scene="portrait">
           <div className={styles.videoAura} aria-hidden="true" />
           <div ref={frameRef} className={styles.videoFrame} data-video-started={started || undefined}>
-            <video ref={videoRef} className={styles.video} src="/testimonio-cliente-vialoop.mp4" width={720} height={1280} poster="/osvaldo-testimonio-poster.webp" muted={muted} loop playsInline preload="none" onPlay={() => setPlaying(true)} onPlaying={() => setStarted(true)} onPause={() => setPlaying(false)} onVolumeChange={(event) => setMuted(event.currentTarget.muted)} aria-label="Testimonio de Osvaldo, de GM Especialistas en Calibración" />
+            <video ref={videoRef} className={styles.video} src="/testimonio-cliente-vialoop.mp4" width={720} height={1280} poster="/osvaldo-testimonio-poster.webp" muted={muted} loop playsInline preload="none"
+              onLoadedMetadata={e => { if (Number.isFinite(e.currentTarget.duration)) setDuration(e.currentTarget.duration); }}
+              onTimeUpdate={e => updateTimeline(e.currentTarget)}
+              onPlay={() => setPlaying(true)} onPlaying={() => setStarted(true)} onPause={() => setPlaying(false)} onVolumeChange={(event) => setMuted(event.currentTarget.muted)} aria-label="Testimonio de Osvaldo, de GM Especialistas en Calibración" />
             <Image src="/osvaldo-testimonio-poster.webp" alt="" aria-hidden="true" fill unoptimized sizes="(max-width: 700px) 244px, 286px" className={styles.videoPoster} />
             <div className={styles.videoShade} aria-hidden="true" />
-            <button type="button" className={styles.soundControl} onClick={toggleSound} aria-pressed={!muted} aria-label={muted ? "Escuchar testimonio de Osvaldo" : "Silenciar testimonio de Osvaldo"}>
+            <button type="button" className={styles.soundControl} onClick={toggleSound} aria-pressed={!muted} aria-label={muted ? "Activar audio del video de Osvaldo" : "Silenciar audio del video de Osvaldo"}>
               {muted ? <VolumeXIcon aria-hidden="true" /> : <Volume2Icon aria-hidden="true" />}
-              <span>{muted ? "Escuchar testimonio" : "Silenciar audio"}</span>
+              <span>{muted ? "Activar audio" : "Silenciar audio"}</span>
             </button>
-            <div className={styles.videoSignature}><span>Osvaldo</span><span>GM Especialistas</span></div>
+
             <button type="button" className={styles.playback} onClick={togglePlayback} aria-label={playing ? "Pausar video de Osvaldo" : "Reproducir video de Osvaldo"}>
               {playing ? <PauseIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}
             </button>
           </div>
-          <p className={styles.videoCaption}><span aria-hidden="true" />Personas detrás de cada proyecto.</p>
+          <div className={styles.timeline} data-loaded={duration > 0 || undefined}>
+            <span aria-hidden="true" ref={elapsed}>0:00</span>
+            <div className={styles.wave}>
+              <svg viewBox="0 0 204 26" preserveAspectRatio="none" aria-hidden="true">
+                <path d={wave} />
+                <path d={wave} className={styles.played} />
+              </svg>
+              <input ref={progress} type="range" aria-label="Posición del video de Osvaldo"
+                min={0} step={0.1} max={duration} defaultValue={0} disabled={!duration}
+                onChange={event => {
+                  const video = videoRef.current;
+                  if (!video) return;
+                  interacted.current = true;
+                  video.currentTime = event.currentTarget.valueAsNumber;
+                  updateTimeline(video);
+                }} />
+            </div>
+            <span aria-hidden="true">{clock(duration || 28)}</span>
+          </div>
         </div>
       </div>
     </section>

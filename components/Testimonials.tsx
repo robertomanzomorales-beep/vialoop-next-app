@@ -7,61 +7,25 @@ import { useEffect, useRef, useState } from "react";
 
 import { testimonials } from "@/lib/testimonials";
 
+const controlStyle = "inline-flex size-11 items-center justify-center rounded-full border border-[#a8b4c3] transition-colors duration-200 enabled:hover:border-[var(--vl-blue)] enabled:hover:bg-[var(--vl-blue)] enabled:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--vl-blue)] disabled:cursor-default disabled:opacity-40 motion-reduce:transition-none";
 
-
-function Rating() {
+function Card({ name, detail, quote }: (typeof testimonials)[number]) {
   return (
-    <div
-      className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.18em] text-[#b88700]"
-      aria-label="5 estrellas"
-    >
-      <span className="text-[13px] leading-none tracking-[0.08em] text-[#ffb478]">
+    <figure className="flex h-full min-h-[232px] flex-col border-t border-[#152d5040] pt-6 sm:pr-5">
+      <span role="img" aria-label="5 de 5 estrellas" className="mb-4 text-sm leading-none tracking-[.14em] text-[var(--vl-copper)]">
         ★★★★★
       </span>
-      <span className="text-[#9bacc6]">5.0</span>
-    </div>
-  );
-}
-
-function Card({
-  name,
-  detail,
-  quote,
-}: {
-  name: string;
-  detail: string;
-  quote: string;
-}) {
-  return (
-    <article className="group relative flex h-full min-h-[276px] w-full min-w-0 flex-col overflow-hidden rounded-[6px] border border-[#a4bce524] bg-[#0e2140] p-6 sm:p-7 transition-colors duration-300 hover:border-[#8fbaff57] motion-reduce:transition-none">
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-400/[0.025] via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-
-
-
-      <div className="relative z-10 mb-4 flex items-center justify-between gap-5">
-        <Rating />
-
-        <span aria-hidden="true" className="select-none text-[30px] font-medium leading-none text-[#94b7ea88]">
-          ”
-        </span>
-      </div>
-
-      <p className="relative z-10 text-[15px] font-normal leading-[1.68] tracking-[-0.018em] text-[#e2ebfb]">
+      <blockquote className="text-[clamp(16px,1.27vw,18px)] leading-[1.58] tracking-[-.018em]">
         “{quote}”
-      </p>
-
-      <div className="relative z-10 mt-auto pt-6">
-        <div className="mb-3 h-px w-full bg-gradient-to-r from-[#9db8e32b] via-[#9db8e314] to-transparent" />
-
-        <strong className="block text-[13.5px] font-medium leading-tight text-[#e2ebfb]">
-          {name}
-        </strong>
-
-        <span className="mt-1 block text-[12px] font-normal leading-tight text-[#93a7c4]">
-          {detail}
-        </span>
-      </div>
-    </article>
+      </blockquote>
+      <figcaption className="mt-auto flex items-start gap-3 pt-6">
+        <span aria-hidden="true" className="mt-[9px] h-px w-6 shrink-0 bg-[var(--vl-copper)]" />
+        <div>
+          <strong className="block text-sm font-semibold leading-snug">{name}</strong>
+          <span className="mt-1 block text-[13px] leading-relaxed text-[var(--vl-copy)]">{detail}</span>
+        </div>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -76,6 +40,8 @@ export default function Testimonials() {
   const [progress, setProgress] = useState(0);
   const [visibleCards, setVisibleCards] = useState(1);
   const [playing, setPlaying] = useState(true);
+  const [hovering, setHovering] = useState(false);
+
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const respectPreference = () => { if (preference.matches) setPlaying(false); };
@@ -83,42 +49,61 @@ export default function Testimonials() {
     preference.addEventListener("change", respectPreference);
     return () => preference.removeEventListener("change", respectPreference);
   }, []);
-  const hoveringRef = useRef(false);
-  const visibleRef = useRef(false);
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      visibleRef.current = entry.isIntersecting && entry.intersectionRatio >= .35;
-    }, { threshold: 0.35 });
-    observer.observe(track);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
+    const track = trackRef.current;
+    if (!track || !playing || hovering || !("IntersectionObserver" in window)) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!playing) return;
-    const timer = window.setInterval(() => {
-      const track = trackRef.current;
-      const first = track?.firstElementChild as HTMLElement | null;
-      if (!track || !first || document.hidden || !visibleRef.current || hoveringRef.current) return;
+    let visible = false;
+    let timer: number | undefined;
+    let fade: Animation | undefined;
+
+    const advance = () => {
+      const first = track.firstElementChild;
+      if (!first || document.hidden || track.scrollWidth <= track.clientWidth) return;
       const step = first.getBoundingClientRect().width + 16;
       const atLast = track.scrollWidth - track.clientWidth - track.scrollLeft < 2;
       if (preference.matches) {
         track.scrollTo({ left: atLast ? 0 : (Math.round(track.scrollLeft / step) + 1) * step, behavior: "instant" });
       } else if (atLast) {
-        const fade = track.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: "forwards" });
+        fade = track.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: "forwards" });
         fade.onfinish = () => {
           track.scrollTo({ left: 0, behavior: "instant" });
-          fade.cancel();
-          track.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" });
+          fade?.cancel();
+          fade = track.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" });
         };
       } else {
         track.scrollTo({ left: (Math.round(track.scrollLeft / step) + 1) * step, behavior: "smooth" });
       }
-    }, 7000);
-    return () => window.clearInterval(timer);
-  }, [playing]);
+    };
+
+    const stop = () => {
+      window.clearInterval(timer);
+      if (fade) {
+        fade.onfinish = null;
+        fade.cancel();
+        fade = undefined;
+      }
+    };
+    // Give readers a full interval whenever they return to the carousel.
+    const syncPlayback = () => {
+      stop();
+      if (visible && !document.hidden) timer = window.setInterval(advance, 7000);
+    };
+    const observer = new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
+      visible = entry.isIntersecting && entry.intersectionRatio >= .35;
+      syncPlayback();
+    }, { threshold: .35 });
+    observer.observe(track);
+    document.addEventListener("visibilitychange", syncPlayback);
+    return () => {
+      observer.disconnect();
+      observer.takeRecords();
+      document.removeEventListener("visibilitychange", syncPlayback);
+      stop();
+    };
+  }, [playing, hovering]);
 
   useScrollReveal(sectionRef);
 
@@ -128,13 +113,14 @@ export default function Testimonials() {
     if (!track || !first) return;
     const step = first.getBoundingClientRect().width + 16;
     const maximum = track.scrollWidth - track.clientWidth;
-    const index = Math.min(testimonials.length - 1, Math.round(track.scrollLeft / step));
+    const offset = Math.max(0, Math.min(maximum, track.scrollLeft));
+    const index = Math.min(testimonials.length - 1, Math.round(offset / step));
     currentIndexRef.current = index;
     setActiveIndex(index);
     setAtStart(track.scrollLeft < 2);
     setAtEnd(maximum - track.scrollLeft < 2);
     setVisibleCards(Math.max(1, Math.round((track.clientWidth + 16) / step)));
-    setProgress(maximum > 0 ? track.scrollLeft / maximum : 1);
+    setProgress(maximum > 0 ? offset / maximum : 1);
   }
 
   useEffect(() => {
@@ -170,56 +156,33 @@ export default function Testimonials() {
       ref={sectionRef}
       id="testimonios"
       aria-labelledby="testimonios-title"
-      className="relative overflow-hidden px-5 py-[var(--section-space)] text-[#edf3fd] min-[701px]:px-7 min-[1101px]:px-10"
+      className="relative overflow-hidden bg-[var(--vl-paper)] px-5 py-[var(--section-space)] text-[var(--vl-ink)] min-[701px]:px-7 min-[1101px]:px-10"
     >
-      <div className="mx-auto flex w-full max-w-[1192px] flex-col gap-8">
-        <header
-          data-scroll-reveal
-          className="grid gap-7 lg:grid-cols-[1fr_260px] lg:items-end lg:gap-16"
-        >
-          <div>
-            <div className="mb-3 flex items-center gap-3">
-              <span className="h-px w-9 bg-[var(--vl-sun)]" />
-              <span className="text-[11px] font-medium uppercase tracking-[0.12em] font-mono text-[var(--vl-sun)]">
-                Testimonios
-              </span>
-            </div>
-
-            <h2
-              id="testimonios-title"
-              className="max-w-[660px] text-balance text-[length:var(--font-section-title)] font-medium leading-[1.24] tracking-[-0.035em] text-[#e2ebfb]"
-            >
-              Empresas del norte de Chile{" "}<em className="block not-italic font-medium text-[var(--vl-sky)]">ya confiaron en Vialoop.</em>
-            </h2>
-
-            <p className="mt-3 max-w-[580px] text-[15px] leading-[1.75] text-[#aabedb]">
-              Opiniones reales de clientes que necesitaban mejorar su presencia digital, ordenar su imagen y comunicar mejor sus servicios.
-            </p>
-          </div>
-
-          <aside className="border-t border-[#a4bce529] pt-5 lg:border-l lg:border-t-0 lg:pb-1 lg:pl-7 lg:pt-0">
-            <Rating />
-            <p className="mt-3 max-w-[310px] text-[13px] font-normal leading-[1.7] text-[#a0b1c9]">
-              <strong className="font-medium text-[#d9e6fa]">Más de 250 proyectos</strong>{" "}
-              desarrollados para empresas, comercios y servicios de distintos rubros.
-            </p>
-          </aside>
+      <div className="mx-auto w-full max-w-[1192px]">
+        <header data-scroll-reveal>
+          <p className="mb-3 flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[.12em] text-[var(--vl-copper)]">
+            <span className="h-px w-6 bg-current" />Testimonios
+          </p>
+          <h2 id="testimonios-title" className="text-[length:var(--font-section-title)] font-medium leading-[1.24] tracking-[-.035em]">
+            En palabras de <em className="not-italic text-[var(--vl-blue)]">nuestros clientes.</em>
+          </h2>
         </header>
 
         <div
-          data-scroll-reveal data-scroll-delay="160"
-          className="relative"
-          onPointerEnter={(event) => { if (event.pointerType === "mouse") hoveringRef.current = true; }}
-          onPointerLeave={() => { hoveringRef.current = false; }}
+          data-scroll-reveal data-scroll-delay="100"
+          className="relative mt-5 md:mt-8"
+          onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovering(true); }}
+          onPointerLeave={() => setHovering(false)}
           onFocusCapture={(event) => { if (!(event.target as HTMLElement).closest("[data-carousel-play]")) setPlaying(false); }}
         >
           <div className="mb-4 flex items-center justify-between gap-2">
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#9bacc6]">
-              Reseñas destacadas
+            <p className="text-[14px] tabular-nums text-[var(--vl-copy)]" aria-live={playing ? "off" : "polite"} aria-atomic="true">
+              {activeIndex + 1}{visibleCards > 1 && `–${Math.min(testimonials.length, activeIndex + visibleCards)}`} de {testimonials.length}
+              <span className="hidden sm:inline"> reseñas</span>
             </p>
 
             <div className="flex items-center gap-2">
-              <button data-carousel-play type="button" onClick={() => setPlaying(value => !value)} aria-label={playing ? "Pausar testimonios automáticos" : "Activar testimonios automáticos"} aria-pressed={playing} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#a6c3e535] bg-[#a6c3e50a] text-[#c6d9f3] transition hover:bg-[#a6c3e518] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8fbaff]">
+              <button data-carousel-play type="button" onClick={() => setPlaying(value => !value)} aria-label={playing ? "Pausar testimonios automáticos" : "Activar testimonios automáticos"} aria-pressed={playing} className={controlStyle}>
                 {playing ? <PauseIcon size={16} aria-hidden="true" /> : <PlayIcon size={16} aria-hidden="true" />}
               </button>
               {(["prev", "next"] as const).map((direction) => (
@@ -230,7 +193,7 @@ export default function Testimonials() {
                   disabled={direction === "prev" ? atStart : atEnd}
                   aria-controls="testimonios-carrusel"
                   aria-label={direction === "prev" ? "Ver testimonios anteriores" : "Ver más testimonios"}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#a6c3e535] bg-[#a6c3e50a] text-[#c6d9f3] transition duration-300 hover:border-[#8fbaff70] hover:bg-[#a6c3e518] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8fbaff] disabled:cursor-default disabled:opacity-30"
+                  className={controlStyle}
                 >
                   {direction === "prev" ? <ArrowLeftIcon size={16} aria-hidden="true" /> : <ArrowRightIcon size={16} aria-hidden="true" />}
                 </button>
@@ -254,7 +217,7 @@ export default function Testimonials() {
                 moveCarousel(event.key === "ArrowRight" ? "next" : "prev");
               }
             }}
-            className="grid auto-cols-[100%] grid-flow-col items-stretch gap-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory rounded-[13px] pb-2 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:auto-cols-[calc((100%-16px)/2)] lg:auto-cols-[calc((100%-32px)/3)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8fbaff]"
+            className="grid auto-cols-[100%] grid-flow-col items-stretch gap-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-2 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:auto-cols-[calc((100%-16px)/2)] lg:auto-cols-[calc((100%-32px)/3)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--vl-blue)]"
           >
             {testimonials.map((item, index) => (
               <div key={item.name} role="group" aria-roledescription="diapositiva" aria-label={`${index + 1} de ${testimonials.length}`} className="min-w-0 snap-start snap-always">
@@ -263,14 +226,9 @@ export default function Testimonials() {
             ))}
           </div>
 
-          <div className="mt-5 flex items-center gap-5 text-[11px] tracking-[0.12em] text-[#93a7c4]">
-            <span className="shrink-0 tabular-nums" aria-live={playing ? "off" : "polite"} aria-atomic="true">
-              <span className="font-medium text-[#e2ebfb]">{activeIndex + 1}{visibleCards > 1 && `–${Math.min(testimonials.length, activeIndex + visibleCards)}`}</span>
-              <span className="mx-2 text-[#526783]">/</span>
-              {testimonials.length}
-            </span>
-            <div className="h-px flex-1 overflow-hidden bg-[#a4bce522]" aria-hidden="true">
-              <div className="h-full bg-[#699cff] transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${(visibleCards + progress * (testimonials.length - visibleCards)) / testimonials.length * 100}%` }} />
+          <div className="mt-6 flex items-center gap-5 text-[12px] text-[var(--vl-copy)]">
+            <div className="h-[2px] flex-1 overflow-hidden bg-[#16233d20]" aria-hidden="true">
+              <div className="h-full bg-[var(--vl-copper)] transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${(visibleCards + progress * (testimonials.length - visibleCards)) / testimonials.length * 100}%` }} />
             </div>
             <span className="shrink-0 text-[11px] tracking-normal sm:hidden">Desliza para leer más</span>
           </div>

@@ -7,9 +7,19 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contacto" },
 };
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ servicio?: string }> }) {
-  const { servicio } = await searchParams;
+const briefs = new Map([
+  ["ordenes", "Quiero pasar de la cotización a la orden de trabajo sin volver a ingresar los datos."],
+  ["equipos", "Quiero reunir el historial de cada equipo, sus revisiones y certificados en un solo lugar."],
+  ["despachos", "Quiero generar comprobantes de despacho a partir de los registros de bodega."],
+  ["terreno", "Quiero conectar el cierre de los trabajos en terreno con la facturación en oficina."],
+  ["ventas", "Quiero organizar las cotizaciones de mis clientes y el seguimiento de cada solicitud."],
+  ["reportes", "Quiero ver qué órdenes están pendientes y qué servicios faltan por facturar."],
+]);
+
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ servicio?: string; proceso?: string }> }) {
+  const { servicio, proceso } = await searchParams;
+  const brief = servicio === "sistema" && typeof proceso === "string" ? briefs.get(proceso) : undefined;
   const services: ContactService[] = ["web", "sistema", "seguridad", "google", "material", "hosting", "otro"];
   const initialService = services.find(item => item === servicio);
-  return <><main id="main-content" tabIndex={-1} className="main-content"><ContactForm initialService={initialService} /></main></>;
+  return <><main id="main-content" tabIndex={-1} className="main-content"><ContactForm initialService={initialService} initialMessage={brief} /></main></>;
 }

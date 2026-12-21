@@ -33,9 +33,11 @@ type Result = {
 export default function ContactForm({
   embedded = false,
   initialService,
+  initialMessage,
 }: {
   embedded?: boolean;
   initialService?: ContactService;
+  initialMessage?: string;
 }) {
   const id = useId();
   const [result, setResult] = useState<Result>({ status: "idle", message: "" });
@@ -248,6 +250,7 @@ export default function ContactForm({
                       aria-labelledby={`${id}-message-label`}
                       aria-describedby={`${id}-message-hint`}
                       name="message"
+                      defaultValue={initialMessage}
                       placeholder={securityReview
                         ? "Por ejemplo: creamos un portal con IA y queremos verificar que cada cliente vea solo sus documentos."
                         : "Por ejemplo: queremos que nuestros clientes puedan cotizar desde el sitio web."}
