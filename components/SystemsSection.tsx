@@ -115,9 +115,17 @@ export default function SystemsSection() {
           </div>
         </div>
 
-        <div data-scroll-reveal className={styles.integrationsTeaser}>
-          <p><strong>Tu software también puede conectarse.</strong><span>WhatsApp, facturación compatible con SII, inteligencia artificial y pagos en línea.</span></p>
-          <Link href="/software-a-medida#integraciones">Explorar integraciones</Link>
+        <div data-scroll-reveal className={styles.softwareLinks}>
+          <div>
+            <h3>¿Creaste tu software con IA?</h3>
+            <p>Revisa los accesos, el historial de cambios y los respaldos antes de una auditoría.</p>
+            <Link href="/software-a-medida#seguridad">Ver un ejemplo de revisión</Link>
+          </div>
+          <div>
+            <h3>Tu software también puede conectarse.</h3>
+            <p>WhatsApp, facturación compatible con SII, inteligencia artificial y pagos en línea.</p>
+            <Link href="/software-a-medida#integraciones">Explorar integraciones</Link>
+          </div>
         </div>
       </div>
     </section>
