@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { testimonials } from "@/lib/testimonials";
 
-const controlStyle = "inline-flex size-11 items-center justify-center rounded-full border border-[#a8b4c3] transition-colors duration-200 enabled:hover:border-[var(--vl-blue)] enabled:hover:bg-[var(--vl-blue)] enabled:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--vl-blue)] disabled:cursor-default disabled:opacity-40 motion-reduce:transition-none";
+const controlStyle = "inline-flex size-11 items-center justify-center rounded-full border border-[#8593a8] transition-colors duration-200 enabled:hover:border-[var(--vl-blue)] enabled:hover:bg-[var(--vl-blue)] enabled:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--vl-blue)] disabled:cursor-default disabled:opacity-40 motion-reduce:transition-none";
 
 function Card({ name, detail, quote }: (typeof testimonials)[number]) {
   return (
@@ -15,7 +15,7 @@ function Card({ name, detail, quote }: (typeof testimonials)[number]) {
       <span role="img" aria-label="5 de 5 estrellas" className="mb-4 text-sm leading-none tracking-[.14em] text-[var(--vl-copper)]">
         ★★★★★
       </span>
-      <blockquote className="text-[clamp(16px,1.27vw,18px)] leading-[1.58] tracking-[-.018em]">
+      <blockquote className="text-[clamp(16px,1.32vw,19px)] leading-[1.58] tracking-[-.018em] [text-wrap:pretty]">
         “{quote}”
       </blockquote>
       <figcaption className="mt-auto flex items-start gap-3 pt-6">
@@ -158,29 +158,25 @@ export default function Testimonials() {
       aria-labelledby="testimonios-title"
       className="relative overflow-hidden bg-[var(--vl-paper)] px-5 py-[var(--section-space)] text-[var(--vl-ink)] min-[701px]:px-7 min-[1101px]:px-10"
     >
-      <div className="mx-auto w-full max-w-[1192px]">
-        <header data-scroll-reveal>
-          <p className="mb-3 flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[.12em] text-[var(--vl-copper)]">
-            <span className="h-px w-6 bg-current" />Testimonios
+      <div
+        className="mx-auto w-full max-w-[1192px]"
+        onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovering(true); }}
+        onPointerLeave={() => setHovering(false)}
+        onFocusCapture={(event) => { if (!(event.target as HTMLElement).closest("[data-carousel-play]")) setPlaying(false); }}
+      >
+        <header data-scroll-reveal className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 md:gap-y-3">
+          <p className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[.12em] text-[var(--vl-copper)]">
+            <span className="hidden h-px w-6 bg-current min-[360px]:block" />Testimonios
           </p>
-          <h2 id="testimonios-title" className="text-[length:var(--font-section-title)] font-medium leading-[1.24] tracking-[-.035em]">
-            En palabras de <em className="not-italic text-[var(--vl-blue)]">nuestros clientes.</em>
+          <h2 id="testimonios-title" className="col-span-full row-start-2 text-[length:var(--font-section-title)] font-medium leading-[1.24] tracking-[-.035em] [text-wrap:balance] md:col-span-1">
+            En palabras de <em className="inline-block not-italic text-[var(--vl-blue)]">nuestros clientes.</em>
           </h2>
-        </header>
-
-        <div
-          data-scroll-reveal data-scroll-delay="100"
-          className="relative mt-5 md:mt-8"
-          onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovering(true); }}
-          onPointerLeave={() => setHovering(false)}
-          onFocusCapture={(event) => { if (!(event.target as HTMLElement).closest("[data-carousel-play]")) setPlaying(false); }}
-        >
-          <div className="mb-4 flex items-center justify-end gap-2">
+          <div className="col-start-2 row-start-1 md:row-span-2 md:self-end">
             <span className="sr-only" aria-live={playing ? "off" : "polite"} aria-atomic="true">
               {testimonials.slice(activeIndex, activeIndex + visibleCards).map(item => item.name).join(", ")}
             </span>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <button data-carousel-play type="button" onClick={() => setPlaying(value => !value)} aria-label={playing ? "Pausar testimonios automáticos" : "Activar testimonios automáticos"} aria-pressed={playing} className={controlStyle}>
                 {playing ? <PauseIcon size={16} aria-hidden="true" /> : <PlayIcon size={16} aria-hidden="true" />}
               </button>
@@ -199,7 +195,9 @@ export default function Testimonials() {
               ))}
             </div>
           </div>
+        </header>
 
+        <div data-scroll-reveal data-scroll-delay="100" className="relative mt-5 md:mt-8">
           <div
             id="testimonios-carrusel" data-scene="reviews"
             ref={trackRef}

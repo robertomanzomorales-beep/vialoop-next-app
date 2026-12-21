@@ -119,7 +119,7 @@ export default function MainMenu({ featuredSite }: MenuProps) {
     const anchors: Record<string, string> = pathname === "/" ? {
       inicio: "", clientes: "#clientes", servicios: "#servicios",
       "experiencia-clientes": "#testimonios", "sistemas-para-empresas": "#servicios",
-      testimonios: "#testimonios", contacto: "#contacto",
+      herramientas: "#servicios", testimonios: "#testimonios", contacto: "#contacto",
     } : pathname === "/diseno-web" ? {
       trabajos: "#portafolio-completo",
     } : pathname === "/software-a-medida" ? {

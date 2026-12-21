@@ -42,17 +42,17 @@
 .clientsInner { display: grid; grid-template-columns: .8fr 1.6fr; align-items: center; gap: 65px; }
 .clientsIntro p { margin: 0 0 9px; color: #99b0ce; font-size: 10px; line-height: 1.6; letter-spacing: .14em; }
 .page .clientsIntro h2 { max-width: 270px; color: #dce9f9; font-size: 18px; line-height: 1.45; font-weight: 500; letter-spacing: -.02em; }
-.clientLogos { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; align-items: center; justify-items: center; gap: 28px; }
+.clientLogos { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; align-items: start; justify-items: center; gap: 28px; }
 .clientLogo { display: grid; grid-template-rows: 92px auto; place-items: center; gap: 10px; width: 100%; min-width: 0; color: #c0d0e5; text-align: center; text-decoration: none; transition: transform .3s ease, color .25s ease; }
 @media (hover: hover) {
   .clientLogo:hover { transform: translateY(-2px); color: #f2f7ff; }
 }
 .clientLogo img { display: block; width: 100%; max-width: 195px; max-height: 86px; object-fit: contain; }
 .clientLogo:first-child img { filter: invert(1) hue-rotate(180deg); }
-.clientLogo:nth-child(2) img { width: min(78px, 100%); max-height: 78px; filter: brightness(1.8); }
-.clientLogo:nth-child(3) img { width: min(92px, 100%); max-height: 92px; }
+.clientLogo:nth-child(2) img { width: min(78px, 100%); max-height: 78px; filter: brightness(2.35) saturate(.78); }
+.clientLogo:nth-child(3) img { width: min(92px, 100%); max-height: 92px; filter: contrast(.8) brightness(1.16); }
 .clientLogo:nth-child(4) img { width: min(82px, 100%); max-height: 82px; filter: invert(1) hue-rotate(180deg); }
-.clientLogo span { font-size: 12px; line-height: 1.5; }
+.clientLogo span { font-size: 12px; line-height: 1.5; text-wrap: balance; }
 .section { position: relative; padding: clamp(64px, 6vw, 84px) 0; scroll-margin-top: 0; }
 .sectionHeading { display: grid; grid-template-columns: 1.15fr .85fr; align-items: end; gap: 75px; margin-bottom: 43px; }
 .sectionHeading .eyebrow { margin-bottom: 15px; }
@@ -116,8 +116,8 @@
 .projectsSection .case :is(a, summary):focus-visible,
 .projectsSection .caseGrid:focus-visible { outline: 2px solid var(--vl-blue); outline-offset: 3px; }
 
-.caseGrid { display: grid; counter-reset: project; }
-.caseWrap { min-width: 0; counter-increment: project; }
+.caseGrid { display: grid; }
+.caseWrap { min-width: 0; }
 .case {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -140,11 +140,10 @@
   line-height: 1.55;
 }
 .caseCategory::before {
-  content: counter(project, decimal-leading-zero);
-  padding-right: 11px;
-  border-right: 1px solid #9c49277a;
-  font: 500 12px/1.2 var(--font-geist-mono), monospace;
-  font-variant-numeric: tabular-nums;
+  content: "";
+  flex: 0 0 22px;
+  height: 1px;
+  background: currentColor;
 }
 .caseBody h3 { margin: 0; color: var(--vl-ink); font-size: clamp(24px, 2.3vw, 32px); font-weight: 570; line-height: 1.2; letter-spacing: -.035em; text-wrap: balance; }
 .caseTitle { margin: 14px 0 0; color: var(--vl-ink); font-size: 17px; line-height: 1.5; letter-spacing: -.015em; text-wrap: pretty; }
@@ -203,12 +202,30 @@ details[open] > summary .plus::after { transform: rotate(0); }
 @media (max-width: 1100px) {
   .container { width: calc(100% - 56px); }
   .clientsInner { gap: 35px; }
-  .clientLogos { gap: 28px; }
   .sectionHeading { gap: 45px; }
   .case { gap: 32px; }
   .caseBody { padding-top: 0; }
   .ownLayout { gap: 40px; }
   .faqLayout { gap: 60px; }
+}
+@media (max-width: 960px) {
+  .clientsInner { grid-template-columns: 1fr; gap: 24px; text-align: center; }
+  .page .clientsIntro h2 { max-width: none; }
+  .clientLogos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+}
+@media (min-width: 701px) {
+  /* Share the heading row through the reveal wrapper when titles wrap. */
+  @supports (grid-template-rows: subgrid) {
+    .capabilities { row-gap: 0; }
+    .capabilities > div, .capability {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+    .capability { height: auto; }
+    .capability h3 { align-items: flex-start; }
+    .capability svg { margin-top: 4px; }
+  }
 }
 @media (max-width: 850px) {
   .securityLayout { grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 610px; }
@@ -218,7 +235,7 @@ details[open] > summary .plus::after { transform: rotate(0); }
   .section { padding: 56px 0; }
   .sectionHeading { gap: 35px; }
   .sectionHeading > p, .faqIntro > p:not(.eyebrow), .ownCopy > p:not(.eyebrow) { font-size: 14px; }
-  .capabilities, .steps { gap: 26px; }
+  .capabilities, .steps { column-gap: 26px; }
   .caseGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
   .case { display: block; padding-block: 20px 0; }
   .caseBody { padding: 22px 1px 0; }
@@ -227,6 +244,12 @@ details[open] > summary .plus::after { transform: rotate(0); }
   .caseText { font-size: 14px; }
   .tags { gap: 5px 12px; }
   .faqLayout { gap: 40px; }
+}
+@media (min-width: 701px) and (max-width: 850px) {
+  .case, .caseBody { display: flex; flex-direction: column; align-items: stretch; }
+  .case { height: 100%; gap: 0; }
+  .caseBody { flex: 1; }
+  .caseDetails { margin-top: auto; }
 }
 @media (max-width: 700px) {
   .controls summary { align-items: start; gap: 11px; padding: 18px 0; }
@@ -245,9 +268,9 @@ details[open] > summary .plus::after { transform: rotate(0); }
   .heroStrip a:nth-child(3)::before { display: none; }
   .heroStrip a::after { bottom: 0; }
   .softwareClients { padding: 31px 0; }
-  .clientsInner { grid-template-columns: 1fr; gap: 18px; text-align: center; }
+  .clientsInner { gap: 18px; }
   .clientsIntro p { margin-bottom: 6px; }
-  .page .clientsIntro h2 { max-width: none; font-size: 15px; }
+  .page .clientsIntro h2 { font-size: 15px; }
   .clientLogos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; }
   .clientLogo { grid-template-rows: 75px auto; gap: 7px; }
   .clientLogo img { max-height: 64px; }

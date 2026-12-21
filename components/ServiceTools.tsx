@@ -31,7 +31,7 @@ export default function ServiceTools() {
   useScrollReveal(sectionRef);
 
   return (
-    <section ref={sectionRef} className={styles.tools} aria-labelledby="herramientas-title">
+    <section id="herramientas" ref={sectionRef} className={styles.tools} aria-labelledby="herramientas-title">
       <div className={styles.container}>
         <header data-scroll-reveal className={styles.header}>
           <p className={styles.eyebrow}>Herramientas del estudio</p>

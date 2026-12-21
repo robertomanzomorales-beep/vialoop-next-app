@@ -142,7 +142,7 @@ export default function ContactForm({
             </a>
             <a className={styles.whatsapp} href={WHATSAPP_CONTACT_URL} target="_blank" rel="noopener noreferrer" data-whatsapp-entry="contact_form">
               <WhatsAppIcon />
-              <span><small>Mensaje directo</small><strong>Escribir por WhatsApp</strong></span>
+              <span><small>Mensaje directo</small><strong><span className={styles.writeTo}>Escribir por </span>WhatsApp</strong></span>
             </a>
             <p className={styles.location}>
               <ContactIcon name="pin" /><span>Desde Calama, para todo Chile.</span>

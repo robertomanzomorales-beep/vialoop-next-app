@@ -46,7 +46,7 @@ body {
 html { scrollbar-gutter:stable; scroll-behavior:smooth; scroll-padding-top: calc(var(--header-height) + 24px); }
 body { margin: 0; }
 /* Full-width color changes meet the header; inline anchors retain a reading gap. */
-:is(#servicios, #experiencia-clientes, #seguridad, #soluciones, #trabajos, #contacto) {
+:is(#servicios, #experiencia-clientes, #sistemas-para-empresas, #testimonios, #seguridad, #soluciones, #trabajos, #contacto) {
   scroll-margin-top: -24px;
 }
 .skip-link { position: fixed; z-index: 250; top: 12px; left: 16px; padding: 12px 18px; border: 1px solid #b4d0f3; border-radius: 6px; background: #0b1b30; color: #e4efff; font-size: 13px; transform: translateY(-160%); }
