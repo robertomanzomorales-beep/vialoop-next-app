@@ -24,11 +24,11 @@ export default function ProjectPreview({ variant }: { variant: PreviewKind }) {
 
   return <div className={`${styles.stage} ${styles[variant]}`}>
     <div className={styles.halo} aria-hidden="true" />
-    <div className={styles.devices}>
-      <div className={styles.laptop}>
-        <div className={styles.laptopFrame}>
+    <div className={styles.devices} data-scene="devices">
+      <div className={styles.laptop} data-piece="computer">
+        <div className={styles.laptopFrame} data-piece="lid">
           <span className={styles.camera} aria-hidden="true" />
-          <div className={styles.laptopScreen}>
+          <div className={styles.laptopScreen} data-piece="screen">
             {typeof screenshot.desktop === "string"
               ? <Image src={screenshot.desktop} alt={`Software de ${screenshot.name} en computador`} fill sizes="(max-width: 700px) 76vw, (max-width: 1100px) 42vw, 540px" />
               : screenshot.desktop}
@@ -36,7 +36,7 @@ export default function ProjectPreview({ variant }: { variant: PreviewKind }) {
         </div>
         <div className={styles.laptopBase} aria-hidden="true" />
       </div>
-      <div className={styles.phone}>
+      <div className={styles.phone} data-piece="handset">
         <div className={styles.phoneScreen}>
           <Image src={screenshot.mobile} alt={screenshot.mobileAlt ?? `Software de ${screenshot.name} en celular`} fill sizes="(max-width: 700px) 22vw, 130px" />
         </div>

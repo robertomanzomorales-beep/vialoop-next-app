@@ -37,3 +37,19 @@
   .east, .west { width: 153px; height: 110px; top: 0; opacity:.95; }
   .east { right:-8px; }
 }
+
+/* Two depths of relief and a short sunrise, once on entry. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  .ridge { animation: horizon 1.52s cubic-bezier(.19,.7,.23,1) 75ms backwards; }
+  .near { animation: horizon 1.7s cubic-bezier(.19,.77,.16,1) 210ms backwards; }
+  .sun { animation: sunrise 1.45s cubic-bezier(.18,.66,.23,1) 290ms backwards; }
+}
+@keyframes horizon {
+  from { transform: translate(-100px,58px); opacity:0; }
+  to { transform:translate(0,0); opacity:1; }
+}
+@keyframes sunrise {
+  0% { transform:translateY(64px); opacity:0; }
+  60% { opacity:1; }
+  100% { transform:translateY(0); opacity:1; }
+}

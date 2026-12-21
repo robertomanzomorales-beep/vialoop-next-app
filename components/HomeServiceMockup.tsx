@@ -18,11 +18,11 @@ export default function HomeServiceMockup({
     <figure className={`${styles.mockup} ${styles[variant]}`}>
       <div className={styles.stage}>
         <div className={styles.light} aria-hidden="true" />
-        <div className={styles.devices}>
-          <div className={styles.laptop}>
-            <div className={styles.display}>
+        <div className={styles.devices} data-scene="devices">
+          <div className={styles.laptop} data-piece="computer">
+            <div className={styles.display} data-piece="lid">
               <span className={styles.camera} aria-hidden="true" />
-              <div className={styles.desktopScreen}>
+              <div className={styles.desktopScreen} data-piece="screen">
                 <Image
                   src={desktop}
                   alt={desktopAlt}
@@ -36,7 +36,7 @@ export default function HomeServiceMockup({
               <span />
             </div>
           </div>
-          <div className={styles.phone}>
+          <div className={styles.phone} data-piece="handset">
             <div className={styles.mobileScreen}>
               <Image
                 src={mobile}

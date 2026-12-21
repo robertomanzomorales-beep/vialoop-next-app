@@ -1,10 +1,12 @@
 .mockup {
+  --lid-angle: -52deg;
+  --phone-lift: 46%;
   --device-light: #668fd9;
   margin: 0;
   min-width: 0;
 }
 .web { --device-light: #668fd9; }
-.software { --device-light: #b87654; }
+.software { --device-light: #b87654; --device-delay: 110ms; }
 .stage {
   position: relative;
   isolation: isolate;

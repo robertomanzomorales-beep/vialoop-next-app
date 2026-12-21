@@ -265,3 +265,15 @@
   .caption { flex-direction: column; align-items: flex-start; gap: 0; }
   .launch { padding: 22px 20px; }
 }
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  .browser[data-scene-state="ready"] img { opacity:0; }
+  .browser[data-scene-state="play"] img {
+    animation: develop 1.13s cubic-bezier(.19,.72,.2,1) 90ms backwards;
+  }
+}
+@keyframes develop {
+  from { opacity:0; scale:1.12; clip-path:inset(0 95% 0 0); }
+  35% { opacity:1; }
+  to { opacity:1; scale:1; clip-path:inset(0); }
+}

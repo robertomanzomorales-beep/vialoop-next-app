@@ -59,7 +59,7 @@ export default function WebDesignStory() {
             <a href="https://www.ferreteriarioloa.cl/" target="_blank" rel="noopener noreferrer"
               aria-label="Visitar el sitio web de Ferretería Río Loa (abre en otra pestaña)">
               <figure>
-                <div className={styles.browser}>
+                <div className={styles.browser} data-scene="feature">
                   <div className={styles.browserTop} aria-hidden="true">
                     <span><i /><i /><i /></span>ferreteriarioloa.cl
                   </div>

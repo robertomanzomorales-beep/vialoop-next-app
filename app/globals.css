@@ -24,9 +24,9 @@
   --action-hover-shadow: 0 6px 18px #06143138;
   --surface-background: linear-gradient(145deg, #18325266, #0c1b3066 68%);
   --section-space: clamp(52px, 5vw, 72px);
-  --entrance-duration: 680ms;
+  --entrance-duration: 740ms;
   --entrance-ease: cubic-bezier(.21, .68, .26, 1);
-  --entrance-distance: 14px;
+  --entrance-distance: 23px;
 }
 
 @theme inline {
@@ -95,20 +95,20 @@ h1, h2, h3 { text-wrap: pretty; }
 [data-scroll-delay="210"] { --entrance-delay: 210ms; }
 [data-scroll-delay="220"] { --entrance-delay: 220ms; }
 [data-scroll-delay="240"] { --entrance-delay: 240ms; }
-[data-landing-reveal="left"] { --entrance-x: calc(var(--entrance-distance) * -.65); --entrance-y: 4px; }
-[data-landing-reveal="right"] { --entrance-x: calc(var(--entrance-distance) * .65); --entrance-y: 4px; }
+[data-landing-reveal="left"] { --entrance-x: calc(var(--entrance-distance) * -1.35); --entrance-y: 4px; }
+[data-landing-reveal="right"] { --entrance-x: calc(var(--entrance-distance) * 1.35); --entrance-y: 4px; }
 [data-landing-reveal="focus"] { --entrance-y: calc(var(--entrance-distance) * .5); }
 @keyframes vialoop-entry {
   from { opacity: 0; transform: translate3d(var(--entrance-x, 0px), var(--entrance-y, var(--entrance-distance)), 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @media (max-width: 700px) {
-  :root { --section-space: 46px; --entrance-duration: 560ms; --delay-limit: 70ms; }
+  :root { --section-space: 46px; --entrance-duration: 630ms; --delay-limit: 95ms; }
   #inicio { --delay-limit: 240ms; --entrance-distance: 8px; }
-  [data-landing-reveal] { --entrance-x: 0px; --entrance-y: 8px; }
+  [data-landing-reveal] { --entrance-x: 0px; --entrance-y: 15px; }
 }
 @media (max-width: 680px) {
-  :root { --header-height: 70px; --font-page-title: clamp(29px, 7.8vw, 34px); --font-section-title: clamp(25px, 6.7vw, 29px); --entrance-distance: 8px; }
+  :root { --header-height: 70px; --font-page-title: clamp(29px, 7.8vw, 34px); --font-section-title: clamp(25px, 6.7vw, 29px); --entrance-distance: 15px; }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -117,4 +117,48 @@ h1, h2, h3 { text-wrap: pretty; }
 }
 @media print {
   [data-scroll-reveal], [data-landing-reveal] { animation: none; opacity: 1; }
+}
+
+/* The screen opens at its hinge. The phone arrives on a second plane.
+   Individual translate/scale properties leave the existing hover transform free. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-scene="devices"][data-scene-state="ready"] :is([data-piece="computer"], [data-piece="handset"]) { opacity: 0; }
+  [data-scene-state="play"] [data-piece="computer"] {
+    animation: via-computer .94s cubic-bezier(.19,.72,.24,1) var(--device-delay, 0ms) backwards;
+  }
+  [data-scene-state="play"] [data-piece="lid"] {
+    transform-origin: center bottom;
+    animation: via-open 1.08s cubic-bezier(.16,.7,.2,1) var(--device-delay, 0ms) backwards;
+  }
+  [data-scene-state="play"] [data-piece="screen"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(112deg, transparent 22%, #fff5 45%, #fff2 51%, transparent 67%);
+    opacity: 0;
+    animation: via-glass 1.04s ease-in-out var(--device-delay, 0ms);
+  }
+  [data-scene-state="play"] [data-piece="handset"] {
+    animation: via-handset .91s cubic-bezier(.17,.77,.24,1) calc(var(--device-delay, 0ms) + 215ms) backwards;
+  }
+}
+@keyframes via-computer {
+  from { opacity: 0; translate: 0 15%; scale: .91; }
+  55% { opacity: 1; }
+  to { opacity: 1; translate: 0; scale: 1; }
+}
+@keyframes via-open {
+  from { transform: perspective(1800px) rotateX(var(--lid-angle, -27deg)); }
+  to { transform: perspective(1800px) rotateX(0deg); }
+}
+@keyframes via-glass {
+  0% { opacity: 0; transform: translateX(-85%); }
+  40% { opacity: .85; }
+  100% { opacity: 0; transform: translateX(85%); }
+}
+@keyframes via-handset {
+  from { opacity: 0; translate: 10% var(--phone-lift, 33%); scale: .91; }
+  53% { opacity: 1; }
+  to { opacity: 1; translate: 0; scale: 1; }
 }

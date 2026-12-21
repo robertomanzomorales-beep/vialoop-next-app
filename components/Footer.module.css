@@ -2,7 +2,8 @@
   position:relative;
   overflow:clip;
   color:#dfebff;
-  background:#050f23;
+  --footer-ink:#050f23;
+  background:var(--footer-ink);
   border-top:1px solid #abc7eb26;
 }
 .container { width:min(1192px,calc(100% - 80px)); margin:auto; }
@@ -17,18 +18,25 @@
 .brand a { display:inline-flex; min-height:44px; align-items:center; }
 .brand p { margin:20px 0 0; color:#9eb4d3; font-size:14px; line-height:1.8; }
 .signature {
-  position:absolute;
-  width:155%;
-  max-width:none;
-  top:57%;
-  left:-40%;
-  transform:rotate(-11deg);
-  z-index:-1;
-  color:#689fff;
+  width:142px;
+  max-width:100%;
+  margin-top:22px;
   pointer-events:none;
-  opacity:.43;
-  mask-image:linear-gradient(90deg,transparent 1%,black 28%,#000b 73%,transparent 94%);
 }
+.signature svg { display:block; width:100%; height:auto; }
+.glint { opacity:0; stroke:#fff; stroke-width:3.3; stroke-dasharray:7 93; }
+
+@media (prefers-reduced-motion:no-preference) {
+  .signature[data-scene-state="play"] .glint {
+    animation:thread 1.65s cubic-bezier(.27,.12,.27,1) 180ms backwards;
+  }
+}
+@keyframes thread {
+  0% { opacity:0; stroke-dashoffset:0; }
+  13%,79% { opacity:1; }
+  100% { opacity:0; stroke-dashoffset:-100; }
+}
+
 .grid h2 {
   display:flex; align-items:center; gap:9px; min-height:36px;
   margin:0 0 15px;
@@ -95,17 +103,18 @@
   .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:35px 54px; padding:48px 0 36px; }
   .brand { grid-column:1; grid-row:1; }
   .contact { grid-column:2; grid-row:1; }
-  .signature { top:45%; width:120%; left:-18%; max-height:140px; }
+  .signature { width:128px; margin-top:17px; }
   .grid h2 { margin-bottom:8px; }
   .grid nav a,.contact a { min-height:42px; }
 }
 @media(max-width:700px) {
   .container { width:calc(100% - 40px); }
   .grid { padding:44px 0 28px; gap:23px 16px; }
-  .brand { grid-column:1/-1; padding-bottom:30px; border-bottom:1px solid #aaccf229; }
-  .brand p { font-size:13px; margin-top:11px; }
+  .brand { display:grid; grid-template-columns:1fr auto; align-items:center; grid-column:1/-1; padding-bottom:26px; border-bottom:1px solid #aaccf229; }
+  .brand a { justify-self:start; }
+  .brand p { grid-column:1/-1; font-size:13px; margin-top:11px; }
   .brand img { width:162px; }
-  .signature { top:-16px; left:auto; right:-15%; width:72%; opacity:.19; }
+  .signature { grid-area:1/2; width:clamp(78px,21vw,102px); margin:0; }
   .grid h2 { font-size:10.5px; min-height:28px; }
   .grid nav a { font-size:13px; min-height:44px; }
   .contact {

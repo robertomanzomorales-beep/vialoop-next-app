@@ -6,7 +6,7 @@ function Contours({ east = false }: { east?: boolean }) {
   return (
     <svg className={east ? styles.east : styles.west} viewBox="0 0 520 390"
       preserveAspectRatio="none" fill="none" stroke="currentColor">
-      <g strokeWidth=".75">
+      <g strokeWidth=".75" className={styles.ridge}>
         {Array.from({ length: 28 }, (_, i) => {
           const d = east
             ? `M-10 ${102+i*7} C70 ${165+i*3} 106 ${42+i*9} 194 ${129+i*6} S326 ${268-i*1.1} 538 ${219+i*4}`
@@ -22,7 +22,7 @@ function Contours({ east = false }: { east?: boolean }) {
               : `M-5 ${211+i*6} C98 ${194+i*6} 151 ${115+i*9} 240 ${200+i*3} S399 ${211+i*5} 536 ${207+i*5}`} />
         ))}
       </g>
-      {east && <circle cx="130" cy="62" r="10" fill="var(--vl-sun)" stroke="none" />}
+      {east && <circle className={styles.sun} cx="130" cy="62" r="10" fill="var(--vl-sun)" stroke="none" />}
     </svg>
   );
 }

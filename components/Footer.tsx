@@ -25,13 +25,42 @@ const policies = [
   ["Ejercer derechos", "/solicitud-datos"],
 ];
 
+// One offset curve around both lobes. Matching tangents at each pole
+// keep the strands continuous as they pass over and under the centre.
+function strand(t: number) {
+  const u = t / Math.SQRT2;
+  const bridge = `C86 ${100-t} ${104-u} ${80-u} ${128-u} ${56-u} S170 ${12-t} 197 ${12-t}`;
+  return {
+    over: `M59 ${100-t} ${bridge}`,
+    loop: `M59 ${100-t} ${bridge}
+      C${222+t*.55} ${12-t} ${242+t} ${32-t*.55} ${242+t} 56
+      S${222+t*.55} ${100+t} 197 ${100+t}
+      C170 ${100+t} ${152-u} ${80+u} ${128-u} ${56+u}
+      S86 ${12+t} 59 ${12+t}
+      C${34+t*.55} ${12+t} ${14+t} ${32+t*.55} ${14+t} 56
+      S${34+t*.55} ${100-t} 59 ${100-t}Z`,
+  };
+}
+
+const strands = [-8,-4,0,4,8].map(strand);
+
 function Signature() {
-  return <svg className={styles.signature} viewBox="0 0 720 320" fill="none" aria-hidden="true">
-    {Array.from({ length: 16 }, (_, i) => (
-      <path key={i} stroke="currentColor" strokeWidth=".85"
-        d={`M-12 ${280 - 5*i} C150 ${296 - 5*i} 325 ${38 + 7*i} 454 ${38 + 5*i} C650 ${38 - 3*i} 614 ${278 - 3*i} 464 ${278 - 4*i} C316 ${278 + i} 258 ${72 - 4*i} 135 ${72 - 2*i} C-10 ${72 - 2*i} -36 ${309 + 2*i} 196 ${310 + 3*i} S536 ${100 + 7*i} 745 ${204 - 6*i}`} />
-    ))}
-  </svg>;
+  return <div className={styles.signature} data-scene="signature" aria-hidden="true">
+    <svg viewBox="-4 -6 264 124" fill="none" stroke="url(#vialoop-thread)" strokeWidth="2.1" strokeLinecap="round">
+      <defs>
+        <linearGradient id="vialoop-thread" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="250" y2="0">
+          <stop stopColor="#659eff" />
+          <stop offset=".4" stopColor="#a7d1ff" />
+          <stop offset=".65" stopColor="#ffe1c1" />
+          <stop offset="1" stopColor="#f99c61" />
+        </linearGradient>
+      </defs>
+      {strands.map(({ loop }) => <path key={loop} d={loop} />)}
+      <path className={styles.glint} pathLength="100" d={strands[2].loop} />
+      <path stroke="var(--footer-ink)" strokeWidth="25" strokeLinecap="butt" d={strands[2].over} />
+      {strands.map(({ over }) => <path key={over} d={over} />)}
+    </svg>
+  </div>;
 }
 
 export default function Footer() {
