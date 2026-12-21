@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, GalleryHorizontalIcon, LayoutGridIcon } from "lucide-react";
+import SiteLink from "../NavigationMotion";
 import useScrollReveal from "../useScrollReveal";
 import styles from "./RecentProjectsCarousel.module.css";
 
@@ -124,13 +125,13 @@ export default function RecentProjectsCarousel({ children, names }: { children: 
   const last = expanded ? names.length : Math.min(names.length, position.index + position.count);
   return <div className={styles.carousel} role="region" aria-roledescription={expanded ? undefined : "carrusel"} aria-label="Portafolio de diseño web">
     <div className={expanded ? `${styles.toolbar} ${styles.pinned}` : styles.toolbar}>
-      <a className={styles.mode} href={expanded ? "#trabajos" : "#portafolio-completo"}
+      <SiteLink className={styles.mode} href={expanded ? "#trabajos" : "#portafolio-completo"}
         aria-controls="web-projects-list" aria-expanded={expanded} onClick={() => {
           targetIndexRef.current = null;
           suppressClick.current = false;
         }}>
         {expanded ? <><GalleryHorizontalIcon size={16} aria-hidden="true" /> Volver al carrusel</> : <><LayoutGridIcon size={16} aria-hidden="true" /> Ver todos los sitios web</>}
-      </a>
+      </SiteLink>
       {!expanded && (
         <div className={styles.buttons}>
           <span className="sr-only" aria-live="polite" aria-atomic="true">
@@ -147,6 +148,6 @@ export default function RecentProjectsCarousel({ children, names }: { children: 
         data-scroll-reveal={expanded && index >= 3 ? "" : undefined}
         aria-label={names[index]}>{child}</li>)}
     </ul>
-    {expanded ? <a className={styles.return} href="#trabajos">Volver al carrusel</a> : <div className={styles.progress} aria-hidden="true"><span style={{ width: `${100 * last / names.length}%` }} /></div>}
+    {expanded ? <SiteLink className={styles.return} href="#trabajos">Volver al carrusel</SiteLink> : <div className={styles.progress} aria-hidden="true"><span style={{ width: `${100 * last / names.length}%` }} /></div>}
   </div>;
 }

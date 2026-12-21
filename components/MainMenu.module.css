@@ -225,18 +225,24 @@
   overflow-x:hidden;
   overflow-y:auto;
   overscroll-behavior:contain;
+  touch-action:pan-y pinch-zoom;
   scroll-padding-block:calc(var(--header-height) + 8px) 10px;
   transform:translate3d(100%,0,0);
-  transition:transform 560ms cubic-bezier(.19,.81,.21,1);
+  transition:transform 435ms cubic-bezier(.2,.76,.21,1);
 }
 .dialog[open] { display:flex; flex-direction:column; }
 .dialog[data-open] { transform:none; }
+.dialog[data-swiping] {
+  transform:translate3d(var(--drag-x,0px),0,0);
+  transition:none;
+  user-select:none;
+}
 .dialog[data-closing] {
   transform:translate3d(100%,0,0);
-  transition:transform 350ms cubic-bezier(.54,.02,.74,.36);
+  transition:transform 285ms cubic-bezier(.38,.06,.38,1);
   pointer-events:none;
 }
-.dialog::backdrop { background:transparent; transition:background-color .38s; }
+.dialog::backdrop { background:transparent; transition:background-color .28s; }
 .dialog[data-open]:not([data-closing])::backdrop { background:rgb(3 9 20 / 44%); }
 .mobileTop {
   position:sticky;
@@ -288,11 +294,11 @@
 .mobileBottom .contacts a { min-height:44px; }
 
 @media(prefers-reduced-motion:no-preference) {
-  .dialog[data-open] .mobileLink span { animation:enter 490ms cubic-bezier(.18,.69,.19,1) calc(95ms + var(--link-index)*36ms) backwards; }
-  .dialog[data-open] :is(.menuEyebrow,.showcases,.references) { animation:enter 480ms cubic-bezier(.18,.69,.19,1) 235ms backwards; }
-  .dialog[data-open] .mobileBottom { animation:enter 480ms cubic-bezier(.18,.69,.19,1) 280ms backwards; }
+  .dialog[data-open] .mobileLink span { animation:enter 375ms cubic-bezier(.18,.69,.19,1) calc(55ms + var(--link-index)*27ms) backwards; }
+  .dialog[data-open] :is(.menuEyebrow,.showcases,.references) { animation:enter 375ms cubic-bezier(.18,.69,.19,1) 160ms backwards; }
+  .dialog[data-open] .mobileBottom { animation:enter 375ms cubic-bezier(.18,.69,.19,1) 195ms backwards; }
 }
-@keyframes enter { from { opacity:0; transform:translateX(32px); } to { opacity:1; transform:none; } }
+@keyframes enter { from { opacity:0; transform:translateX(23px); } to { opacity:1; transform:none; } }
 
 @media(max-width:1099px) {
   .desktopNav { display:none; }
@@ -344,7 +350,24 @@
   .menuEyebrow { margin-top:11px; }
   .mobileBottom { padding-top:10px; gap:4px; }
 }
+@media (orientation:landscape) and (min-width:620px) and (max-height:570px) {
+  .dialog { --gutter:max(24px,env(safe-area-inset-left),env(safe-area-inset-right)); }
+  .mobileTop { padding-inline:var(--gutter); }
+  .mobilePanel { width:calc(100% - 2 * var(--gutter)); }
+  .mobileNav {
+    display:grid;
+    grid-template-columns:minmax(0, .86fr) minmax(0,1.14fr);
+    gap:clamp(24px,6vw,72px);
+    align-items:start;
+  }
+  .menuEyebrow { margin:14px 0; }
+  .mobileBottom { grid-template-columns:auto 1fr; align-items:center; gap:18px; }
+  .mobileBottom .contacts { justify-content:flex-end; }
+  .mobileBottom .quote { padding-inline:20px; }
+  .mobileNav .projectLabel { font-size:15px; }
+}
 @media(prefers-reduced-motion:reduce) {
+  .dialog[data-swiping] { transform:none; }
   .header,.dialog,.dialog[data-closing],.dialog::backdrop,.header *,.dialog *,.contacts a,.navLink::after { transition:none; }
   .quote:is(:hover,:focus-visible) svg,.references a:hover svg,.showcases a:hover svg,.showcases a:is(:hover,:focus-visible) img { transform:none; }
 }

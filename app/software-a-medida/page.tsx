@@ -157,10 +157,10 @@ export default function SoftwarePage() {
         <LandingReveal className={styles.clientsInner}>
           <div className={styles.clientsIntro}><p>CONFIARON EN VIALOOP</p><h2 id="software-clients-title">Elige una empresa para ver su proyecto.</h2></div>
           <div className={styles.clientLogos}>
-            {softwareProjects.map(project => <a key={project.id} href={`#${project.id}`} className={styles.clientLogo} aria-label={`Conocer el software de ${project.name}`}>
+            {softwareProjects.map(project => <Link key={project.id} href={`#${project.id}`} className={styles.clientLogo} aria-label={`Conocer el software de ${project.name}`}>
               <Image src={project.logo} alt={project.name} width={project.logoWidth} height={project.logoHeight} />
               <span>{project.name}</span>
-            </a>)}
+            </Link>)}
           </div>
         </LandingReveal>
       </div>
@@ -189,7 +189,7 @@ export default function SoftwarePage() {
           <p>Revisamos el código y el servidor. Con cuentas de prueba comprobamos qué datos puede ver o modificar cada usuario.</p>
           <p><strong>Te mostramos los riesgos, qué corregir primero y cómo verificar cada solución.</strong></p>
           <Link href="/contacto?servicio=seguridad" className={styles.primary}>Solicitar revisión de seguridad <ArrowRightIcon aria-hidden="true" size={16} /></Link>
-          <a href="#auditoria" className={styles.auditLink}>Preparación para auditorías</a>
+          <Link href="#auditoria" className={styles.auditLink}>Preparación para auditorías</Link>
         </LandingReveal>
         <LandingReveal motion="focus" delay={90} className={styles.controls}>
           {securityControls.map((item, index) => (

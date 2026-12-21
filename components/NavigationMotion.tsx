@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useTransition, type ComponentProps, type ReactNode } from "react";
 import styles from "./NavigationMotion.module.css";
 
-type Trip = { url: URL; keyboard: boolean; smooth: boolean };
+type Trip = { url: URL; keyboard: boolean; smooth: boolean; menu?: HTMLDialogElement | null };
 type Navigate = (href: string, menu?: HTMLDialogElement | null) => void;
 const Motion = createContext<Navigate | null>(null);
 export function useSiteNavigation() {
@@ -43,19 +43,26 @@ function anchor(url: URL) {
   return document.getElementById(url.hash.slice(1) || "main-content");
 }
 
-function position({ url, keyboard, smooth }: Trip) {
+function position({ url, keyboard, smooth, menu }: Trip) {
   const target = anchor(url);
   const behavior = smooth ? "smooth" : "instant";
   if (!url.hash || !target || target.id === "main-content") window.scrollTo({ top: 0, behavior });
   else target.scrollIntoView({ behavior, block: "start" });
 
   if (!target) return;
-  const focus = keyboard ? target.querySelector<HTMLElement>("h1,h2,h3") ?? target : target;
-  if (!focus.hasAttribute("tabindex")) {
-    focus.tabIndex = -1;
-    focus.addEventListener("blur", () => focus.removeAttribute("tabindex"), { once: true });
-  }
-  focus.focus({ preventScroll: true });
+  // A modal makes the document inert. Position it behind the moving panel now,
+  // then transfer focus after the browser has restored the trigger.
+  const focusDestination = () => {
+    if (!target.isConnected || window.location.hash !== url.hash) return;
+    const focus = keyboard ? target.querySelector<HTMLElement>("h1,h2,h3") ?? target : target;
+    if (!focus.hasAttribute("tabindex")) {
+      focus.tabIndex = -1;
+      focus.addEventListener("blur", () => focus.removeAttribute("tabindex"), { once: true });
+    }
+    focus.focus({ preventScroll: true });
+  };
+  if (menu?.open) menu.addEventListener("close", focusDestination, { once: true });
+  else focusDestination();
 }
 
 // The curtain lives alongside the pages, below the persistent header. A trip is
@@ -74,10 +81,11 @@ export function NavigationMotion({ children }: { children: ReactNode }) {
     current.current = null;
     const layer = curtain.current;
     if (layer?.hasAttribute("data-cover")) {
+      const cover = layer.dataset.cover;
       layer.removeAttribute("data-cover");
-      layer.dataset.uncover = "";
+      layer.dataset.uncover = cover;
       if (release.current) clearTimeout(release.current);
-      release.current = setTimeout(() => layer.removeAttribute("data-uncover"), 160);
+      release.current = setTimeout(() => layer.removeAttribute("data-uncover"), cover === "menu" ? 40 : 90);
     }
   }, []);
 
@@ -114,8 +122,8 @@ export function NavigationMotion({ children }: { children: ReactNode }) {
     const samePage = here.pathname === url.pathname && (here.search === url.search || !url.search);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const distance = samePage ? Math.abs((url.hash ? anchor(url)?.getBoundingClientRect().top : -window.scrollY) ?? 0) : Infinity;
-    const smooth = !reduced && !menu && samePage && distance < window.innerHeight * 2.5;
-    const trip = { url, smooth, keyboard: !!document.activeElement?.matches(":focus-visible") };
+    const smooth = !reduced && !menu && samePage && distance < window.innerHeight * 1.75;
+    const trip = { url, smooth, menu, keyboard: !!document.activeElement?.matches(":focus-visible") };
     if (rescue.current) clearTimeout(rescue.current);
     current.current = trip;
     // A stalled request must never trap visitors behind the loading surface.
@@ -139,16 +147,16 @@ export function NavigationMotion({ children }: { children: ReactNode }) {
       }
     }
 
-    if (menu?.open) {
-      // The full-screen menu already covers the page. Fade it into the same
-      // surface and wait for the browser to unlock scroll / restore focus.
-      if (!reduced) layer.dataset.cover = "menu";
-      menu.addEventListener("close", visit, { once: true });
-    } else if (smooth || reduced) {
-      layer.removeAttribute("data-cover");
+    if (release.current) clearTimeout(release.current);
+    layer.removeAttribute("data-uncover");
+    if (menu?.open || smooth || reduced) {
+      // The panel is already the transition for local links. For other pages
+      // start the request during its exit and cover only until the route mounts.
+      if (menu?.open && !samePage && !reduced) layer.dataset.cover = "menu";
+      else layer.removeAttribute("data-cover");
       visit();
     } else {
-      layer.dataset.cover = "page";
+      layer.dataset.cover = samePage ? "jump" : "page";
       const fade = layer.getAnimations?.()[0];
       if (fade) void fade.finished.then(visit, visit);
       else visit();

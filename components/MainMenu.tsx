@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { QuoteLink, useSiteNavigation } from "./NavigationMotion";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import styles from "./MainMenu.module.css";
 
 const navigation = [
@@ -71,6 +71,8 @@ export default function MainMenu({ featuredSite }: MenuProps) {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closingRef = useRef(false);
   const restoreFocus = useRef(true);
+  const swipe = useRef<{ id: number; x: number; y: number; start: number } | null>(null);
+  const dragged = useRef(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
@@ -107,8 +109,50 @@ export default function MainMenu({ featuredSite }: MenuProps) {
     closingRef.current = true;
     setClosing(true);
     // Finish even when the browser cancels the closing transition.
-    closeTimer.current = setTimeout(finishClose, 460);
+    closeTimer.current = setTimeout(finishClose, 380);
   }, [finishClose]);
+
+  function beginSwipe(event: ReactPointerEvent<HTMLDialogElement>) {
+    // Leave edge navigation, mouse clicks and vertical scrolling to the browser.
+    if (!event.isPrimary || closingRef.current) return;
+    dragged.current = false;
+    if (event.pointerType !== "touch" || event.clientX < 24) return;
+    swipe.current = { id: event.pointerId, x: event.clientX, y: event.clientY, start: event.timeStamp };
+  }
+
+  function moveSwipe(event: ReactPointerEvent<HTMLDialogElement>) {
+    const start = swipe.current;
+    if (!start || start.id !== event.pointerId) return;
+    const dx = event.clientX - start.x;
+    const dy = Math.abs(event.clientY - start.y);
+    const panel = event.currentTarget;
+    if (!dragged.current) {
+      if (Math.max(Math.abs(dx), dy) < 10) return;
+      if (dx < dy * 1.35) {
+        swipe.current = null;
+        return;
+      }
+      dragged.current = true;
+      panel.setPointerCapture(start.id);
+      panel.dataset.swiping = "";
+    }
+    panel.style.setProperty("--drag-x", Math.max(0, dx) + "px");
+  }
+
+  function finishSwipe(event: ReactPointerEvent<HTMLDialogElement>) {
+    const start = swipe.current;
+    if (!start || start.id !== event.pointerId) return;
+    swipe.current = null;
+    if (!dragged.current) return;
+    const panel = event.currentTarget;
+    delete panel.dataset.swiping;
+    panel.style.removeProperty("--drag-x");
+    const dx = event.clientX - start.x;
+    const flick = dx > 44 && dx / Math.max(event.timeStamp - start.start, 1) > .55;
+    if (event.type === "pointerup" && (dx > Math.min(panel.clientWidth * .26, 140) || flick)) {
+      requestClose();
+    }
+  }
 
   useEffect(() => {
     const syncHash = () => setActiveSection(window.location.hash);
@@ -182,6 +226,10 @@ export default function MainMenu({ featuredSite }: MenuProps) {
       if (closeTimer.current) clearTimeout(closeTimer.current);
       document.body.style.overflow = previousOverflow;
       dialog.close();
+      swipe.current = null;
+      dragged.current = false;
+      delete dialog.dataset.swiping;
+      dialog.style.removeProperty("--drag-x");
       delete dialog.dataset.open;
     };
   }, [mobileOpen]);
@@ -202,6 +250,7 @@ export default function MainMenu({ featuredSite }: MenuProps) {
     event.preventDefault();
     setPortfolioOpen(false);
     const menu = dialogRef.current?.open ? dialogRef.current : null;
+    if (menu && closingRef.current) return;
     navigate(href, menu);
     if (menu) {
       restoreFocus.current = false;
@@ -317,6 +366,15 @@ export default function MainMenu({ featuredSite }: MenuProps) {
       </div>
     </header>
     <dialog ref={dialogRef} id="mobile-navigation" aria-label="Menú de navegación" className={styles.dialog} data-closing={closing || undefined}
+      onPointerDown={beginSwipe} onPointerMove={moveSwipe}
+      onPointerUp={finishSwipe} onPointerCancel={finishSwipe}
+      onLostPointerCapture={event => { if (event.target === event.currentTarget) finishSwipe(event); }}
+      onClickCapture={event => {
+        if (dragged.current && event.detail > 0) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }}
       onCancel={event => { event.preventDefault(); requestClose(); }}
       onTransitionEnd={event => { if (event.target === event.currentTarget && event.propertyName === "transform" && !event.nativeEvent.pseudoElement && closingRef.current) finishClose(); }}
       onClose={() => {
@@ -330,14 +388,18 @@ export default function MainMenu({ featuredSite }: MenuProps) {
       </div>
       <div className={styles.mobilePanel}>
         <nav aria-label="Menú móvil" className={styles.mobileNav}>
-          {mainLinks.map((item, index) => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)}
-            className={styles.mobileLink} style={{ "--link-index": index } as CSSProperties}
-            aria-current={!workActive && isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>
-            <span>{item.label}</span>
-            <ArrowRight size={19} aria-hidden="true" />
-          </Link>)}
-          <p className={styles.menuEyebrow}>Portafolio</p>
-          {showcaseLinks(true)}
+          <div>
+            {mainLinks.map((item, index) => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)}
+              className={styles.mobileLink} style={{ "--link-index": index } as CSSProperties}
+              aria-current={!workActive && isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>
+              <span>{item.label}</span>
+              <ArrowRight size={19} aria-hidden="true" />
+            </Link>)}
+          </div>
+          <div>
+            <p className={styles.menuEyebrow}>Portafolio</p>
+            {showcaseLinks(true)}
+          </div>
         </nav>
         <div className={styles.mobileBottom}>
           {quote(true)}
