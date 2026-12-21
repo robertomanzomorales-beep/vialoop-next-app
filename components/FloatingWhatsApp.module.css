@@ -1,105 +1,22 @@
 .whatsappButton {
-  position: fixed;
-  right: 24px;
-  bottom: 28px;
-  z-index: 100;
-
   display: grid;
-  width: 58px;
-  height: 58px;
   place-items: center;
-
-  margin: 0;
-  padding: 0;
-
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  flex: 0 0 44px;
+  height: 44px;
   border-radius: 50%;
-
-  color: #ffffff;
-  background: #5faf7a;
-
-  box-shadow: 0 7px 18px rgba(16, 24, 32, 0.2);
-
-  text-decoration: none;
+  border: 1px solid #70dab74d;
+  background: #176e5736;
+  color: #93e7c4;
   touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease,
-    transform 180ms ease;
+  transition: background-color .2s, border-color .2s, color .2s;
 }
 
-.whatsappIcon {
-  display: block;
-  width: 32px;
-  height: 32px;
-  color: #ffffff;
-  pointer-events: none;
+.whatsappIcon { display: block; width: 27px; height: 27px; }
+.whatsappButton:hover, .whatsappButton:focus-visible {
+  color: #d3ffec;
+  border-color: #70dab780;
+  background: #176e5775;
 }
-
-.whatsappButton:focus-visible {
-  outline: 3px solid rgba(95, 175, 122, 0.3);
-  outline-offset: 4px;
-}
-
-/* Los movimientos hover se aplican solamente en computadores. */
-@media (hover: hover) and (pointer: fine) {
-  .whatsappButton:hover {
-    border-color: rgba(255, 255, 255, 0.4);
-    background: #68b582;
-    box-shadow: 0 9px 22px rgba(16, 24, 32, 0.23);
-    transform: translate3d(0, -3px, 0);
-  }
-
-  .whatsappButton:active {
-    background: #579f70;
-    transform: translate3d(0, -1px, 0) scale(0.97);
-  }
-}
-
-@media (max-width: 720px) {
-  .whatsappButton {
-    right: 17px;
-    bottom: 22px;
-
-    width: 54px;
-    height: 54px;
-
-    box-shadow: 0 6px 16px rgba(16, 24, 32, 0.2);
-
-    /* Evita movimientos causados por estados táctiles. */
-    transform: translate3d(0, 0, 0);
-    transition:
-      background-color 180ms ease,
-      border-color 180ms ease,
-      box-shadow 180ms ease;
-  }
-
-  .whatsappButton:hover,
-  .whatsappButton:active {
-    background: #5faf7a;
-    transform: translate3d(0, 0, 0);
-  }
-
-  .whatsappIcon {
-    width: 29px;
-    height: 29px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .whatsappButton {
-    transition: none;
-  }
-
-  .whatsappButton:hover,
-  .whatsappButton:active {
-    transform: translate3d(0, 0, 0);
-  }
+  .whatsappButton { transition: none; }
 }

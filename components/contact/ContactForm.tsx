@@ -104,7 +104,7 @@ export default function ContactForm({
       <div className={styles.container}>
         <div className={styles.intro}>
           <p data-scroll-reveal className={styles.eyebrow}>
-            {securityReview ? "SEGURIDAD DE SOFTWARE" : "HABLEMOS DE TU PROYECTO"}
+            {securityReview ? "SEGURIDAD DE SOFTWARE" : "CONTACTO · VIALOOP"}
           </p>
           <Heading data-scroll-reveal data-scroll-delay="60" id={`${id}-title`}>
             {securityReview ? "Revisemos la seguridad de tu sistema." : "Conversemos de tu proyecto."}
@@ -116,15 +116,19 @@ export default function ContactForm({
           </p>
           <div data-scroll-reveal data-scroll-delay="180" className={styles.direct}>
             <a href="mailto:dloayza@vialoop.cl">
-              <ContactIcon name="mail" />
+              <ContactIcon name="mail" weight="duotone" />
               <span><small>Correo electrónico</small><strong>dloayza@vialoop.cl</strong></span>
             </a>
             <a href="tel:+56974330586">
-              <ContactIcon name="phone" />
-              <span><small>Conversemos</small><strong>+56 9 7433 0586</strong></span>
+              <ContactIcon name="phone" weight="duotone" />
+              <span><small>Teléfono</small><strong>+56 9 7433 0586</strong></span>
+            </a>
+            <a className={styles.whatsapp} href={WHATSAPP_CONTACT_URL} target="_blank" rel="noopener noreferrer" data-whatsapp-entry="contact_form">
+              <WhatsAppIcon />
+              <span><small>Mensaje directo</small><strong>Escribir por WhatsApp</strong></span>
             </a>
             <p className={styles.location}>
-              <ContactIcon name="pin" /><span>Desde Calama, para todo Chile.</span>
+              <ContactIcon name="pin" weight="duotone" /><span>Desde Calama, para todo Chile.</span>
             </p>
           </div>
         </div>
@@ -132,9 +136,9 @@ export default function ContactForm({
           {result.status === "success" ? (
             <div data-scroll-reveal className={styles.success} role="status" aria-live="polite">
               <span className={styles.successMark} aria-hidden="true">
-                <ContactIcon name="check" />
+                <ContactIcon name="check" weight="duotone" />
               </span>
-              <h2>Gracias por escribirnos.</h2>
+              <FormHeading>Gracias por escribirnos.</FormHeading>
               <p>{result.message}</p>
               {result.requestId && (
                 <p className={styles.reference}>
@@ -160,13 +164,13 @@ export default function ContactForm({
             >
               <div data-scroll-reveal data-scroll-delay="80" className={styles.formHeading}>
                 <FormHeading>Escríbenos</FormHeading>
-                <p>Solo necesitamos lo esencial para empezar.</p>
                 {initialService && (
                   <span className={styles.context}>
-                    <ContactIcon name="briefcase" />
+                    <ContactIcon name={securityReview ? "security" : "briefcase"} weight="duotone" />
                     {serviceNames[initialService]}
                   </span>
                 )}
+                <p>* Campos obligatorios</p>
               </div>
               <div data-scroll-reveal data-scroll-delay="160" className={styles.fields}>
                 <label htmlFor={`${id}-name`}>
@@ -209,7 +213,7 @@ export default function ContactForm({
                       id={`${id}-company`}
                       name="company"
                       autoComplete="organization"
-                      placeholder="Nombre de tu empresa"
+                      placeholder="Tu empresa"
                       maxLength={120}
                     />
                   </span>
@@ -278,7 +282,7 @@ export default function ContactForm({
               <div data-scroll-reveal data-scroll-delay="240" className={styles.submitRow}>
                 <button type="submit" disabled={result.status === "sending"}>
                   <ContactIcon
-                    name={result.status === "sending" ? "loader" : "mail"}
+                    name={result.status === "sending" ? "loader" : "send"}
                     className={result.status === "sending" ? styles.spinner : undefined}
                   />
                   {result.status === "sending"
@@ -291,15 +295,8 @@ export default function ContactForm({
                   Te enviamos una confirmación al correo.
                 </span>
               </div>
-              <p data-scroll-reveal data-scroll-delay="240" className={styles.required}>* Campos obligatorios.</p>
             </form>
           )}
-          <div data-scroll-reveal data-scroll-delay="260" className={styles.whatsappAlternative}>
-            <a href={WHATSAPP_CONTACT_URL} target="_blank" rel="noopener noreferrer" data-whatsapp-entry="contact_form">
-              <WhatsAppIcon />
-              <span>Prefiero hablar por WhatsApp</span>
-            </a>
-          </div>
         </div>
       </div>
     </section>

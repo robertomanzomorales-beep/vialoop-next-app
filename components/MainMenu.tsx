@@ -1,9 +1,12 @@
 "use client";
 
+import { SignInIcon } from "@phosphor-icons/react/dist/ssr/SignIn";
+
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import FloatingWhatsApp from "./FloatingWhatsApp";
 import styles from "./MainMenu.module.css";
 
 const PORTAL_URL = "https://portal-vialoop.vercel.app/";
@@ -12,7 +15,7 @@ const navigation = [
   { href: "/", label: "Inicio" },
   { href: "/#servicios", label: "Servicios" },
   { href: "/#clientes", label: "Clientes" },
-  { href: "/#testimonios", label: "Testimonio" },
+  { href: "/#testimonios", label: "Testimonios" },
   { href: "/diseno-web", label: "Diseño web" },
   { href: "/software-a-medida", label: "Software" },
   { href: "/software-a-medida#seguridad", label: "Seguridad" },
@@ -21,10 +24,6 @@ const navigation = [
 
 function Brand() {
   return <Image src="/via loop - Diseño Web y Marketing Digital.webp" alt="Vialoop" width={360} height={72} loading="eager" className={styles.logo} />;
-}
-
-function PortalIcon() {
-  return <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="3.5" /><path d="M8 3.5v13M12 10h.01" /></svg>;
 }
 
 export default function MainMenu() {
@@ -70,7 +69,7 @@ export default function MainMenu() {
     closingRef.current = true;
     setClosing(true);
     // A fallback also completes closing if the opacity transition is interrupted.
-    closeTimer.current = setTimeout(finishClose, 520);
+    closeTimer.current = setTimeout(finishClose, 340);
   }, [finishClose]);
 
   useEffect(() => {
@@ -181,8 +180,9 @@ export default function MainMenu() {
           <div className={styles.desktopLinks}>
             {navigation.map(item => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)} className={`${styles.navLink} ${isActive(item.href) ? styles.active : ""}`} aria-current={isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>{item.label}</Link>)}
           </div>
-          <a href={PORTAL_URL} target="_blank" rel="noopener noreferrer" className={styles.portal}><PortalIcon /><span>Portal Vialoop</span></a>
+          <a href={PORTAL_URL} target="_blank" rel="noopener noreferrer" className={styles.portal}><SignInIcon size={19} weight="duotone" aria-hidden="true" /><span>Portal Vialoop</span></a>
         </nav>
+        <FloatingWhatsApp />
         <button ref={toggleRef} type="button" className={styles.toggle} aria-label="Abrir menú" aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => { restoreFocus.current = true; setClosing(false); setMobileOpen(true); }}><span className={styles.toggleLabel} aria-hidden="true">Menú</span><span className={styles.toggleGlyph} aria-hidden="true"><i /><i /></span></button>
       </div>
     </header>
@@ -201,7 +201,7 @@ export default function MainMenu() {
         <nav aria-label="Menú móvil" className={styles.mobileNav}>
           {navigation.map((item, index) => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)} className={isActive(item.href) ? styles.mobileActive : ""} style={{ "--link-index": index } as CSSProperties} aria-current={isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}><span className={styles.linkMask}><span className={styles.linkText}>{item.label}</span></span><span className={styles.currentMark} aria-hidden="true" /></Link>)}
         </nav>
-        <a href={PORTAL_URL} target="_blank" rel="noopener noreferrer" className={styles.mobilePortal} onClick={requestClose}><span className={styles.portalLabel}><PortalIcon /><span>Portal Vialoop</span></span><small>Acceso para clientes</small></a>
+        <a href={PORTAL_URL} target="_blank" rel="noopener noreferrer" className={styles.mobilePortal} onClick={requestClose}><span className={styles.portalLabel}><SignInIcon size={19} weight="duotone" aria-hidden="true" /><span>Portal Vialoop</span></span><small>Acceso para clientes</small></a>
         <div className={styles.mobileBottom}><p>Conversemos de lo que viene.</p><a href="mailto:dloayza@vialoop.cl">dloayza@vialoop.cl</a><span>Desde Calama, para todo Chile.</span></div>
       </div>
     </dialog>

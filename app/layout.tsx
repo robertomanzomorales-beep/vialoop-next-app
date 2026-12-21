@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Footer from "@/components/Footer";
 import MainMenu from "@/components/MainMenu";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import GoogleTagManager from "@/components/analytics/GoogleTagManager";
 import CookieConsent from "@/components/privacy/CookieConsent";
 import "./globals.css";
@@ -57,8 +56,6 @@ export default function RootLayout({
         {children}
 
         <Footer />
-
-        <FloatingWhatsApp />
 
         <GoogleTagManager />
 

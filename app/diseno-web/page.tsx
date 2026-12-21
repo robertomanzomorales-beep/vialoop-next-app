@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ArrowDownIcon } from "@phosphor-icons/react/dist/ssr/ArrowDown";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import HomeAtmosphere from "@/components/HomeAtmosphere";
 import ClientsLoop from "@/components/ClientsLoop";
 import ContactForm from "@/components/contact/ContactForm";
@@ -36,16 +38,18 @@ export default function WebDesignPage() {
       <div className={styles.container}>
         <RevealGroup className={styles.heroCopy}>
           <p data-scroll-reveal className={styles.eyebrow}><span className={styles.statusDot} /> DISEÑO WEB · VIALOOP</p>
-          <h1 data-scroll-reveal data-scroll-delay="60" id="web-design-title">Tu empresa tiene mucho que mostrar.<br /><em>Que tu web lo diga.</em></h1>
-          <p data-scroll-reveal data-scroll-delay="120" className={styles.heroLead}>Diseñamos una presencia digital con identidad, clara y hecha para conectar con tus próximos clientes. Te acompañamos desde la primera idea hasta verla en línea.</p>
-          <div data-scroll-reveal data-scroll-delay="180" className={styles.actions}><a href="/diseno-web#contacto" className={styles.primary}>Conversemos de tu web</a><a href="/diseno-web#tu-nueva-web" className={styles.secondary}>Conoce la experiencia</a></div>
-          <p data-scroll-reveal data-scroll-delay="220" className={styles.included}>Dominio, hosting y publicación según las necesidades de tu proyecto.</p>
+          <h1 data-scroll-reveal data-scroll-delay="60" id="web-design-title">Tu sitio web, <em>a la medida de tu empresa.</em></h1>
+          <p data-scroll-reveal data-scroll-delay="120" className={styles.heroLead}>Diseñamos sitios corporativos, catálogos y cotizadores para que tus clientes encuentren lo que necesitan y puedan contactarte desde cualquier pantalla.</p>
+          <div data-scroll-reveal data-scroll-delay="180" className={styles.actions}>
+            <a href="#contacto" className={styles.primary}>Cotizar mi sitio web <ArrowRightIcon size={18} aria-hidden="true" /></a>
+            <a href="#trabajos" className={styles.secondary}>Ver portafolio <ArrowDownIcon size={17} aria-hidden="true" /></a>
+          </div>
         </RevealGroup>
       </div>
     </section>
     <ClientsLoop appearance="landing" />
-    <WebDesignStory />
     <WebProjects />
+    <WebDesignStory />
     <WebTestimonials />
     <MobileWebShowcase />
     <section className={styles.section} aria-labelledby="web-faq-title">

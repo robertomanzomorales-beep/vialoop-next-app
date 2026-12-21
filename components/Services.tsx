@@ -1,5 +1,12 @@
 "use client";
 
+import { BrowsersIcon } from "@phosphor-icons/react/dist/ssr/Browsers";
+import { StackIcon } from "@phosphor-icons/react/dist/ssr/Stack";
+import { TrendUpIcon } from "@phosphor-icons/react/dist/ssr/TrendUp";
+import { PresentationChartIcon } from "@phosphor-icons/react/dist/ssr/PresentationChart";
+import { ShieldCheckIcon } from "@phosphor-icons/react/dist/ssr/ShieldCheck";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+
 import Link from "next/link";
 import HomeServiceMockup from "./HomeServiceMockup";
 import { useRef } from "react";
@@ -12,7 +19,7 @@ const services = [
     text: "Sitios rápidos y claros, diseñados para mostrar lo que haces y facilitar el contacto.",
     href: "/diseno-web",
     link: "Ver sitios web",
-    icon: "web",
+    Icon: BrowsersIcon,
     preview: {
       src: "/projects/sym-solar-portada.webp",
       alt: "Portada de SyM Solar Chile con kits solares para hogares y empresas",
@@ -23,10 +30,10 @@ const services = [
   },
   {
     title: "Software a medida",
-    text: "Procesos, información y equipos conectados en una herramienta hecha para tu operación.",
+    text: "Centraliza cotizaciones, reservas y órdenes de trabajo en una herramienta para tu equipo.",
     href: "/software-a-medida",
     link: "Explorar el software",
-    icon: "software",
+    Icon: StackIcon,
     preview: {
       src: "/software/capturas/gm-escritorio.webp",
       alt: "Panel del software de GM Especialistas, con recepción de equipos, órdenes y gestión del laboratorio",
@@ -40,32 +47,16 @@ const services = [
     text: "SEO, presencia local y campañas para que tus clientes encuentren tus servicios.",
     href: "/contacto?servicio=google",
     link: "Mejorar mi visibilidad",
-    icon: "visibility",
+    Icon: TrendUpIcon,
   },
   {
     title: "Material comercial",
     text: "Brochures y presentaciones que comunican tu propuesta con claridad y coherencia.",
     href: "/contacto?servicio=material",
     link: "Preparar mi material",
-    icon: "design",
+    Icon: PresentationChartIcon,
   },
 ];
-
-function ServiceIcon({ type }: { type: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {type === "web" ? (
-        <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13h6M7 16h10" /></>
-      ) : type === "software" ? (
-        <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /><path d="M14 6h3a1 1 0 0 1 1 1v3M10 18H7a1 1 0 0 1-1-1v-3M14 10l4-4M10 14l-4 4" /></>
-      ) : type === "visibility" ? (
-        <><circle cx="10" cy="10" r="6" /><path d="m15 15 6 6M7 12V9m3 3V7m3 5V9" /></>
-      ) : (
-        <><path d="M4 5h7a3 3 0 0 1 3 3v13a4 4 0 0 0-4-3H4Zm16 0h-3a3 3 0 0 0-3 3v13a4 4 0 0 1 4-3h2ZM7 9h3M7 12h3" /></>
-      )}
-    </svg>
-  );
-}
 
 export default function Services() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -87,15 +78,15 @@ export default function Services() {
             <article key={service.title} data-scroll-reveal data-scroll-delay={index * 70} className={styles.card}>
               <div className={styles.cardBody}>
                 <div className={styles.cardTop}>
-                  <span className={styles.serviceIcon}><ServiceIcon type={service.icon} /></span>
+                  <span className={styles.serviceIcon}><service.Icon weight="duotone" aria-hidden="true" /></span>
                   <h3>{service.title}</h3>
                 </div>
                 <p className={styles.cardText}>{service.text}</p>
-                <Link href={service.href} className={styles.serviceLink}>{service.link}</Link>
+                <Link href={service.href} className={styles.serviceLink}>{service.link}<ArrowRightIcon size={17} aria-hidden="true" /></Link>
               </div>
               {service.preview && (
                 <HomeServiceMockup
-                  variant={service.icon === "web" ? "web" : "software"}
+                  variant={index === 0 ? "web" : "software"}
                   desktop={service.preview.src}
                   desktopAlt={service.preview.alt}
                   mobile={service.preview.mobile}
@@ -107,25 +98,21 @@ export default function Services() {
           ))}
         </div>
         <article data-scroll-reveal className={styles.security} aria-labelledby="home-security-title">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M16 2.5 5 7v7.5c0 7 5 12 11 15 6-3 11-8 11-15V7Z" />
-            <rect x="11.5" y="13.5" width="9" height="7.5" rx="1.5" />
-            <path d="M13 13.5V11a3 3 0 0 1 6 0v2.5M16 16.5v1.6" />
-          </svg>
+          <ShieldCheckIcon size={40} weight="duotone" aria-hidden="true" />
           <div>
             <h3 id="home-security-title">¿Creaste tu software con IA? <em>Revisemos su seguridad.</em></h3>
-            <p>Revisamos el código, los accesos y las conexiones con otros servicios para detectar riesgos que podrían exponer los datos de tus clientes.</p>
+            <p>Descubre qué revisar en el código y los accesos para proteger los datos de tus clientes.</p>
           </div>
-          <Link href="/software-a-medida#seguridad">Ver revisión de seguridad <span aria-hidden="true">→</span></Link>
+          <Link href="/software-a-medida#seguridad">Ver qué revisamos <ArrowRightIcon size={18} aria-hidden="true" /></Link>
         </article>
         <div className={styles.complementaryGrid}>
           {services.slice(2).map((service, index) => (
             <article key={service.title} data-scroll-reveal data-scroll-delay={index * 70} className={styles.complementary}>
-              <span className={styles.serviceIcon}><ServiceIcon type={service.icon} /></span>
+              <span className={styles.serviceIcon}><service.Icon weight="duotone" aria-hidden="true" /></span>
               <div>
                 <h3>{service.title}</h3>
                 <p className={styles.cardText}>{service.text}</p>
-                <Link href={service.href} className={styles.serviceLink}>{service.link}</Link>
+                <Link href={service.href} className={styles.serviceLink}>{service.link}<ArrowRightIcon size={17} aria-hidden="true" /></Link>
               </div>
             </article>
           ))}

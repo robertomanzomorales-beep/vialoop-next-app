@@ -1,3 +1,14 @@
+import { ShieldCheckIcon } from "@phosphor-icons/react/dist/ssr/ShieldCheck";
+import { FingerprintIcon } from "@phosphor-icons/react/dist/ssr/Fingerprint";
+import { KeyIcon } from "@phosphor-icons/react/dist/ssr/Key";
+import { CodeBlockIcon } from "@phosphor-icons/react/dist/ssr/CodeBlock";
+import { DatabaseIcon } from "@phosphor-icons/react/dist/ssr/Database";
+import { TreeStructureIcon } from "@phosphor-icons/react/dist/ssr/TreeStructure";
+import { FoldersIcon } from "@phosphor-icons/react/dist/ssr/Folders";
+import { LightningIcon } from "@phosphor-icons/react/dist/ssr/Lightning";
+import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -31,50 +42,50 @@ const capabilities = [
   {
     title: "Operación conectada",
     text: "Organiza servicios, tareas, responsables y avances en un espacio construido alrededor de tu trabajo.",
-    icon: "operation",
+    Icon: TreeStructureIcon,
   },
   {
     title: "Información a mano",
     text: "Reúne antecedentes, documentos e historial para que cada área encuentre lo que necesita.",
-    icon: "information",
+    Icon: FoldersIcon,
   },
   {
     title: "Procesos que avanzan",
     text: "Automatiza pasos repetitivos y evalúa conexiones con las herramientas que tu empresa utiliza.",
-    icon: "automation",
+    Icon: LightningIcon,
   },
 ];
 
 const securityControls = [
   {
-    title: "API y datos de clientes",
+    title: "Acceso a datos de clientes",
     question: "¿Cada cliente accede solo a sus propios datos?",
     check: "Comprobamos que el servidor valide los permisos y la empresa a la que pertenece cada documento antes de mostrarlo, modificarlo o permitir su descarga. Ocultar un botón no protege los datos.",
-    icon: "M12 2 3.5 5.5v6c0 5 4 8.5 8.5 10.5 4.5-2 8.5-5.5 8.5-10.5v-6L12 2Z M8.5 11.8l2.3 2.3 4.8-5",
+    Icon: ShieldCheckIcon,
   },
   {
     title: "Inicio de sesión y cuentas",
     question: "¿Qué pasa cuando alguien deja la empresa?",
     check: "Verificamos que al desactivar una cuenta se bloqueen las sesiones abiertas. También revisamos la recuperación de contraseñas y el uso de un segundo factor para acceder al panel de administración.",
-    icon: "M15 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21v-2a6 6 0 0 1 6-6h4M15 18l2 2 5-6",
+    Icon: FingerprintIcon,
   },
   {
     title: "Claves de servicios externos",
     question: "¿Hay credenciales privadas expuestas en la aplicación?",
     check: "Revisamos si las claves de correo, pagos o servicios de IA quedaron visibles en el navegador o en el código compartido. Si una clave se expuso, indicamos cómo reemplazarla y limitar sus permisos.",
-    icon: "M14 3a7 7 0 0 0-6.5 9.6L2 18v4h4v-3h3v-3l1.2-1.2A7 7 0 1 0 14 3ZM16 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z",
+    Icon: KeyIcon,
   },
   {
-    title: "Código generado con IA y dependencias",
-    question: "¿El sistema acepta cambios que debería rechazar?",
+    title: "Código generado con IA y librerías",
+    question: "¿Podría un usuario cambiar el precio de una cotización sin permiso?",
     check: "Revisamos cómo el código valida los datos antes de guardarlos. Por ejemplo, comprobamos que el servidor rechace un precio no autorizado. También identificamos librerías con fallos de seguridad conocidos y priorizamos su actualización.",
-    icon: "m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16",
+    Icon: CodeBlockIcon,
   },
   {
     title: "Bases de datos y archivos",
     question: "¿Los documentos privados quedan fuera del acceso público?",
     check: "Revisamos los permisos de la base de datos, el almacenamiento de archivos y las copias de respaldo. Verificamos que los documentos privados requieran autorización y que los datos viajen cifrados.",
-    icon: "M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0Zm0 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0",
+    Icon: DatabaseIcon,
   },
 ];
 
@@ -113,12 +124,6 @@ const questions = [
   },
 ];
 
-function CapabilityIcon({ type }: { type: string }) {
-  if (type === "operation") return <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="4.5" y="5" width="9" height="9" rx="2" /><rect x="18.5" y="18" width="9" height="9" rx="2" /><path d="M18.5 9.5h3a2 2 0 0 1 2 2V14M13.5 22.5h-3a2 2 0 0 1-2-2V18" /></svg>;
-  if (type === "information") return <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="6" y="4.5" width="20" height="23" rx="3" /><path d="M11 11h10M11 16h10M11 21h6" /></svg>;
-  return <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="10.5" /><path d="m13 20 7-8h-5l1-4-5 8h4l-2 4Z" /></svg>;
-}
-
 export default function SoftwarePage() {
   return <main id="main-content" tabIndex={-1} className={homeStyles.home + " " + styles.page + " main-content"}>
     <HomeAtmosphere />
@@ -126,8 +131,8 @@ export default function SoftwarePage() {
       <div className={styles.container}>
         <RevealGroup className={styles.heroCopy}>
           <p data-scroll-reveal className={styles.eyebrow}><span className={styles.statusDot} /> SOFTWARE A MEDIDA · VIALOOP</p>
-          <h1 data-scroll-reveal data-scroll-delay="60" id="software-title">Tu forma de trabajar.<br /><em>Convertida en software.</em></h1>
-          <p data-scroll-reveal data-scroll-delay="120" className={styles.heroLead}>Diseñamos software para conectar tus procesos, tu información y a las personas de tu empresa. Una solución construida para lo que realmente necesitas.</p>
+          <h1 data-scroll-reveal data-scroll-delay="60" id="software-title">Software que se adapta<br /><em>a tu forma de trabajar.</em></h1>
+          <p data-scroll-reveal data-scroll-delay="120" className={styles.heroLead}>Conecta reservas, cotizaciones y órdenes de trabajo en un sistema diseñado para tu equipo, en computador y celular.</p>
           <div data-scroll-reveal data-scroll-delay="180" className={styles.actions}>
             <a href="/software-a-medida#contacto" className={styles.primary}>Conversemos de tu software</a>
             <a href="/software-a-medida#soluciones" className={styles.secondary}>Conoce nuestros proyectos</a>
@@ -162,7 +167,7 @@ export default function SoftwarePage() {
         </LandingReveal>
         <div className={styles.capabilities}>
           {capabilities.map((item, index) => <LandingReveal key={item.title} delay={index * 80}>
-            <article className={styles.capability}><CapabilityIcon type={item.icon} /><h3>{item.title}</h3><p>{item.text}</p></article>
+            <article className={styles.capability}><item.Icon size={35} weight="duotone" aria-hidden="true" /><h3>{item.title}</h3><p>{item.text}</p></article>
           </LandingReveal>)}
         </div>
       </div>
@@ -173,19 +178,19 @@ export default function SoftwarePage() {
         <LandingReveal className={styles.securityCopy}>
           <p className={styles.eyebrow}><span className={styles.statusDot} /> SEGURIDAD DE SOFTWARE</p>
           <h2 id="security-title">¿Es seguro el sistema <em>que creaste con IA?</em></h2>
-          <p>Un cliente inicia sesión y ve sus facturas. ¿Qué impide que también pueda descargar las de otra empresa?</p>
-          <p>En Vialoop revisamos el código y la configuración del servidor. Con cuentas de prueba comprobamos qué datos puede consultar o modificar cada usuario.</p>
-          <p><strong>Te explicamos qué datos están en riesgo, qué corregir primero y cómo comprobar que la solución funciona.</strong></p>
-          <Link href="/contacto?servicio=seguridad" className={styles.primary}>Solicitar revisión de seguridad</Link>
+          <p>Tu cliente entra al portal para descargar una factura. ¿Qué impide que pueda ver también las de otra empresa?</p>
+          <p>Revisamos el código y el servidor. Con cuentas de prueba comprobamos qué datos puede ver o modificar cada usuario.</p>
+          <p><strong>Te mostramos los riesgos, qué corregir primero y cómo verificar cada solución.</strong></p>
+          <Link href="/contacto?servicio=seguridad" className={styles.primary}>Solicitar revisión de seguridad <ArrowRightIcon aria-hidden="true" size={18} /></Link>
           <a href="#auditoria" className={styles.auditLink}>Preparación para auditorías</a>
         </LandingReveal>
         <LandingReveal motion="focus" delay={90} className={styles.controls}>
           {securityControls.map((item, index) => (
             <details key={item.title} name="security-controls" open={index === 0}>
               <summary>
-                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d={item.icon} /></svg>
+                <span className={styles.controlIcon}><item.Icon size={28} weight="duotone" aria-hidden="true" /></span>
                 <span>{item.title}<small>{item.question}</small></span>
-                <span className={styles.plus} aria-hidden="true" />
+                <CaretDownIcon size={18} weight="bold" className={styles.chevron} aria-hidden="true" />
               </summary>
               <p>{item.check}</p>
             </details>
@@ -214,7 +219,6 @@ export default function SoftwarePage() {
           <p>Gestión de servicios, reservas en línea y cotizaciones conectadas al catálogo: cada proyecto nace de una forma particular de trabajar.</p>
         </LandingReveal>
         <p className={styles.swipeHint}>Desliza para conocer los proyectos</p>
-        <p className={styles.previewNote}>Software diseñado para acompañar el trabajo en computador y celular.</p>
         <div className={styles.caseGrid} aria-label="Proyectos de software">
           {softwareProjects.map((project, index) => <LandingReveal key={project.id} delay={index * 80} className={styles.caseWrap}>
             <article id={project.id} className={styles.case} aria-labelledby={project.id + "-title"}>
@@ -229,7 +233,7 @@ export default function SoftwarePage() {
               <details className={styles.caseDetails}>
                 <summary>Conocer el proyecto <span className={styles.plus} aria-hidden="true" /></summary>
                 <div><p>{project.description}</p><ul>{project.capabilities.map(capability => <li key={capability}>{capability}</li>)}</ul>
-                  {project.website && <a href={project.website} target="_blank" rel="noopener noreferrer">Visitar sitio web</a>}
+                  {project.website && <a href={project.website} target="_blank" rel="noopener noreferrer">Visitar sitio web <ArrowUpRightIcon aria-hidden="true" size={16} /></a>}
                 </div>
               </details>
             </article>

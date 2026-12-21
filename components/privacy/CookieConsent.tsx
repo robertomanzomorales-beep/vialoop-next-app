@@ -1,5 +1,7 @@
 "use client";
 
+import { SlidersHorizontalIcon } from "@phosphor-icons/react/dist/ssr/SlidersHorizontal";
+import { XIcon } from "@phosphor-icons/react/dist/ssr/X";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { acceptAnalyticsCookies, rejectAnalyticsCookies, getStoredConsent, CONSENT_UPDATED_EVENT, OPEN_COOKIE_SETTINGS_EVENT } from "@/lib/privacy/consent";
@@ -15,10 +17,6 @@ function subscribe(onChange: () => void) {
 }
 function snapshot() { return getStoredConsent()?.analytics ?? null; }
 function serverSnapshot() { return undefined; }
-
-function PreferencesIcon() {
-  return <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" aria-hidden="true"><path d="M3 6h14M3 14h14" /><circle cx="7" cy="6" r="2" fill="currentColor" stroke="none" /><circle cx="13" cy="14" r="2" fill="currentColor" stroke="none" /></svg>;
-}
 
 export default function CookieConsent() {
   const consent = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
@@ -65,14 +63,14 @@ export default function CookieConsent() {
       <div className={styles.actions}>
         <button type="button" onClick={() => save(false)}>Solo necesarias</button>
         <button type="button" className={styles.confirm} onClick={() => save(true)}>Aceptar analítica</button>
-        <button type="button" className={styles.settings} aria-label="Configurar cookies" onClick={openSettings}><PreferencesIcon /></button>
+        <button type="button" className={styles.settings} aria-label="Configurar cookies" onClick={openSettings}><SlidersHorizontalIcon aria-hidden="true" /></button>
       </div>
     </aside>}
     <dialog ref={dialogRef} className={styles.dialog} aria-labelledby="cookie-preferences-title" aria-describedby="cookie-preferences-description" onClose={() => setSettingsOpen(false)} onClick={event => { if (event.target === event.currentTarget) setSettingsOpen(false); }}>
       <div className={styles.preferences}>
         <div className={styles.heading}>
           <div><p>PRIVACIDAD EN VIALOOP</p><h2 id="cookie-preferences-title">Tú eliges.</h2></div>
-          <button type="button" aria-label="Cerrar preferencias" onClick={() => setSettingsOpen(false)}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg></button>
+          <button type="button" aria-label="Cerrar preferencias" onClick={() => setSettingsOpen(false)}><XIcon aria-hidden="true" /></button>
         </div>
         <p id="cookie-preferences-description">Puedes cambiar tu elección en cualquier momento desde el pie de página.</p>
         <div className={styles.necessary}><div><strong>Necesarias</strong><span>Recuerdan tu elección de privacidad.</span></div><small>Siempre activas</small></div>

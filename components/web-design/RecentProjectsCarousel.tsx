@@ -1,9 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { SquaresFourIcon } from "@phosphor-icons/react/dist/ssr/SquaresFour";
+import { SlideshowIcon } from "@phosphor-icons/react/dist/ssr/Slideshow";
 import styles from "./RecentProjectsCarousel.module.css";
 
-type Position = { index: number; end: boolean; progress: number };
+type Position = { index: number; count: number; end: boolean };
 type Drag = { pointer: number; x: number; scroll: number; moved: boolean };
 
 export default function RecentProjectsCarousel({ children, names }: { children: ReactNode[]; names: string[] }) {
@@ -12,11 +16,12 @@ export default function RecentProjectsCarousel({ children, names }: { children: 
   const suppressClick = useRef(false);
   const targetIndexRef = useRef<number | null>(null);
   const frameRef = useRef(0);
-  const [position, setPosition] = useState<Position>({ index: 0, end: false, progress: 0 });
+  const [expanded, setExpanded] = useState(false);
+  const [position, setPosition] = useState<Position>({ index: 0, count: 1, end: false });
 
   const measure = useCallback(() => {
     const track = trackRef.current;
-    if (!track) return;
+    if (!track || expanded) return;
     const slides = Array.from(track.children) as HTMLElement[];
     const step = slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
     const max = Math.max(0, track.scrollWidth - track.clientWidth);
@@ -25,14 +30,14 @@ export default function RecentProjectsCarousel({ children, names }: { children: 
     const next = {
       index: Math.min(names.length - 1, Math.max(0, Math.round(track.scrollLeft / Math.max(1, step)))),
       end: track.scrollLeft >= max - 2,
-      progress: max ? Math.max(0, Math.min(100, Math.round(track.scrollLeft / max * 100))) : 100,
+      count: Math.max(1, Math.round(track.clientWidth / Math.max(1, step))),
     };
-    setPosition(previous => previous.index === next.index && previous.end === next.end && previous.progress === next.progress ? previous : next);
-  }, [names.length]);
+    setPosition(previous => previous.index === next.index && previous.end === next.end && previous.count === next.count ? previous : next);
+  }, [names.length, expanded]);
 
   useEffect(() => {
     const track = trackRef.current;
-    if (!track) return;
+    if (!track || expanded) return;
     const update = () => {
       cancelAnimationFrame(frameRef.current);
       frameRef.current = requestAnimationFrame(measure);
@@ -42,14 +47,14 @@ export default function RecentProjectsCarousel({ children, names }: { children: 
     track.addEventListener("scroll", update, { passive: true });
     update();
     return () => { observer.disconnect(); track.removeEventListener("scroll", update); cancelAnimationFrame(frameRef.current); };
-  }, [measure]);
+  }, [measure, expanded]);
 
   function goTo(index: number) {
     const track = trackRef.current;
     if (!track) return;
     const slides = Array.from(track.children) as HTMLElement[];
     const step = slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
-    const lastStart = Math.ceil((track.scrollWidth - track.clientWidth) / Math.max(1, step));
+    const lastStart = Math.round((track.scrollWidth - track.clientWidth) / Math.max(1, step));
     const target = Math.min(slides.length - 1, lastStart, Math.max(0, index));
     const slide = slides[target];
     if (!slide) return;
@@ -102,18 +107,35 @@ export default function RecentProjectsCarousel({ children, names }: { children: 
   }
 
   function keyboard(event: KeyboardEvent<HTMLUListElement>) {
-    if (event.target !== event.currentTarget) return;
+    if (expanded || event.target !== event.currentTarget) return;
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
     if (event.key === "Home" || event.key === "End") goTo(event.key === "Home" ? 0 : names.length - 1);
     else move(event.key === "ArrowRight" ? 1 : -1);
   }
 
-  return <div className={styles.carousel} role="region" aria-roledescription="carrusel" aria-label="Últimos trabajos de diseño web">
-    <div className={styles.toolbar}><p><span className={styles.desktopHint}>Arrastra o usa los controles</span><span className={styles.touchHint}>Desliza para explorar</span></p><div className={styles.buttons}><button type="button" aria-label="Ver proyectos anteriores" aria-controls="recent-web-projects" disabled={position.progress <= 0} onClick={() => move(-1)}>Anterior</button><button type="button" aria-label="Ver proyectos siguientes" aria-controls="recent-web-projects" disabled={position.end} onClick={() => move(1)}>Siguiente</button></div></div>
-    <ul id="recent-web-projects" ref={trackRef} className={styles.track} tabIndex={0} aria-label="Proyectos recientes; usa las flechas del teclado para recorrerlos" onKeyDown={keyboard} onWheel={() => { targetIndexRef.current = null; }} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag} onDragStart={event => event.preventDefault()} onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
+  const first = expanded ? 1 : position.index + 1;
+  const last = expanded ? names.length : Math.min(names.length, position.index + position.count);
+  return <div className={styles.carousel} role="region" aria-roledescription={expanded ? undefined : "carrusel"} aria-label="Últimos trabajos de diseño web">
+    <div className={styles.toolbar}>
+      <p aria-live="polite" aria-atomic="true">{first}{last > first && `–${last}`} de {names.length}</p>
+      <div className={styles.buttons}>
+        <button type="button" className={styles.mode} aria-expanded={expanded} aria-controls="recent-web-projects" onClick={() => {
+          targetIndexRef.current = null;
+          suppressClick.current = false;
+          setExpanded(!expanded);
+        }}>
+          {expanded ? <><SlideshowIcon size={19} aria-hidden="true" /> Ver carrusel</> : <><SquaresFourIcon size={19} aria-hidden="true" /> Ver todos</>}
+        </button>
+        {!expanded && <>
+          <button type="button" aria-label="Ver proyectos anteriores" aria-controls="recent-web-projects" disabled={position.index === 0} onClick={() => move(-1)}><ArrowLeftIcon size={20} aria-hidden="true" /></button>
+          <button type="button" aria-label="Ver proyectos siguientes" aria-controls="recent-web-projects" disabled={position.end} onClick={() => move(1)}><ArrowRightIcon size={20} aria-hidden="true" /></button>
+        </>}
+      </div>
+    </div>
+    <ul id="recent-web-projects" ref={trackRef} className={expanded ? styles.grid : styles.track} tabIndex={expanded ? undefined : 0} aria-label={expanded ? "Proyectos recientes" : "Proyectos recientes; usa las flechas del teclado para recorrerlos"} onKeyDown={keyboard} onWheel={() => { targetIndexRef.current = null; }} onPointerDown={expanded ? undefined : pointerDown} onPointerMove={pointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag} onDragStart={event => event.preventDefault()} onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
       {children.map((child, index) => <li key={names[index]} className={styles.slide} aria-label={`${names[index]}, proyecto ${index + 1} de ${names.length}`}>{child}</li>)}
     </ul>
-    <div className={styles.carouselFooter}><div className={styles.progress} role="progressbar" aria-label="Avance del carrusel" aria-valuemin={0} aria-valuemax={100} aria-valuenow={position.progress}><span style={{ "--progress": `${position.progress}%` } as CSSProperties} /></div><span>{names.length} proyectos recientes</span></div>
+    {!expanded && <div className={styles.progress} aria-hidden="true"><span style={{ width: `${100 * last / names.length}%` }} /></div>}
   </div>;
 }
