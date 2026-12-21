@@ -8,16 +8,20 @@ import { QuoteLink, useSiteNavigation } from "./NavigationMotion";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import styles from "./MainMenu.module.css";
 
-const navigation = [
+const mainLinks = [
   { href: "/", label: "Inicio" },
   { href: "/#servicios", label: "Servicios" },
-  { href: "/#clientes", label: "Clientes" },
-  { href: "/#testimonios", label: "Testimonios" },
   { href: "/diseno-web", label: "Diseño web" },
   { href: "/software-a-medida", label: "Software" },
-  { href: "/software-a-medida#seguridad", label: "Seguridad" },
-  { href: "/contacto", label: "Contacto" },
 ];
+const portfolioLinks = [
+  { href: "/diseno-web#portafolio-completo", label: "Sitios web" },
+  { href: "/software-a-medida#soluciones", label: "Software a medida" },
+  { href: "/#clientes", label: "Clientes" },
+  { href: "/#testimonios", label: "Testimonios" },
+];
+const contact = { href: "/contacto", label: "Contacto" };
+const navigation = [...mainLinks, ...portfolioLinks, contact];
 
 function Brand() {
   return <Image src="/via loop - Diseño Web y Marketing Digital.webp" alt="Vialoop" width={360} height={72} loading="eager" className={styles.logo} />;
@@ -32,9 +36,7 @@ function ContactLinks() {
   );
 }
 
-type MenuProps = { featuredSite: string };
-
-export default function MainMenu({ featuredSite }: MenuProps) {
+export default function MainMenu() {
   const [portfolioOpen, setPortfolioOpen] = useState(false);
   const portfolioRef = useRef<HTMLDivElement>(null);
   const portfolioButton = useRef<HTMLButtonElement>(null);
@@ -264,13 +266,7 @@ export default function MainMenu({ featuredSite }: MenuProps) {
     }
   }
 
-  const showcases = [
-    { href: "/diseno-web#portafolio-completo", title: "Sitios web", hint: "Ver todos los sitios", image: featuredSite },
-    { href: "/software-a-medida#soluciones", title: "Software a medida", hint: "Ver proyectos", image: "/software/capturas/gm-escritorio.webp" },
-  ];
-  const references = navigation.filter(({ href }) => href === "/#clientes" || href === "/#testimonios");
-  const mainLinks = navigation.filter(item => !references.includes(item) && item.href !== "/contacto");
-  const workActive = references.some(item => isActive(item.href)) || activeSection === "#portafolio-completo" || activeSection === "#soluciones";
+  const workActive = portfolioLinks.some(item => isActive(item.href));
   const navRef = useRef<HTMLElement>(null);
 
   // One underline follows the pointer or keyboard and returns to the current section.
@@ -315,33 +311,31 @@ export default function MainMenu({ featuredSite }: MenuProps) {
 
   const quote = (mobile = false) => (
     <QuoteLink security={activeSection === "#seguridad"} onFollow={followLink}
-      className={styles.quote} aria-current={isActive("/contacto") ? "page" : undefined}>
+      className={styles.quote}>
       <span>Cotizar<span className={!mobile ? styles.longLabel : undefined}> proyecto</span></span>
       <ArrowRight size={16} aria-hidden="true" />
     </QuoteLink>
   );
 
-  function showcaseLinks(compact = false) {
-    return <>
-      <div className={styles.showcases}>
-        {showcases.map(item => {
-          const content = <>
-            <span className={styles.preview}><Image src={item.image} alt="" fill sizes={compact ? "(max-width: 600px) 44vw, 245px" : "230px"} /></span>
-            <span className={styles.projectLabel}>
-              <span>{item.title}</span>
-              <ArrowRight size={15} aria-hidden="true" />
-              <small>{item.hint}</small>
-            </span>
-          </>;
-          return <Link key={item.href} href={item.href} aria-current={pathname + activeSection === item.href ? "location" : undefined}
-            onNavigate={event => followLink(event, item.href)}>{content}</Link>;
-        })}
-      </div>
-      <div className={styles.references}>
-        {references.map(item => <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "location" : undefined}
-          onNavigate={event => followLink(event, item.href)}>{item.label}{!compact && <ArrowRight size={14} aria-hidden="true" />}</Link>)}
-      </div>
-    </>;
+  const portfolioList = (
+    <ul className={styles.portfolioList}>
+      {portfolioLinks.map(item => (
+        <li key={item.href}>
+          <Link href={item.href} onNavigate={event => followLink(event, item.href)}
+            aria-current={isActive(item.href) ? "location" : undefined}>
+            {item.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+
+  function desktopLink(item: typeof contact) {
+    return <Link key={item.href} href={item.href} className={styles.navLink}
+      onNavigate={event => followLink(event, item.href)}
+      aria-current={isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>
+      {item.label}
+    </Link>;
   }
 
   return <>
@@ -352,8 +346,7 @@ export default function MainMenu({ featuredSite }: MenuProps) {
       <div className={styles.bar}>
         <Link href="/" aria-label="Ir al inicio de Vialoop" className={styles.brand} onNavigate={event => followLink(event, "/")}><Brand /></Link>
         <nav ref={navRef} aria-label="Navegación principal" className={styles.desktopNav}>
-          {mainLinks.map(item => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)}
-            className={styles.navLink} aria-current={!workActive && isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>{item.label}</Link>)}
+          {mainLinks.map(desktopLink)}
           <div ref={portfolioRef} className={styles.portfolio}
             onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPortfolioOpen(false); }}>
             <button ref={portfolioButton} type="button" aria-expanded={portfolioOpen} aria-controls="portfolio-nav"
@@ -367,9 +360,10 @@ export default function MainMenu({ featuredSite }: MenuProps) {
               Portafolio <ChevronDown size={14} aria-hidden="true" />
             </button>
             <div id="portfolio-nav" className={styles.popover} hidden={!portfolioOpen}>
-              {showcaseLinks()}
+              {portfolioList}
             </div>
           </div>
+          {desktopLink(contact)}
         </nav>
         <div className={styles.actions}>
           {quote()}
@@ -404,24 +398,15 @@ export default function MainMenu({ featuredSite }: MenuProps) {
       <div className={styles.mobilePanel}>
         <nav aria-label="Menú móvil" className={styles.mobileNav}>
           <div className={styles.primary}>
-            <svg className={styles.thread} aria-hidden="true" viewBox="0 0 112 50" fill="none" strokeLinecap="round">
-              <defs>
-                <linearGradient id="nav-horizon" x1="0%" y1="100%" x2="100%" y2="0%">
-                  <stop stopColor="#629eea" /><stop offset=".54" stopColor="#bad9fc" /><stop offset="1" stopColor="#fbc697" />
-                </linearGradient>
-              </defs>
-              <use href="#via-loop" stroke="url(#nav-horizon)" strokeWidth="1.15" />
-              <use href="#via-loop" stroke="url(#nav-horizon)" strokeWidth="2.4" className={styles.threadLight} />
-            </svg>
-            {mainLinks.map((item, index) => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)}
+            {[...mainLinks, contact].map((item, index) => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)}
               className={styles.mobileLink} style={{ "--link-index": index } as CSSProperties}
-              aria-current={!workActive && isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>
+              aria-current={isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>
               <span>{item.label}</span>
             </Link>)}
           </div>
           <div className={styles.work}>
             <p className={styles.menuEyebrow}>Portafolio</p>
-            {showcaseLinks(true)}
+            {portfolioList}
           </div>
         </nav>
         <div className={styles.mobileBottom}>
