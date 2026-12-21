@@ -13,7 +13,7 @@
   --action-shadow: inset 0 1px 0 #d5e6ff26, inset 0 -1px 0 #0c3b9d20, 0 5px 16px #020b202b;
   --action-hover-shadow: inset 0 1px 0 #e0edff33, inset 0 -1px 0 #0c3b9d20, 0 8px 24px #1459d42e;
   --surface-background: linear-gradient(145deg, #18325266, #0c1b3066 68%);
-  --entrance-duration: 1050ms;
+  --entrance-duration: 780ms;
   --entrance-ease: cubic-bezier(.33, 0, .2, 1);
   --entrance-distance: 12px;
 }
@@ -72,7 +72,6 @@ h1, h2, h3 { text-wrap: pretty; }
 @media (max-width: 680px) {
   :root { --header-height: 70px; --font-page-title: clamp(29px, 7.8vw, 34px); --font-section-title: clamp(25px, 6.7vw, 29px); --entrance-distance: 8px; }
 }
-@media (max-width: 700px) { body:has([data-cookie-notice]) [data-floating-contact] { visibility: hidden; } }
 
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }

@@ -92,8 +92,8 @@
 .icon {
   display: grid;
   flex-shrink: 0;
-  width: 33px;
-  height: 33px;
+  width: 36px;
+  height: 36px;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--channel-color) 28%, transparent);
   border-radius: 9px;
@@ -101,8 +101,7 @@
   color: var(--channel-color);
 }
 
-.icon svg { width: 21px; height: 21px; }
-.iconAccent { stroke: #d9b678; }
+.icon svg { width: 24px; height: 24px; }
 
 .port {
   position: absolute;
@@ -228,7 +227,7 @@
 .solutionEyebrow {
   margin: 0 0 17px;
   color: #95b5ca;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: .12em;
   line-height: 1.5;
@@ -272,7 +271,7 @@
   background: var(--action-background);
   box-shadow: var(--action-shadow);
   color: #fff;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
   text-decoration: none;
@@ -281,13 +280,12 @@
 
 .cta:hover { border-color: var(--action-hover-border); background: var(--action-hover-background); box-shadow: var(--action-hover-shadow); transform: translateY(-1px); }
 .cta:active { transform: translateY(0); box-shadow: var(--action-shadow); }
-.solutionNote { margin-top: 17px; color: #8d9fb7; font-size: 10px; line-height: 1.6; }
+.solutionNote { margin-top: 17px; color: #8d9fb7; font-size: 12px; line-height: 1.6; }
 .softwareLinks { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 1120px; margin: 45px auto 0; }
 .softwareLinks > div { display: flex; flex-direction: column; align-items: flex-start; padding: 25px 0 0; border-top: 1px solid #a8c4e52e; }
 .softwareLinks h3 { margin: 0; color: #e2edfc; font-size: 17px; font-weight: 500; line-height: 1.5; letter-spacing: -.02em; }
-.softwareLinks p { max-width: 52ch; margin: 9px 0; color: #a5bbd7; font-size: 13px; line-height: 1.8; }
-.softwareLinks a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: auto; color: #bdd3f1; font-size: 13px; line-height: 1.5; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: #7e9fc9; transition: color .2s; }
-.softwareLinks a::after { content: ""; width: 7px; height: 7px; border-top: 1px solid; border-right: 1px solid; transform: rotate(45deg); }
+.softwareLinks p { max-width: 52ch; margin: 9px 0; color: #a5bbd7; font-size: 14px; line-height: 1.8; }
+.softwareLinks a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: auto; color: #bdd3f1; font-size: 14px; line-height: 1.5; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: #7e9fc9; transition: color .2s; }
 .softwareLinks a:hover { color: #fff; }
 .softwareLinks a:focus-visible { outline: 2px solid #b4d4ff; outline-offset: 4px; }
 
@@ -298,10 +296,10 @@
 @media (max-width: 1100px) {
   .container { width: calc(100% - 56px); }
   .flow { grid-template-columns: minmax(0, 300px) minmax(115px, 1fr) minmax(0, 390px); }
-  .challenge { gap: 11px; padding-inline: 13px; font-size: 13px; }
+  .challenge { gap: 11px; padding-inline: 13px; font-size: 14px; }
   .solution { padding-inline: 22px; }
   .solution h3 { font-size: 26px; }
-  .solutionText { font-size: 13px; }
+  .solutionText { font-size: 14px; }
 }
 
 @media (max-width: 850px) {
@@ -312,9 +310,9 @@
   .header h2 { font-size: 33px; }
   .flow { display: block; max-width: 560px; }
   .challenges { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(76px, auto); gap: 10px; }
-  .challenge { padding: 12px 13px; gap: 11px; font-size: 13px; line-height: 1.45; }
+  .challenge { padding: 12px 13px; gap: 11px; font-size: 14px; line-height: 1.45; }
   .icon { width: 31px; height: 31px; border-radius: 8px; }
-  .icon svg { width: 20px; height: 20px; }
+  .icon svg { width: 22px; height: 22px; }
   .port { display: none; }
   .connections { display: none; }
   .mobileConnections { display: block; width: 100%; height: 52px; overflow: visible; }
@@ -329,17 +327,17 @@
 
 @media (max-width: 480px) {
   .header h2 { font-size: 29px; line-height: 1.25; }
-  .eyebrow { font-size: 10px; margin-bottom: 18px; }
+  .eyebrow { font-size: 12px; margin-bottom: 18px; }
   .challenges { grid-auto-rows: minmax(76px, auto); }
-  .challenge { padding: 11px 10px; gap: 9px; font-size: 13px; }
+  .challenge { padding: 11px 10px; gap: 9px; font-size: 14px; }
   .icon { width: 28px; height: 30px; }
-  .icon svg { width: 19px; height: 19px; }
+  .icon svg { width: 21px; height: 21px; }
   .solution { padding: 27px 20px 24px; border-radius: 18px; }
   .solutionEyebrow { font-size: 9px; margin-bottom: 15px; }
   .solution h3 { font-size: 26px; }
   .solutionText { margin: 16px 0 22px; font-size: 14px; line-height: 1.75; }
-  .cta { min-height: 45px; padding-inline: 19px; font-size: 13px; }
-  .solutionNote { margin-top: 16px; font-size: 10px; }
+  .cta { min-height: 45px; padding-inline: 19px; font-size: 14px; }
+  .solutionNote { margin-top: 16px; font-size: 12px; }
 }
 
 @media (max-width: 360px) {

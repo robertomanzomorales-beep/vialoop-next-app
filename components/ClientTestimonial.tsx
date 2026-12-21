@@ -1,5 +1,10 @@
 "use client";
 
+import { SpeakerSlashIcon } from "@phosphor-icons/react/dist/ssr/SpeakerSlash";
+import { SpeakerHighIcon } from "@phosphor-icons/react/dist/ssr/SpeakerHigh";
+import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play";
+import { PauseIcon } from "@phosphor-icons/react/dist/ssr/Pause";
+
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import styles from "./ClientTestimonial.module.css";
@@ -126,15 +131,12 @@ export default function ClientTestimonial() {
             <Image src="/osvaldo-testimonio-poster.webp" alt="" aria-hidden="true" fill unoptimized sizes="(max-width: 700px) 244px, 286px" className={styles.videoPoster} />
             <div className={styles.videoShade} aria-hidden="true" />
             <button type="button" className={styles.soundControl} onClick={toggleSound} aria-pressed={!muted} aria-label={muted ? "Escuchar testimonio de Osvaldo" : "Silenciar testimonio de Osvaldo"}>
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M9 4 5 7H2v6h3l4 3V4Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-                {muted ? <path d="m13 7 5 6m0-6-5 6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /> : <path d="M12 6.5a5 5 0 0 1 0 7M15 3.5a9 9 0 0 1 0 13" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />}
-              </svg>
+              {muted ? <SpeakerSlashIcon weight="fill" aria-hidden="true" /> : <SpeakerHighIcon weight="fill" aria-hidden="true" />}
               <span>{muted ? "Escuchar testimonio" : "Silenciar audio"}</span>
             </button>
             <div className={styles.videoSignature}><span>Osvaldo</span><span>GM Especialistas</span></div>
             <button type="button" className={styles.playback} onClick={togglePlayback} aria-label={playing ? "Pausar video de Osvaldo" : "Reproducir video de Osvaldo"}>
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">{playing ? <path d="M7 5v10M13 5v10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /> : <path d="m7 4 9 6-9 6Z" fill="currentColor" />}</svg>
+              {playing ? <PauseIcon weight="fill" aria-hidden="true" /> : <PlayIcon weight="fill" aria-hidden="true" />}
             </button>
           </div>
           <p className={styles.videoCaption}><span aria-hidden="true" />Personas detrás de cada proyecto.</p>

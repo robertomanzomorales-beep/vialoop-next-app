@@ -1,31 +1,26 @@
 "use client";
 
+import { TableIcon } from "@phosphor-icons/react/dist/ssr/Table";
+import { StackIcon } from "@phosphor-icons/react/dist/ssr/Stack";
+import { ArrowsClockwiseIcon } from "@phosphor-icons/react/dist/ssr/ArrowsClockwise";
+import { UsersThreeIcon } from "@phosphor-icons/react/dist/ssr/UsersThree";
+import { ChatsIcon } from "@phosphor-icons/react/dist/ssr/Chats";
+import { ChartLineUpIcon } from "@phosphor-icons/react/dist/ssr/ChartLineUp";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import useScrollReveal from "./useScrollReveal";
 import styles from "./SystemsSection.module.css";
 
 const challenges = [
-  { label: "Planillas que no dan abasto", icon: "sheets", color: "#80b9ef" },
-  { label: "Datos en distintos lugares", icon: "sources", color: "#7fc5d2" },
-  { label: "Tareas manuales repetidas", icon: "repeat", color: "#92bad8" },
-  { label: "Equipos desconectados", icon: "people", color: "#adbce4" },
-  { label: "Seguimientos por mensajes", icon: "messages", color: "#c2bca6" },
-  { label: "Decisiones sin datos claros", icon: "insights", color: "#d5b785" },
+  { label: "Planillas que no dan abasto", Icon: TableIcon, color: "#80b9ef" },
+  { label: "Datos en distintos lugares", Icon: StackIcon, color: "#7fc5d2" },
+  { label: "Tareas manuales repetidas", Icon: ArrowsClockwiseIcon, color: "#92bad8" },
+  { label: "Equipos desconectados", Icon: UsersThreeIcon, color: "#adbce4" },
+  { label: "Seguimientos por mensajes", Icon: ChatsIcon, color: "#c2bca6" },
+  { label: "Decisiones sin datos claros", Icon: ChartLineUpIcon, color: "#d5b785" },
 ];
-
-function ChallengeIcon({ type }: { type: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {type === "sheets" && <><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M4 9h16M4 15h16M10 9v12M15 9v12" /><path className={styles.iconAccent} d="M8 6h8" /></>}
-      {type === "sources" && <><rect x="2.5" y="4" width="7" height="7" rx="1.5" /><rect x="14.5" y="13" width="7" height="7" rx="1.5" /><path d="M14.5 7h3a1 1 0 0 1 1 1v2M9.5 17h-3a1 1 0 0 1-1-1v-2" /><path className={styles.iconAccent} d="m15 4 2 3-2 3M9 14l-2 3 2 3" /></>}
-      {type === "repeat" && <><path d="M19 9a7 7 0 0 0-12-3L4 9M5 15a7 7 0 0 0 12 3l3-3M4 4v5h5M20 20v-5h-5" /><path className={styles.iconAccent} d="m10 12 1.5 1.5L15 10" /></>}
-      {type === "people" && <><circle cx="8" cy="7" r="3" /><path d="M2.5 19v-2a5.5 5.5 0 0 1 11 0v2M16 4.5a3 3 0 0 1 0 5.5M17 13a5 5 0 0 1 4.5 5v1" /><path className={styles.iconAccent} d="M10.5 20h7" /></>}
-      {type === "messages" && <><path d="M14 15H7l-4 3V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M7 7h8M7 11h4" /><path className={styles.iconAccent} d="M18 13v7M14.5 16.5h7" /></>}
-      {type === "insights" && <><path d="M4 3v17h17M8 15v2M13 10v7M18 6v11" /><path className={styles.iconAccent} d="m7 10 5-5 3 2 5-4" /></>}
-    </svg>
-  );
-}
 
 function Connections({ mobile = false }: { mobile?: boolean }) {
   if (mobile) {
@@ -51,7 +46,7 @@ function Connections({ mobile = false }: { mobile?: boolean }) {
         const y = 28 + index * 68;
         const path = `M0 ${y} C128 ${y} 138 198 232 198`;
         return (
-          <g key={challenge.icon} className={styles.channel} data-channel={index} style={{ "--channel-color": challenge.color, "--signal-delay": `${index * -.73}s` } as CSSProperties}>
+          <g key={challenge.label} className={styles.channel} data-channel={index} style={{ "--channel-color": challenge.color, "--signal-delay": `${index * -.73}s` } as CSSProperties}>
             <path className={styles.wire} d={path} />
             <path className={styles.signal} d={path} pathLength="100" />
           </g>
@@ -93,8 +88,8 @@ export default function SystemsSection() {
         <div ref={diagramRef} className={styles.flow}>
           <ul className={styles.challenges} aria-label="Desafíos que podemos ayudarte a resolver">
             {challenges.map((challenge, index) => (
-              <li key={challenge.icon} data-scroll-reveal data-scroll-delay={index * 30} className={styles.challenge} style={{ "--channel-color": challenge.color } as CSSProperties}>
-                <span className={styles.icon}><ChallengeIcon type={challenge.icon} /></span>
+              <li key={challenge.label} data-scroll-reveal data-scroll-delay={index * 30} className={styles.challenge} style={{ "--channel-color": challenge.color } as CSSProperties}>
+                <span className={styles.icon}><challenge.Icon weight="duotone" aria-hidden="true" /></span>
                 <span>{challenge.label}</span>
                 <span className={styles.port} aria-hidden="true" />
               </li>
@@ -119,12 +114,12 @@ export default function SystemsSection() {
           <div>
             <h3>¿Te pidieron una auditoría de software?</h3>
             <p>Conoce qué registros y pruebas ayudan a demostrar quién aprobó una operación y cómo se pueden recuperar los datos.</p>
-            <Link href="/software-a-medida#auditoria">Ver un ejemplo de preparación</Link>
+            <Link href="/software-a-medida#auditoria">Ver ejemplo de preparación <ArrowRightIcon size={17} aria-hidden="true" /></Link>
           </div>
           <div>
             <h3>Tu software también puede conectarse.</h3>
             <p>WhatsApp, facturación compatible con SII, inteligencia artificial y pagos en línea.</p>
-            <Link href="/software-a-medida#integraciones">Explorar integraciones</Link>
+            <Link href="/software-a-medida#integraciones">Explorar integraciones <ArrowRightIcon size={17} aria-hidden="true" /></Link>
           </div>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { ClipboardTextIcon } from "@phosphor-icons/react/dist/ssr/ClipboardText";
 import { Fragment } from "react";
 import styles from "./SecurityExample.module.css";
 
@@ -39,10 +40,7 @@ export default function SecurityExample() {
     <fieldset className={styles.example}>
       <legend className="sr-only">Revisa los controles de una cotización de ejemplo</legend>
       <div className={styles.header}>
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-          <path d="M12 2 3.5 5.5v6c0 5 4 8.5 8.5 10.5 4.5-2 8.5-5.5 8.5-10.5v-6L12 2Z" />
-          <path d="m8.5 11.8 2.3 2.3 4.8-5" />
-        </svg>
+        <ClipboardTextIcon size={27} weight="duotone" aria-hidden="true" />
         <span>Cotización N.º 1042</span>
         <span className={styles.sample}>Ejemplo</span>
       </div>

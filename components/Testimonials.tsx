@@ -1,5 +1,10 @@
 "use client";
 
+import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play";
+import { PauseIcon } from "@phosphor-icons/react/dist/ssr/Pause";
+
 import useScrollReveal from "./useScrollReveal";
 import { useEffect, useRef, useState } from "react";
 
@@ -73,14 +78,15 @@ export default function Testimonials() {
   const [atEnd, setAtEnd] = useState(false);
   const [progress, setProgress] = useState(0);
   const [playing, setPlaying] = useState(true);
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const respectPreference = () => { if (preference.matches) setPlaying(false); };
+    respectPreference();
+    preference.addEventListener("change", respectPreference);
+    return () => preference.removeEventListener("change", respectPreference);
+  }, []);
   const hoveringRef = useRef(false);
   const visibleRef = useRef(false);
-  const manualUntilRef = useRef(0);
-
-  function pauseForReading() {
-    manualUntilRef.current = Date.now() + 14000;
-  }
-
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -93,17 +99,16 @@ export default function Testimonials() {
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const respectPreference = () => { if (preference.matches) setPlaying(false); };
-    respectPreference();
-    preference.addEventListener("change", respectPreference);
-    if (!playing) return () => preference.removeEventListener("change", respectPreference);
+    if (!playing) return;
     const timer = window.setInterval(() => {
       const track = trackRef.current;
       const first = track?.firstElementChild as HTMLElement | null;
-      if (!track || !first || document.hidden || preference.matches || !visibleRef.current || hoveringRef.current || Date.now() < manualUntilRef.current) return;
+      if (!track || !first || document.hidden || !visibleRef.current || hoveringRef.current) return;
       const step = first.getBoundingClientRect().width + 16;
       const atLast = track.scrollWidth - track.clientWidth - track.scrollLeft < 2;
-      if (atLast) {
+      if (preference.matches) {
+        track.scrollTo({ left: atLast ? 0 : (Math.round(track.scrollLeft / step) + 1) * step, behavior: "instant" });
+      } else if (atLast) {
         const fade = track.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: "forwards" });
         fade.onfinish = () => {
           track.scrollTo({ left: 0, behavior: "instant" });
@@ -114,10 +119,7 @@ export default function Testimonials() {
         track.scrollTo({ left: (Math.round(track.scrollLeft / step) + 1) * step, behavior: "smooth" });
       }
     }, 7000);
-    return () => {
-      window.clearInterval(timer);
-      preference.removeEventListener("change", respectPreference);
-    };
+    return () => window.clearInterval(timer);
   }, [playing]);
 
   useScrollReveal(sectionRef);
@@ -151,7 +153,7 @@ export default function Testimonials() {
   }, []);
 
   function moveCarousel(direction: "prev" | "next") {
-    pauseForReading();
+    setPlaying(false);
     const track = trackRef.current;
     const first = track?.firstElementChild as HTMLElement | null;
     if (!track || !first) return;
@@ -210,8 +212,6 @@ export default function Testimonials() {
           className="relative"
           onPointerEnter={(event) => { if (event.pointerType === "mouse") hoveringRef.current = true; }}
           onPointerLeave={() => { hoveringRef.current = false; }}
-          onPointerDown={pauseForReading}
-          onWheel={pauseForReading}
           onFocusCapture={(event) => { if (!(event.target as HTMLElement).closest("[data-carousel-play]")) setPlaying(false); }}
         >
           <div className="mb-4 flex items-center justify-between gap-4">
@@ -220,8 +220,8 @@ export default function Testimonials() {
             </p>
 
             <div className="flex items-center gap-2">
-              <button data-carousel-play type="button" onClick={() => { manualUntilRef.current = 0; setPlaying((value) => !value); }} aria-label={playing ? "Pausar testimonios automáticos" : "Activar testimonios automáticos"} aria-pressed={playing} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#a6c3e535] bg-[#a6c3e50a] text-[#c6d9f3] transition hover:bg-[#a6c3e518] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8fbaff]">
-                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">{playing ? <path d="M7 5h3v14H7zm7 0h3v14h-3z" /> : <path d="m8 5 11 7-11 7z" />}</svg>
+              <button data-carousel-play type="button" onClick={() => setPlaying(value => !value)} aria-label={playing ? "Pausar testimonios automáticos" : "Activar testimonios automáticos"} aria-pressed={playing} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#a6c3e535] bg-[#a6c3e50a] text-[#c6d9f3] transition hover:bg-[#a6c3e518] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8fbaff]">
+                {playing ? <PauseIcon size={18} weight="fill" aria-hidden="true" /> : <PlayIcon size={18} weight="fill" aria-hidden="true" />}
               </button>
               {(["prev", "next"] as const).map((direction) => (
                 <button
@@ -233,9 +233,7 @@ export default function Testimonials() {
                   aria-label={direction === "prev" ? "Ver testimonios anteriores" : "Ver más testimonios"}
                   className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#a6c3e535] bg-[#a6c3e50a] text-[#c6d9f3] transition duration-300 hover:border-[#8fbaff70] hover:bg-[#a6c3e518] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8fbaff] disabled:cursor-default disabled:opacity-30"
                 >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden="true">
-                    <path d={direction === "prev" ? "M14.5 6.5 9 12l5.5 5.5" : "m9.5 6.5 5.5 5.5-5.5 5.5"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                  {direction === "prev" ? <ArrowLeftIcon size={19} aria-hidden="true" /> : <ArrowRightIcon size={19} aria-hidden="true" />}
                 </button>
               ))}
             </div>
@@ -248,6 +246,8 @@ export default function Testimonials() {
             aria-roledescription="carrusel"
             aria-label="Reseñas de clientes. Usa las flechas o desliza para recorrerlas"
             tabIndex={0}
+            onPointerDown={() => setPlaying(false)}
+            onWheel={(event) => { if (event.deltaX) setPlaying(false); }}
             onScroll={syncPosition}
             onKeyDown={(event) => {
               if (event.key === "ArrowLeft" || event.key === "ArrowRight") {

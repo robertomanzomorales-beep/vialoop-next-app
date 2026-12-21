@@ -1,6 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { ClipboardTextIcon } from "@phosphor-icons/react/dist/ssr/ClipboardText";
+import { UsersThreeIcon } from "@phosphor-icons/react/dist/ssr/UsersThree";
+import { FilesIcon } from "@phosphor-icons/react/dist/ssr/Files";
+import { PackageIcon } from "@phosphor-icons/react/dist/ssr/Package";
+import { WrenchIcon } from "@phosphor-icons/react/dist/ssr/Wrench";
+import { CertificateIcon } from "@phosphor-icons/react/dist/ssr/Certificate";
+import { MapPinIcon } from "@phosphor-icons/react/dist/ssr/MapPin";
+import { CalendarCheckIcon } from "@phosphor-icons/react/dist/ssr/CalendarCheck";
+import { CreditCardIcon } from "@phosphor-icons/react/dist/ssr/CreditCard";
 import styles from "./ConnectionStudio.module.css";
 
 const examples = [
@@ -8,7 +17,11 @@ const examples = [
     id: "operacion",
     name: "Operaciones",
     description: "Coordina servicios y responsables.",
-    inputs: ["Nueva solicitud", "Equipo asignado", "Documentos"],
+    inputs: [
+      { label: "Nueva solicitud", Icon: ClipboardTextIcon },
+      { label: "Equipo asignado", Icon: UsersThreeIcon },
+      { label: "Documentos", Icon: FilesIcon },
+    ],
     outcome: "Un servicio con seguimiento",
     connected: "Cada etapa queda relacionada para que el equipo sepa qué sigue.",
     disconnected: "La información viaja entre correos, planillas y mensajes.",
@@ -17,7 +30,11 @@ const examples = [
     id: "servicios",
     name: "Servicios técnicos",
     description: "Organiza equipos y atenciones.",
-    inputs: ["Recepción", "Orden de trabajo", "Certificado"],
+    inputs: [
+      { label: "Recepción", Icon: PackageIcon },
+      { label: "Orden de trabajo", Icon: WrenchIcon },
+      { label: "Certificado", Icon: CertificateIcon },
+    ],
     outcome: "El historial de cada equipo",
     connected: "El trabajo técnico y sus documentos se reúnen en un mismo flujo.",
     disconnected: "Los antecedentes se buscan en distintas carpetas y registros.",
@@ -26,7 +43,11 @@ const examples = [
     id: "reservas",
     name: "Reservas",
     description: "Conecta solicitudes y pagos.",
-    inputs: ["Solicitud de viaje", "Disponibilidad", "Pago"],
+    inputs: [
+      { label: "Solicitud de viaje", Icon: MapPinIcon },
+      { label: "Disponibilidad", Icon: CalendarCheckIcon },
+      { label: "Pago", Icon: CreditCardIcon },
+    ],
     outcome: "Una reserva organizada",
     connected: "La solicitud, su confirmación y el pago pueden trabajar conectados.",
     disconnected: "La reserva requiere coordinar varios pasos por separado.",
@@ -69,12 +90,12 @@ export default function ConnectionStudio() {
 
           <div className={styles.flow} aria-label={"Ejemplo: " + example.name}>
             <div className={styles.inputs}>
-              {example.inputs.map((input, index) => (
-                <div className={styles.node} key={input}>
+              {example.inputs.map(({ label, Icon }) => (
+                <div className={styles.node} key={label}>
                   <span className={styles.nodeIcon} aria-hidden="true">
-                    {index === 0 ? <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="16" rx="2" /><path d="M8 9h8M8 13h6" /></svg> : index === 1 ? <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3" /><path d="M6 19a6 6 0 0 1 12 0" /></svg> : <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" /><path d="m8 12 2.5 2.5L16 9" /></svg>}
+                    <Icon size={21} weight="duotone" />
                   </span>
-                  <span>{input}</span>
+                  <span>{label}</span>
                 </div>
               ))}
             </div>
