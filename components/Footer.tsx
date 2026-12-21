@@ -128,6 +128,7 @@ export default function Footer() {
             <nav className={styles.serviceLinks} aria-label="Servicios de Vialoop">
               <Link href="/diseno-web">Diseño web</Link>
               <Link href="/software-a-medida">Software a medida</Link>
+              <Link href="/software-a-medida#seguridad">Seguridad de software</Link>
               <Link href="/contacto">Cuéntanos tu proyecto</Link>
             </nav>
             <p className={styles.socialText}>

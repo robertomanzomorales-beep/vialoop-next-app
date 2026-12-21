@@ -15,6 +15,7 @@ const navigation = [
   { href: "/#testimonios", label: "Testimonio" },
   { href: "/diseno-web", label: "Diseño web" },
   { href: "/software-a-medida", label: "Software" },
+  { href: "/software-a-medida#seguridad", label: "Seguridad" },
   { href: "/contacto", label: "Contacto" },
 ];
 
@@ -130,11 +131,8 @@ export default function MainMenu() {
     return () => desktop.removeEventListener("change", onResize);
   }, [finishClose]);
 
-  function isActive(href: string) {
-    if (href.startsWith("/#")) return pathname === "/" && hash === href.slice(1);
-    if (href === "/") return pathname === "/" && !navigation.some(item => item.href.startsWith("/#") && hash === item.href.slice(1));
-    return pathname === href;
-  }
+  const activeHref = navigation.find(item => item.href === pathname + hash)?.href ?? pathname;
+  const isActive = (href: string) => href === activeHref;
 
   function navigateTo(href: string) {
     const target = href === "/" ? "inicio" : href === "/#servicios" ? "servicios" : href === "/#clientes" ? "clientes" : href === "/#testimonios" ? "testimonios" : null;
@@ -157,6 +155,10 @@ export default function MainMenu() {
   }
 
   function followLink(event: { preventDefault: () => void }, href: string) {
+    // A Next.js navigation between anchors on the same page can skip hashchange.
+    if (pathname === "/software-a-medida" && href.split("#")[0] === pathname) {
+      setHash(href.slice(pathname.length));
+    }
     if (dialogRef.current?.open) {
       event.preventDefault();
       pendingNavigation.current = href;
