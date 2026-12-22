@@ -141,7 +141,9 @@ export function NavigationMotion({ children }: { children: ReactNode }) {
     const url = new URL(href, window.location.href);
     if (!layer || url.origin !== window.location.origin) return;
     const here = new URL(window.location.href);
-    const samePage = here.pathname === url.pathname && (here.search === url.search || !url.search);
+    const webProject = url.pathname === "/diseno-web" && url.hash === "#portafolio-completo"
+      ? url.searchParams.get("proyecto") : null;
+    const samePage = here.pathname === url.pathname && (here.search === url.search || !url.search || !!webProject);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const distance = samePage ? Math.abs((url.hash ? anchor(url)?.getBoundingClientRect().top : -window.scrollY) ?? 0) : Infinity;
     const smooth = !reduced && !menu && samePage && distance < window.innerHeight * 1.75;
@@ -157,7 +159,11 @@ export function NavigationMotion({ children }: { children: ReactNode }) {
       if (samePage) {
         // Retain campaign parameters or the pre-selected service on local jumps.
         url.search = here.search;
-        if (here.pathname === "/diseno-web" && url.hash !== "#portafolio-completo") url.searchParams.delete("rubro");
+        if (here.pathname === "/diseno-web") {
+          if (webProject || url.hash !== "#portafolio-completo") url.searchParams.delete("rubro");
+          if (webProject) url.searchParams.set("proyecto", webProject);
+          else url.searchParams.delete("proyecto");
+        }
         if (here.href !== url.href) {
           window.history.pushState(null, "", url);
           window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL: here.href, newURL: url.href }));

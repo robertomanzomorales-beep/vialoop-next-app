@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import Link from "./NavigationMotion";
 import styles from "./HomeServiceMockup.module.css";
 
 type Props = {
@@ -7,12 +9,14 @@ type Props = {
   desktopAlt: string;
   mobile: string;
   mobileAlt: string;
+  client: string;
+  href: string;
   caption: string;
 };
 
 /** CSS device frames preserve the real desktop and mobile captures. */
 export default function HomeServiceMockup({
-  variant, desktop, desktopAlt, mobile, mobileAlt, caption,
+  variant, desktop, desktopAlt, mobile, mobileAlt, client, href, caption,
 }: Props) {
   return (
     <figure className={`${styles.mockup} ${styles[variant]}`}>
@@ -54,8 +58,10 @@ export default function HomeServiceMockup({
         <span className={styles.ground} aria-hidden="true" />
       </div>
       <figcaption className={styles.caption}>
-        <span>{caption}</span>
-        <span>Escritorio y móvil</span>
+        <span><strong>{client}</strong>{caption}</span>
+        <Link href={href} aria-label={`Ver proyecto de ${client}`}>
+          Ver proyecto <ArrowRight size={15} aria-hidden="true" />
+        </Link>
       </figcaption>
     </figure>
   );

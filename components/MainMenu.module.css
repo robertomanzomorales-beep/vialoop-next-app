@@ -67,12 +67,15 @@
 .header[data-scrolled="true"]::before { opacity: 1; }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
   .header::before {
-    background: linear-gradient(180deg, #071329e6, #071329cf);
+    background: linear-gradient(180deg, #071329e6, #071329d9);
+  }
+  .header[data-scrolled="true"] {
     -webkit-backdrop-filter: saturate(125%) blur(20px);
     backdrop-filter: saturate(125%) blur(20px);
   }
 }
 @media (prefers-reduced-motion:no-preference) {
+  .header { transition:backdrop-filter .32s ease; }
   .header::before { transition:opacity .34s var(--entrance-ease); }
   .brand .logo { transition:transform .45s var(--entrance-ease); transform-origin:left; }
   .header[data-scrolled="true"] .brand .logo { transform: scale(.95); }

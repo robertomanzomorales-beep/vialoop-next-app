@@ -1,4 +1,5 @@
 .mockup {
+  position:relative;
   --lid-angle: -82deg;
   --device-from: -22%;
   --phone-lift: 84%;
@@ -132,14 +133,28 @@
   align-items: center;
   justify-content: space-between;
   gap: 3px 12px;
-  margin: 0 28px 23px;
+  margin: 0 32px 23px;
   color: var(--vl-copy);
   font-size: 12px;
   line-height: 1.7;
 }
-.caption > span:last-child { color: #4b5a6f; font-size: 11px; }
-@media (max-width: 1000px) {
-  .caption > span:last-child { display: none; }
+.caption strong { display:block; font-size:14px; font-weight:560; color:var(--vl-ink); }
+.caption a {
+  display:inline-flex; align-items:center; min-height:44px;
+  gap:8px; font-size:13px; font-weight:530; color:var(--vl-ink);
+  text-decoration:none;
+}
+.caption a::before { content:""; position:absolute; inset:0; z-index:2; }
+.caption a:is(:hover,:focus-visible) { color:var(--vl-blue); }
+.caption a:focus-visible { outline-offset:3px; border-radius:3px; }
+@media (prefers-reduced-motion:no-preference) {
+  .caption a { transition:color .2s; }
+  .caption svg { transition: transform .35s var(--entrance-ease); }
+  .caption a:is(:hover,:focus-visible) svg { transform:translateX(4px); }
+}
+@media (max-width: 375px), (min-width: 701px) and (max-width: 740px) {
+  .caption { gap:0; margin-bottom:10px; }
+  .caption > span { flex-basis:100%; }
 }
 @media (max-width: 1100px) and (min-width: 701px) {
   .stage { padding: 10px 22px 20px; }

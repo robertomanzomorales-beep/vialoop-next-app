@@ -1,4 +1,4 @@
-.page { position: relative; isolation: isolate; overflow: clip; color: #eaf1fc; background: var(--vl-night); }
+.page { position: relative; isolation: isolate; overflow: clip; color: #eaf1fc; }
 .container { width: min(1192px, calc(100% - 80px)); margin-inline: auto; }
 .hero { position: relative; padding: 76px 0 0; }
 .heroCopy { max-width: 960px; margin: 0 auto; text-align: center; }

@@ -25,7 +25,9 @@ const services = [
     preview: {
       src: "/projects/sym-solar-portada.webp",
       alt: "Portada de SyM Solar Chile con kits solares para hogares y empresas",
-      caption: "SyM Solar Chile · Sitio web con multicotizador",
+      client: "SyM Solar Chile",
+      caption: "Web con multicotizador",
+      href: "/diseno-web?proyecto=symsolarchile.cl#portafolio-completo",
       mobile: "/software/capturas/sym-solar-multicotizador.webp",
       mobileAlt: "Selección de dos kits solares y subtotal de la cotización en SyM Solar Chile",
     },
@@ -39,7 +41,9 @@ const services = [
     preview: {
       src: "/software/capturas/gm-escritorio.webp",
       alt: "Panel del software de GM Especialistas, con recepción de equipos, órdenes y gestión del laboratorio",
-      caption: "GM Especialistas · Gestión de laboratorio",
+      client: "GM Especialistas",
+      caption: "Gestión de laboratorio",
+      href: "/software-a-medida#gm-especialistas",
       mobile: "/software/capturas/gm-movil.webp",
       mobileAlt: "Software de GM Especialistas en celular, con su navegación de operaciones y gestión comercial",
     },
@@ -93,6 +97,8 @@ export default function Services() {
                   desktopAlt={service.preview.alt}
                   mobile={service.preview.mobile}
                   mobileAlt={service.preview.mobileAlt}
+                  client={service.preview.client}
+                  href={service.preview.href}
                   caption={service.preview.caption}
                 />
               )}

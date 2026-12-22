@@ -1,4 +1,4 @@
-.page{position:relative;isolation:isolate;overflow:clip;background:var(--vl-night);color:#eaf1fc}
+.page{position:relative;isolation:isolate;overflow:clip;color:#eaf1fc}
 .container{width:min(1192px,calc(100% - 80px));margin-inline:auto}
 .hero{position:relative;padding:76px 0 18px;background:transparent}
 .heroCopy{position:relative;max-width:960px;margin:0 auto;text-align:center}
