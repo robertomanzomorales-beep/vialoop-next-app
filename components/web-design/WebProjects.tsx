@@ -38,10 +38,12 @@ export default function WebProjects() {
     <div id="portafolio-completo" className={styles.container}>
       <LandingReveal className={styles.sectionHeading}>
         <div><p className={styles.eyebrow}>PORTAFOLIO WEB</p><h2 id="web-projects-title">Sitios web <em>realizados.</em></h2></div>
-        <p>Explora los proyectos por rubro. Si alguno se parece a lo que necesitas, úsalo como referencia para cotizar.</p>
+        <p>Busca por empresa o rubro en el portafolio completo. Si un sitio se parece a lo que necesitas, úsalo como referencia para cotizar.</p>
       </LandingReveal>
       <LandingReveal delay={100}>
-        <RecentProjectsCarousel sectors={sectors} projects={webProjects.map(({ name, sector, portfolioOnly }) => ({ name, sector, portfolioOnly }))}>
+        <RecentProjectsCarousel sectors={sectors} projects={webProjects.map(({ name, sector, type, href, description, portfolioOnly }) => ({
+          name, sector, type, href, description, portfolioOnly,
+        }))}>
           {webProjects.map(project => <Project key={project.href} project={project} />)}
         </RecentProjectsCarousel>
       </LandingReveal>

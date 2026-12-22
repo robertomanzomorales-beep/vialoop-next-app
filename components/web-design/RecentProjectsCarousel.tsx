@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { ArrowLeftIcon, ArrowRightIcon, ChevronDownIcon, GalleryHorizontalIcon, LayoutGridIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, ChevronDownIcon, GalleryHorizontalIcon, LayoutGridIcon, Search, X } from "lucide-react";
+import { flushSync } from "react-dom";
 import type { Sector, WebProject } from "@/lib/web-design-projects";
 import SiteLink from "../NavigationMotion";
 import useScrollReveal from "../useScrollReveal";
@@ -26,9 +27,13 @@ const view = (): string | null => window.location.hash === "#portafolio-completo
   ? new URLSearchParams(window.location.search).get("rubro") ?? "" : null;
 const initialView = () => null;
 
+function normalized(value: string) {
+  return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+}
+
 type Props = {
   children: ReactNode[];
-  projects: Pick<WebProject, "name" | "sector" | "portfolioOnly">[];
+  projects: Omit<WebProject, "image">[];
   sectors: Record<Sector, string>;
 };
 
@@ -39,27 +44,68 @@ export default function RecentProjectsCarousel({ children, projects, sectors }: 
   const suppressClick = useRef(false);
   const targetIndexRef = useRef<number | null>(null);
   const frameRef = useRef(0);
+  const searchField = useRef<HTMLInputElement>(null);
+  const searchButton = useRef<HTMLButtonElement>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
   const selection = useSyncExternalStore(subscribeToView, view, initialView);
   const expanded = selection !== null;
   const sector = selection && Object.hasOwn(sectors, selection) ? selection as Sector : "";
+  const term = expanded ? normalized(query) : "";
+  const words = term.split(/\s+/);
   const visible = projects.flatMap((project, index) => {
     if (!expanded && project.portfolioOnly) return [];
     if (sector && project.sector !== sector) return [];
+    if (term) {
+      const text = normalized([project.name, sectors[project.sector], project.type, project.href, project.description].join(" "));
+      if (!words.every(word => text.includes(word))) return [];
+    }
     return [{ name: project.name, card: children[index] }];
   });
-  useScrollReveal(trackRef, "[data-scroll-reveal]", selection ?? "carousel");
+  useScrollReveal(trackRef, "[data-scroll-reveal]", expanded ? sector + ":" + term : "carousel");
+
+  function showFirstResult() {
+    const toolbar = toolbarRef.current;
+    const start = toolbar?.parentElement;
+    if (toolbar && start && start.getBoundingClientRect().top < toolbar.getBoundingClientRect().top - 1) {
+      start.scrollIntoView({ behavior: "instant", block: "start" });
+    }
+  }
 
   function filter(next: string) {
     if (next === sector) return;
-    const toolbar = toolbarRef.current;
-    const start = toolbar?.parentElement;
-    const pinned = toolbar && start && start.getBoundingClientRect().top < toolbar.getBoundingClientRect().top - 1;
+    showFirstResult();
     const url = new URL(window.location.href);
     if (next) url.searchParams.set("rubro", next);
     else url.searchParams.delete("rubro");
     window.history.replaceState(null, "", url);
     window.dispatchEvent(new Event("portfoliochange"));
-    if (pinned) start.scrollIntoView({ behavior: "instant", block: "start" });
+  }
+
+  function search(next: string) {
+    showFirstResult();
+    setQuery(next);
+  }
+
+  function resetView() {
+    targetIndexRef.current = null;
+    suppressClick.current = false;
+    setSearchOpen(false);
+    setQuery("");
+  }
+
+  function clearSearch() {
+    search("");
+    searchField.current?.focus({ preventScroll: true });
+  }
+
+  function toggleSearch(open: boolean) {
+    // Focus during the tap itself so mobile Safari can open its keyboard.
+    flushSync(() => {
+      if (!open) search("");
+      setSearchOpen(open);
+    });
+    (open ? searchField : searchButton).current?.focus({ preventScroll: true });
   }
   const [position, setPosition] = useState<Position>({ index: 0, count: 1, end: false });
 
@@ -160,7 +206,8 @@ export default function RecentProjectsCarousel({ children, projects, sectors }: 
 
   const last = expanded ? visible.length : Math.min(visible.length, position.index + position.count);
   return <div className={styles.carousel} role="region" aria-roledescription={expanded ? undefined : "carrusel"} aria-label="Portafolio de diseño web">
-    <div ref={toolbarRef} className={expanded ? `${styles.toolbar} ${styles.pinned}` : styles.toolbar}>
+    <div ref={toolbarRef} className={expanded ? `${styles.toolbar} ${styles.pinned}` : styles.toolbar}
+      data-search={expanded && (searchOpen || !!query) || undefined}>
       {expanded && <>
         <div className={styles.filters} role="group" aria-label="Filtrar sitios por rubro">
           {[["", "Todos"], ...Object.entries(sectors)].map(([value, label]) =>
@@ -177,13 +224,30 @@ export default function RecentProjectsCarousel({ children, projects, sectors }: 
             {Object.entries(sectors).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </label>
-        <span className="sr-only" role="status">{sector ? `Proyectos de ${sectors[sector]}` : "Todos los rubros"}</span>
+        <button ref={searchButton} type="button" className={styles.openSearch} onClick={() => toggleSearch(true)}
+          aria-label="Buscar en el portafolio" aria-controls="project-search" aria-expanded={searchOpen}>
+          <Search size={18} aria-hidden="true" />
+        </button>
+        <div className={styles.search} role="search" aria-label="Portafolio">
+          <Search size={16} aria-hidden="true" />
+          <input id="project-search" ref={searchField} type="search" value={query} autoComplete="off"
+            placeholder="Buscar proyectos" aria-label="Buscar por empresa, rubro, dominio o tipo de sitio"
+            aria-controls="web-projects-list" onChange={event => search(event.currentTarget.value)}
+            onKeyDown={event => {
+              if (event.key !== "Escape") return;
+              event.preventDefault();
+              if (query) clearSearch();
+              else if (searchOpen) toggleSearch(false);
+            }} />
+          {query && <button type="button" aria-label="Borrar búsqueda" onClick={clearSearch}>
+            <X size={16} aria-hidden="true" />
+          </button>}
+        </div>
+        <button type="button" className={styles.closeSearch} onClick={() => toggleSearch(false)}>Cerrar</button>
+        <span className="sr-only" role="status">{!visible.length ? "No encontramos sitios" : term ? `Resultados para ${query}` : sector ? `Proyectos de ${sectors[sector]}` : "Todos los rubros"}</span>
       </>}
       <SiteLink className={styles.mode} href={expanded ? "#trabajos" : "#portafolio-completo"}
-        aria-controls="web-projects-list" aria-expanded={expanded} onClick={() => {
-          targetIndexRef.current = null;
-          suppressClick.current = false;
-        }}>
+        aria-controls="web-projects-list" aria-expanded={expanded} onClick={resetView}>
         {expanded ? <><GalleryHorizontalIcon size={16} aria-hidden="true" /><span><span className={styles.backLabel}>Volver al </span>carrusel</span></> : <><LayoutGridIcon size={16} aria-hidden="true" /> Ver todos los sitios web</>}
       </SiteLink>
       {!expanded && (
@@ -202,14 +266,17 @@ export default function RecentProjectsCarousel({ children, projects, sectors }: 
         data-scroll-reveal={expanded ? "" : undefined}
         aria-label={name}>{card}</li>)}
     </ul>
-    {expanded ? (
+    {!visible.length ? <div className={styles.empty}>
+      <p>{sector ? `No encontramos sitios en ${sectors[sector]} para esta búsqueda.` : "No encontramos sitios para esta búsqueda."}</p>
+      <button type="button" className={styles.return} onClick={() => { filter(""); clearSearch(); }}>Ver todos los sitios</button>
+    </div> : expanded ? (
       sector ? <button type="button" className={styles.return} onClick={() => {
         filter("");
         const toolbar = toolbarRef.current;
         const first = toolbar?.querySelector("button");
         const control = first?.offsetWidth ? first : toolbar?.querySelector("select");
         control?.focus({ preventScroll: true });
-      }}>Ver todos los rubros</button> : <SiteLink className={styles.return} href="#trabajos">Volver al carrusel</SiteLink>
+      }}>Ver todos los rubros</button> : <SiteLink className={styles.return} href="#trabajos" onClick={resetView}>Volver al carrusel</SiteLink>
     ) : <div className={styles.progress} aria-hidden="true"><span style={{ width: `${100 * last / visible.length}%` }} /></div>}
   </div>;
 }

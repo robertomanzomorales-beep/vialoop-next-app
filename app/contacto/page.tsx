@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ContactForm, { type ContactService } from "@/components/contact/ContactForm";
 import { webProjects } from "@/lib/web-design-projects";
+import { softwareProjects } from "@/lib/software-projects";
 
 export const metadata: Metadata = {
   title: "Contacto y solicitud de propuesta",
@@ -21,23 +22,28 @@ const briefs = new Map([
   ["sym-solar", "Me interesa un cotizador como el de SyM Solar Chile. Quiero que mis clientes puedan elegir varios productos y que mi equipo pueda dar seguimiento a cada solicitud."],
 ]);
 
-const references = new Map(webProjects.map(({ href, name }) => [
-  new URL(href).hostname.replace(/^www\./, ""), name,
-]));
+const websites = webProjects.map(({ href, name, image, type }) => ({
+  id: new URL(href).hostname.replace(/^www\./, ""), name, image, detail: type, href,
+})).sort((a, b) => a.name.localeCompare(b.name, "es"));
+
+const systems = softwareProjects.map(({ id, name, logo, title }) => ({
+  id, name, image: logo, detail: title, message: briefs.get(id),
+}));
 
 export default async function ContactPage({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { servicio, proceso, referencia } = await searchParams;
-  const reference = servicio === "web" && typeof referencia === "string" ? references.get(referencia) : undefined;
-  const brief = reference
-    ? `Me interesa el sitio de ${reference}. Quisiera cotizar uno similar para mi empresa.`
-    : servicio === "sistema" && typeof proceso === "string" ? briefs.get(proceso) : undefined;
+  const options = servicio === "web" ? websites : servicio === "sistema" ? systems : [];
+  const selected = options.find(item => item.id === (servicio === "web" ? referencia : proceso));
+  const brief = servicio === "sistema" && typeof proceso === "string" ? briefs.get(proceso) : undefined;
   const services: ContactService[] = ["web", "sistema", "seguridad", "google", "material", "hosting", "otro"];
   const initialService = services.find(item => item === servicio);
   return (
     <main id="main-content" tabIndex={-1} className="main-content">
-      <ContactForm key={brief ?? initialService} initialService={initialService} initialMessage={brief} />
+      <ContactForm key={selected?.id ?? brief ?? initialService} initialService={initialService}
+        initialMessage={selected ? undefined : brief}
+        portfolio={selected ? { initial: selected.id, options } : undefined} />
     </main>
   );
 }

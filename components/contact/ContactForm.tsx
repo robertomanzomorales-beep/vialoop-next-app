@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
+import { ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { trackContactLead } from "@/lib/analytics/conversions";
 import { WHATSAPP_CONTACT_URL } from "@/lib/contact/whatsapp";
@@ -71,8 +73,21 @@ const copy = {
 
 type Field = "fullName" | "email" | "message" | "phone" | "privacyAccepted";
 type Errors = Partial<Record<Field, string>>;
+type ProjectOption = {
+  id: string;
+  name: string;
+  image: string;
+  detail: string;
+  href?: string;
+  message?: string;
+};
 
-function validate(values: FormData) {
+function suggestedMessage(project?: ProjectOption) {
+  if (!project) return "";
+  return project.message ?? "Me gustaría cotizar un sitio similar para mi empresa. ¿Qué necesitan para preparar una propuesta?";
+}
+
+function validate(values: FormData, messageLimit: number) {
   const read = (field: Field) => String(values.get(field) ?? "").trim();
   const errors: Errors = {};
   if (read("fullName").length < 2) errors.fullName = "Escribe tu nombre con al menos dos letras.";
@@ -80,6 +95,7 @@ function validate(values: FormData) {
     errors.email = "Escribe un correo válido, por ejemplo nombre@empresa.cl.";
   }
   if (read("message").length < 10) errors.message = "Cuéntanos un poco más, al menos 10 caracteres.";
+  if (read("message").length > messageLimit) errors.message = `Acorta tu mensaje a ${messageLimit} caracteres para incluir la referencia.`;
   const phone = read("phone");
   if (phone && phone.replace(/\D/g, "").length < 7) errors.phone = "Escribe al menos 7 dígitos o deja el teléfono en blanco.";
   if (!values.has("privacyAccepted")) errors.privacyAccepted = "Acepta la política de privacidad para enviar tu consulta.";
@@ -96,14 +112,35 @@ export default function ContactForm({
   embedded = false,
   initialService,
   initialMessage,
+  portfolio,
 }: {
   embedded?: boolean;
   initialService?: ContactService;
   initialMessage?: string;
+  portfolio?: { initial: string; options: ProjectOption[] };
 }) {
   const id = useId();
   const [errors, setErrors] = useState<Errors>({});
   const [result, setResult] = useState<Result>({ status: "idle", message: "" });
+  const [selectedId, setSelectedId] = useState(portfolio?.initial ?? "");
+  const selected = portfolio?.options.find(item => item.id === selectedId);
+  const suggestion = initialMessage ?? suggestedMessage(selected);
+  const referenceLine = selected ? `Proyecto de referencia: ${selected.name}\n\n` : "";
+  const messageLimit = 2000 - referenceLine.length;
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  function changeProject(next: string) {
+    const project = portfolio?.options.find(item => item.id === next);
+    const field = messageRef.current;
+    // Only replace the suggestion itself, never a draft typed by the visitor.
+    if (field && field.value === suggestion) field.value = suggestedMessage(project);
+    setSelectedId(next);
+    const url = new URL(window.location.href);
+    const param = initialService === "web" ? "referencia" : "proceso";
+    if (project) url.searchParams.set(param, project.id);
+    else url.searchParams.delete(param);
+    window.history.replaceState(null, "", url);
+  }
   const sectionRef = useRef<HTMLElement>(null);
   useScrollReveal(sectionRef, "[data-scroll-reveal]", result.status === "success" ? 1 : 0);
   const confirmation = useRef<HTMLDivElement>(null);
@@ -146,7 +183,7 @@ export default function ContactForm({
     if (result.status === "sending") return;
     const form = event.currentTarget;
     const values = new FormData(form);
-    const invalid = validate(values);
+    const invalid = validate(values, messageLimit);
     setErrors(invalid);
     const first = Object.keys(invalid)[0];
     if (first) {
@@ -171,7 +208,7 @@ export default function ContactForm({
           email: values.get("email"),
           company: values.get("company"),
           phone: values.get("phone"),
-          message: values.get("message"),
+          message: referenceLine + values.get("message"),
           privacyAccepted: values.get("privacyAccepted") === "on",
           website: values.get("website"),
           service: initialService ?? "otro",
@@ -268,7 +305,7 @@ export default function ContactForm({
               onSubmit={submit}
               noValidate
               onChange={event => {
-                if (Object.keys(errors).length) setErrors(validate(new FormData(event.currentTarget)));
+                if (Object.keys(errors).length) setErrors(validate(new FormData(event.currentTarget), messageLimit));
               }}
               aria-label="Contacto con Vialoop"
               aria-busy={result.status === "sending"}
@@ -277,6 +314,35 @@ export default function ContactForm({
                 <FormHeading>{content.heading}</FormHeading>
                 <p>* Campos obligatorios</p>
               </div>
+              {portfolio && (
+                <div className={styles.projectPicker} data-scroll-reveal data-scroll-delay="100">
+                  <div className={styles.pickerHeading}>
+                    <span>Proyecto de referencia</span>
+                    <label>
+                      {selected ? "Cambiar" : "Elegir proyecto"} <ChevronDown size={14} aria-hidden="true" />
+                      <select value={selectedId} aria-label="Elegir proyecto de referencia"
+                        disabled={result.status === "sending"} onChange={event => changeProject(event.target.value)}>
+                        <option value="">Sin referencia</option>
+                        {portfolio.options.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+                      </select>
+                    </label>
+                  </div>
+                  <div role="status" aria-atomic="true">
+                    {selected && <div className={styles.chosen} key={selected.id}>
+                      <Image src={selected.image} alt="" width={216} height={122}
+                        className={selected.href ? styles.sitePreview : styles.systemLogo} />
+                      <div>
+                        <strong>{selected.name}</strong>
+                        <p>{selected.detail}</p>
+                        {selected.href && (
+                          <a href={selected.href} target="_blank" rel="noopener noreferrer"
+                            aria-label={`Visitar el sitio de ${selected.name} en otra pestaña`}>Visitar sitio</a>
+                        )}
+                      </div>
+                    </div>}
+                  </div>
+                </div>
+              )}
               <div data-scroll-reveal data-scroll-delay="120" className={styles.fields}>
                 <div className={styles.field}>
                   <label className={styles.fieldLabel} htmlFor={`${id}-fullName`}>Tu nombre *</label>
@@ -316,18 +382,19 @@ export default function ContactForm({
                     <ContactIcon name="message" />
                     <textarea
                       {...fieldProps("message")}
-                      defaultValue={initialMessage}
+                      ref={messageRef}
+                      defaultValue={suggestion}
                       placeholder={content.example}
-                      rows={initialMessage ? 6 : 4}
+                      rows={portfolio ? 3 : 4}
                       minLength={10}
-                      maxLength={2000}
+                      maxLength={messageLimit}
                       required
                       aria-describedby={errors.message ? `${id}-message-error` : `${id}-message-hint`}
                     />
                   </span>
                   {fieldError("message") || (
                     <small id={`${id}-message-hint`} className={styles.hint}>
-                      {initialMessage ? "Puedes editar este mensaje antes de enviarlo." : "Mínimo 10 caracteres."}
+                      {suggestion ? "Puedes editar este mensaje antes de enviarlo." : "Mínimo 10 caracteres."}
                     </small>
                   )}
                 </div>
@@ -392,7 +459,7 @@ export default function ContactForm({
                   <span>{result.message}</span>
                 </p>
               )}
-              <div data-scroll-reveal data-scroll-delay="120" className={styles.submitRow}>
+              <div className={styles.submitRow}>
                 <button type="submit" disabled={result.status === "sending"}>
                   <ContactIcon
                     name={result.status === "sending" ? "loader" : "send"}
