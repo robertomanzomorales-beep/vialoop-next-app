@@ -75,6 +75,11 @@
   left:0;
   right:0;
   background:linear-gradient(90deg, transparent, #c6d5ee25 20% 80%, transparent);
+  opacity:0;
+}
+.header[data-scrolled="true"]::after { opacity:1; }
+@media (prefers-reduced-motion:no-preference) {
+  .header::after { transition:opacity .36s ease; }
 }
 .bar,.mobileTop { display:flex; align-items:center; justify-content:space-between; }
 .bar { height:100%; gap:22px; }

@@ -2,13 +2,30 @@
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;
-  height: 660px;
+  height: var(--sky-height);
   overflow: clip;
   pointer-events: none;
+}
+.atmosphere, body:has(.atmosphere)::before {
+  --sky-height: 660px;
   background:
     radial-gradient(ellipse 32% 49% at 97% 31%, #ce623629, transparent),
     radial-gradient(ellipse 40% 62% at 0 37%, #194fac5c, transparent),
     linear-gradient(#071329, #0a1934 54%, var(--vl-night));
+}
+/* Mirror only the backdrop under the contact strip and transparent menu.
+   The contours and the content below keep their original coordinates. */
+body:has(.atmosphere) { isolation:isolate; }
+body:has(.atmosphere)::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:-1;
+  inset:0 0 auto;
+  height:calc(var(--header-height) + 40px + env(safe-area-inset-top,0px));
+  background-size:100% var(--sky-height);
+  background-repeat:no-repeat;
+  transform:scaleY(-1);
 }
 .east, .west {
   position: absolute;
@@ -28,7 +45,7 @@
   .east, .west { width: 29%; top: 140px; height: 280px; opacity:.72; }
 }
 @media (max-width:700px) {
-  .atmosphere { height: 550px; }
+  .atmosphere, body:has(.atmosphere)::before { --sky-height: 550px; }
   .east, .west { width: 220px; height: 152px; top: -4px; }
   .east { right: -27px; }
   .west { left: -35px; }
