@@ -402,12 +402,20 @@
   .dialog[data-open] .mobileLink {
     animation:linkEnter 480ms cubic-bezier(.23,.72,.17,1) calc(120ms + var(--link-index)*35ms) backwards;
   }
-  .dialog[data-open] .work { animation:lift 510ms cubic-bezier(.2,.71,.2,1) 280ms backwards; }
+  .dialog[data-open] .menuEyebrow { animation:lift .46s var(--entrance-ease) .245s backwards; }
+  .dialog[data-open] .portfolioList li {
+    animation:linkEnter .46s var(--entrance-ease) var(--item-delay,.27s) backwards;
+  }
+  .dialog .portfolioList li:nth-child(2) { --item-delay:.30s; }
+  .dialog .portfolioList li:nth-child(3) { --item-delay:.33s; }
+  .dialog .portfolioList li:nth-child(4) { --item-delay:.36s; }
   .dialog[data-open] .mobileBottom { animation:lift 480ms cubic-bezier(.2,.71,.2,1) 315ms backwards; }
   .dialog[data-open] .close .toggleGlyph { animation:turn .56s cubic-bezier(.22,.73,.2,1) .15s backwards; }
   .mobileLink span,.quote,.close { transition:scale .23s,opacity .23s,background-color .28s,color .28s; }
   .mobileLink span { transform-origin:left; }
   .mobileLink:active span,.close:active { scale:.97; opacity:.8; }
+  .mobileNav .portfolioList a { transition:translate .24s, color .2s; }
+  .mobileNav .portfolioList a:active { translate:4px 0; color:white; }
   .quote:active { scale:.985; }
 }
 

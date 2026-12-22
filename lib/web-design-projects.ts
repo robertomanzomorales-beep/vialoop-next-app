@@ -1,8 +1,18 @@
-export type WebProject = { name: string; type: string; description: string; href: string; image: string };
+export const sectors = {
+  industria: "Industria y minería",
+  transporte: "Transporte",
+  comercio: "Comercio",
+  turismo: "Turismo y hotelería",
+  servicios: "Servicios",
+} as const;
+
+export type Sector = keyof typeof sectors;
+export type WebProject = { name: string; sector: Sector; type: string; description: string; href: string; image: string };
 
 export const recentWebProjects: WebProject[] = [
   {
     "name": "HotTap Chile",
+    "sector": "industria",
     "type": "Hot Tapping y servicios industriales",
     "href": "https://hottapchileservicios.cl/",
     "image": "/projects/hottap-chile.webp",
@@ -10,6 +20,7 @@ export const recentWebProjects: WebProject[] = [
   },
   {
     "name": "SyM Solar Chile",
+    "sector": "comercio",
     "type": "Catálogo solar y multicotizador",
     "href": "https://www.symsolarchile.cl/",
     "image": "/projects/sym-solar-portada.webp",
@@ -17,6 +28,7 @@ export const recentWebProjects: WebProject[] = [
   },
   {
     "name": "JCM Servicios Mecánicos",
+    "sector": "industria",
     "type": "Mecánica y servicios hidráulicos",
     "href": "https://jcmserviciosmecanicos.cl/",
     "image": "/projects/jcm-servicios-mecanicos-portada-v2.webp",
@@ -24,6 +36,7 @@ export const recentWebProjects: WebProject[] = [
   },
   {
     "name": "GM Especialistas",
+    "sector": "industria",
     "type": "Calibración y seguridad industrial",
     "href": "https://gmespecialistas.cl/",
     "image": "/projects/gm-especialistas-portada-v2.webp",
@@ -31,6 +44,7 @@ export const recentWebProjects: WebProject[] = [
   },
   {
     "name": "BVP Servicios",
+    "sector": "industria",
     "type": "Arriendo de maquinaria pesada",
     "href": "https://bvpservicios.com/",
     "image": "/projects/bvp-servicios.webp",
@@ -38,6 +52,7 @@ export const recentWebProjects: WebProject[] = [
   },
   {
     "name": "PROMAQ",
+    "sector": "industria",
     "type": "Izaje y servicios industriales",
     "href": "https://promaqserviciosindustriales.cl/",
     "image": "/projects/promaq.webp",
@@ -45,6 +60,7 @@ export const recentWebProjects: WebProject[] = [
   },
   {
     "name": "R&F Limitada",
+    "sector": "industria",
     "type": "Servicios mineros e industriales",
     "href": "https://ryfgroup.cl/",
     "image": "/projects/ryf.webp",
@@ -52,6 +68,7 @@ export const recentWebProjects: WebProject[] = [
   },
   {
     "name": "Solterra",
+    "sector": "industria",
     "type": "Movimiento de tierra y maquinarias",
     "href": "https://solterra.cl/",
     "image": "/projects/solterra.webp",
@@ -59,6 +76,7 @@ export const recentWebProjects: WebProject[] = [
   },
   {
     "name": "Ferretería Río Loa",
+    "sector": "comercio",
     "type": "Ferretería y construcción",
     "href": "https://www.ferreteriarioloa.cl/",
     "image": "/projects/rioloa.webp",
@@ -66,6 +84,7 @@ export const recentWebProjects: WebProject[] = [
   },
   {
     "name": "T&S Grúas",
+    "sector": "industria",
     "type": "Arriendo de grúas horquilla",
     "href": "https://www.gruastys.cl/",
     "image": "/projects/gruas.webp",
@@ -73,6 +92,7 @@ export const recentWebProjects: WebProject[] = [
   },
   {
     "name": "Elektrom",
+    "sector": "industria",
     "type": "Soluciones eléctricas",
     "href": "https://elektrom.cl/",
     "image": "/projects/elektrom.webp",
@@ -80,6 +100,7 @@ export const recentWebProjects: WebProject[] = [
   },
   {
     "name": "Martín Atacama Transfers",
+    "sector": "transporte",
     "type": "Transporte y reservas",
     "href": "https://www.transferatacamachile.cl/",
     "image": "/projects/transfer.webp",
@@ -87,6 +108,7 @@ export const recentWebProjects: WebProject[] = [
   },
   {
     "name": "Transportes Iquique",
+    "sector": "transporte",
     "type": "Transporte de carga y equipos",
     "href": "https://www.transportesiquique.cl/",
     "image": "/projects/iquique.webp",
@@ -94,6 +116,7 @@ export const recentWebProjects: WebProject[] = [
   },
   {
     "name": "Workmetal",
+    "sector": "industria",
     "type": "Metalmecánica y servicios industriales",
     "href": "https://workmetal.cl/",
     "image": "/projects/workmetal.webp",
@@ -101,6 +124,7 @@ export const recentWebProjects: WebProject[] = [
   },
   {
     "name": "Four Service",
+    "sector": "servicios",
     "type": "Servicios integrales",
     "href": "https://fourservice.cl/",
     "image": "/projects/four.webp",
@@ -108,6 +132,7 @@ export const recentWebProjects: WebProject[] = [
   },
   {
     "name": "Transportes San Andrés",
+    "sector": "transporte",
     "type": "Transporte de pasajeros",
     "href": "https://www.transportesanandres.cl/",
     "image": "/projects/sanandres.webp",
@@ -118,6 +143,7 @@ export const recentWebProjects: WebProject[] = [
 export const moreWebProjects: WebProject[] = [
   {
     "name": "Gran Norte",
+    "sector": "servicios",
     "type": "Servicios / Empresa",
     "description": "Sitio web para comunicar servicios, fortalecer presencia digital y facilitar el contacto con clientes.",
     "href": "https://grannorte.cl/",
@@ -125,6 +151,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Loa Rental",
+    "sector": "industria",
     "type": "Industrial / Minería",
     "description": "Presencia corporativa para servicios industriales y operación en terreno.",
     "href": "https://loarental.cl/",
@@ -132,6 +159,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Romaa",
+    "sector": "transporte",
     "type": "Transporte industrial",
     "description": "Web corporativa para operación segura, trazable y orientada a gran minería.",
     "href": "https://romaa.cl/",
@@ -139,6 +167,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Transportes CHR",
+    "sector": "transporte",
     "type": "Carga / Logística",
     "description": "Sitio orientado a transporte confiable para clientes industriales y mineros.",
     "href": "https://transporteschr.cl/",
@@ -146,6 +175,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "KLP Servicios",
+    "sector": "industria",
     "type": "Servicios industriales",
     "description": "Sitio técnico para comunicar capacidades, experiencia y servicios en minería.",
     "href": "https://klpservicios.cl/",
@@ -153,6 +183,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Serven Chile",
+    "sector": "comercio",
     "type": "Ferretería industrial",
     "description": "Plataforma corporativa para distribución, marcas líderes y soluciones industriales.",
     "href": "https://servenchile.cl/",
@@ -160,6 +191,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Divinity Lux",
+    "sector": "comercio",
     "type": "Ecommerce",
     "description": "Tienda online elegante para ánforas de cremación con enfoque premium.",
     "href": "https://anforasdivinitylux.cl/",
@@ -167,6 +199,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Funeraria Pérez",
+    "sector": "servicios",
     "type": "Servicios funerarios",
     "description": "Presencia digital sobria, clara y cercana para atención en momentos sensibles.",
     "href": "https://funerariaperez.cl/",
@@ -174,6 +207,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "La Leonera Antofagasta",
+    "sector": "turismo",
     "type": "Restaurant / Bar",
     "description": "Sitio con identidad fuerte, enfoque local y conexión directa con clientes.",
     "href": "https://laleoneraantofagasta.cl/",
@@ -181,6 +215,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Chelacabur",
+    "sector": "turismo",
     "type": "Restaurant / Turismo",
     "description": "Sitio experiencial para destacar ambiente, ubicación y propuesta gastronómica.",
     "href": "https://chelacabur.cl/",
@@ -188,6 +223,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Power Diesel SPA",
+    "sector": "industria",
     "type": "Servicios técnicos",
     "description": "Sitio web para servicios especializados, mantención y soluciones técnicas.",
     "href": "https://powerdieselspa.cl/",
@@ -195,6 +231,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Profleet Chile",
+    "sector": "transporte",
     "type": "Flotas / Servicios",
     "description": "Web corporativa para comunicar soluciones profesionales orientadas a flotas.",
     "href": "https://profleetchile.cl/",
@@ -202,6 +239,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Rohuer Ingeniería",
+    "sector": "industria",
     "type": "Ingeniería",
     "description": "Sitio profesional para presentar servicios técnicos, experiencia y soluciones de ingeniería.",
     "href": "https://rohueringenieria.cl/",
@@ -209,6 +247,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Transilver",
+    "sector": "transporte",
     "type": "Transporte",
     "description": "Sitio para empresa de transporte con foco en confianza, operación y contacto comercial.",
     "href": "https://transilver.cl/",
@@ -216,6 +255,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Transportes M y V",
+    "sector": "transporte",
     "type": "Transporte / Logística",
     "description": "Presencia web para servicios de transporte, logística y soluciones operativas.",
     "href": "https://transportesmyv.cl/",
@@ -223,6 +263,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Busoli",
+    "sector": "servicios",
     "type": "Servicios",
     "description": "Sitio tipo landing para presentar servicios, propuesta comercial y contacto rápido.",
     "href": "https://busoli.cl/",
@@ -230,6 +271,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Empresas HC",
+    "sector": "servicios",
     "type": "Grupo empresarial",
     "description": "Web corporativa para estructurar presencia empresarial, servicios y comunicación institucional.",
     "href": "https://empresashc.cl/",
@@ -237,6 +279,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Transportes Castillo SPA",
+    "sector": "transporte",
     "type": "Transporte",
     "description": "Sitio empresarial para transporte, servicios operativos y contacto comercial.",
     "href": "https://transportescastillospa.cl/",
@@ -244,6 +287,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Funeraria Sagrado Corazón de Jesús",
+    "sector": "servicios",
     "type": "Servicios funerarios",
     "description": "Sitio corporativo sobrio y claro para servicios funerarios y atención familiar.",
     "href": "https://funerariasagradocorazondejesus.cl/",
@@ -251,6 +295,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "GSPECO Lavados Industriales",
+    "sector": "industria",
     "type": "Lavados industriales",
     "description": "Sitio web enfocada en servicios industriales, claridad operativa y solicitud de contacto.",
     "href": "https://gspecolavadosindustriales.cl/",
@@ -258,6 +303,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Grúas y Servicios The Marine",
+    "sector": "industria",
     "type": "Grúas / Servicios",
     "description": "Sitio tipo landing para servicios de grúas, operación en terreno y contacto rápido.",
     "href": "https://gruasyserviciosthemarine.cl/",
@@ -265,6 +311,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "MGC Chile",
+    "sector": "servicios",
     "type": "Servicios empresariales",
     "description": "Sitio profesional para servicios, presentación comercial y posicionamiento digital.",
     "href": "https://mgcchile.cl/",
@@ -272,6 +319,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Motel Elegance Calama",
+    "sector": "turismo",
     "type": "Hotelería",
     "description": "Sitio empresarial para presentar espacios, servicios y experiencia de reserva.",
     "href": "https://motelelegancecalama.cl/",
@@ -279,6 +327,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Muba SPA",
+    "sector": "servicios",
     "type": "Servicios",
     "description": "Sitio web para comunicar servicios, propuesta de valor y contacto comercial.",
     "href": "https://mubaspa.cl/",
@@ -286,6 +335,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Maryland SpA",
+    "sector": "industria",
     "type": "Construcción / Minería",
     "description": "Sitio corporativo para presentar experiencia, servicios especializados, proyectos y capacidad operacional para la gran minería.",
     "href": "https://www.marylandspa.cl/",
@@ -293,6 +343,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Transyt",
+    "sector": "transporte",
     "type": "Transporte",
     "description": "Sitio web clara y directa para presentar servicios de transporte y contacto comercial.",
     "href": "https://transyt.cl/",
@@ -300,6 +351,7 @@ export const moreWebProjects: WebProject[] = [
   },
   {
     "name": "Anexus",
+    "sector": "servicios",
     "type": "Empresa / Servicios",
     "description": "Web corporativa para comunicar servicios, estructura empresarial y propuesta comercial.",
     "href": "https://anexus.cl/",

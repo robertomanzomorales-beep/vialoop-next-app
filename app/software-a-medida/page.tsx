@@ -144,8 +144,8 @@ export default function SoftwarePage() {
         </RevealGroup>
         <Reveal delay={200}>
           <nav className={styles.heroStrip} aria-label="Áreas de desarrollo">
-            <a href="#como-ayudamos">Gestión de procesos</a>
-            <a href="#explora">Automatización</a>
+            <Link href="#como-ayudamos">Gestión de procesos</Link>
+            <Link href="#explora">Automatización</Link>
             <Link href="#martin-atacama-transfers">Reservas y pagos</Link>
             <Link href="/software-a-medida#integraciones">Integraciones</Link>
           </nav>
@@ -249,7 +249,7 @@ export default function SoftwarePage() {
                   </div>
                 </details>
                 <div className={styles.caseActions}>
-                  <Link href="#contacto">Cotizar un sistema similar <ArrowRightIcon aria-hidden="true" size={14} /></Link>
+                  <Link href={`/contacto?servicio=sistema&proceso=${project.id}#cotizar`}>Cotizar un sistema similar<span className="sr-only"> al de {project.name}</span> <ArrowRightIcon aria-hidden="true" size={14} /></Link>
                   {project.website && <a href={project.website} aria-label={`Visitar el sitio de ${project.name} (abre en otra pestaña)`} target="_blank" rel="noopener noreferrer">Visitar sitio web <ArrowRightIcon aria-hidden="true" size={14} /></a>}
                 </div>
               </div>

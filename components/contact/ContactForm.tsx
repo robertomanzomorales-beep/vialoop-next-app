@@ -7,6 +7,7 @@ import useScrollReveal from "../useScrollReveal";
 import WhatsAppIcon from "../icons/WhatsAppIcon";
 import ContactIcon from "./ContactIcon";
 import styles from "./ContactForm.module.css";
+
 export type ContactService =
   | "web"
   | "sistema"
@@ -15,15 +16,76 @@ export type ContactService =
   | "material"
   | "hosting"
   | "otro";
-const serviceNames: Record<ContactService, string> = {
-  web: "Diseño web",
-  sistema: "Software a medida",
-  seguridad: "Revisión de seguridad de software",
-  google: "Google y visibilidad",
-  material: "Material comercial",
-  hosting: "Hosting y correos",
-  otro: "Otra consulta",
+
+const copy = {
+  web: {
+    title: "Conversemos de tu sitio web.",
+    intro: "Cuéntanos qué ofrece tu empresa y qué quieres que tus clientes puedan hacer desde tu sitio.",
+    heading: "Cotiza tu sitio web",
+    question: "¿Qué necesitas en tu sitio?",
+    example: "Queremos mostrar nuestro catálogo y recibir solicitudes de cotización por WhatsApp.",
+  },
+  sistema: {
+    title: "¿Qué proceso quieres simplificar?",
+    intro: "Cuéntanos cómo trabaja tu equipo hoy y dónde pierde tiempo. Te ayudamos a definir qué conviene automatizar primero.",
+    heading: "Cotiza tu software",
+    question: "¿Cómo te gustaría trabajar?",
+    example: "Hoy usamos planillas. Queremos saber qué órdenes siguen pendientes y quién está a cargo de cada una.",
+  },
+  seguridad: {
+    title: "Revisemos la seguridad de tu sistema.",
+    intro: "Cuéntanos qué hace tu sistema y qué necesitas revisar. Para empezar basta una descripción general, sin claves ni datos de clientes.",
+    heading: "Revisión de seguridad",
+    question: "¿Qué necesitas revisar?",
+    example: "Creamos un portal con IA y queremos verificar que cada cliente vea solo sus documentos.",
+  },
+  hosting: {
+    title: "Hosting y correo para tu empresa.",
+    intro: "Cuéntanos si ya tienes un dominio, dónde está alojado tu sitio y cuántas personas usan el correo.",
+    heading: "Hosting y correos",
+    question: "¿Qué servicios necesitas?",
+    example: "Queremos trasladar el sitio y mantener nuestras direcciones de correo.",
+  },
+  google: {
+    title: "¿Qué buscas conseguir en Google?",
+    intro: "Cuéntanos qué servicios quieres promocionar, a qué clientes quieres llegar y en qué ciudades trabajas.",
+    heading: "Presencia en Google",
+    question: "¿Qué quieres promocionar?",
+    example: "Queremos recibir más consultas por arriendo de maquinaria en Antofagasta.",
+  },
+  material: {
+    title: "¿Qué quieres mostrar de tu empresa?",
+    intro: "Cuéntanos quién verá el material, en qué formato lo necesitas y para qué fecha.",
+    heading: "Material comercial",
+    question: "¿Qué pieza necesitas?",
+    example: "Necesitamos una presentación de nuestros servicios para enviar a clientes.",
+  },
+  otro: {
+    title: "Conversemos de tu proyecto.",
+    intro: "Cuéntanos qué necesitas. Doris, del equipo comercial, te contactará para definir juntos el siguiente paso.",
+    heading: "Escríbenos",
+    question: "¿Qué te gustaría hacer?",
+    example: "Queremos renovar nuestro sitio y ofrecer reservas en línea.",
+  },
 };
+
+type Field = "fullName" | "email" | "message" | "phone" | "privacyAccepted";
+type Errors = Partial<Record<Field, string>>;
+
+function validate(values: FormData) {
+  const read = (field: Field) => String(values.get(field) ?? "").trim();
+  const errors: Errors = {};
+  if (read("fullName").length < 2) errors.fullName = "Escribe tu nombre con al menos dos letras.";
+  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(read("email"))) {
+    errors.email = "Escribe un correo válido, por ejemplo nombre@empresa.cl.";
+  }
+  if (read("message").length < 10) errors.message = "Cuéntanos un poco más, al menos 10 caracteres.";
+  const phone = read("phone");
+  if (phone && phone.replace(/\D/g, "").length < 7) errors.phone = "Escribe al menos 7 dígitos o deja el teléfono en blanco.";
+  if (!values.has("privacyAccepted")) errors.privacyAccepted = "Acepta la política de privacidad para enviar tu consulta.";
+  return errors;
+}
+
 type Result = {
   status: "idle" | "sending" | "success" | "error";
   message: string;
@@ -40,6 +102,7 @@ export default function ContactForm({
   initialMessage?: string;
 }) {
   const id = useId();
+  const [errors, setErrors] = useState<Errors>({});
   const [result, setResult] = useState<Result>({ status: "idle", message: "" });
   const sectionRef = useRef<HTMLElement>(null);
   useScrollReveal(sectionRef, "[data-scroll-reveal]", result.status === "success" ? 1 : 0);
@@ -60,13 +123,42 @@ export default function ContactForm({
 
   const Heading = embedded ? "h2" : "h1";
   const FormHeading = embedded ? "h3" : "h2";
-  const securityReview = initialService === "seguridad";
+  const content = copy[initialService ?? "otro"];
+  const quote = initialService === "web" || initialService === "sistema";
+
+  function fieldProps(field: Field) {
+    return {
+      name: field,
+      id: `${id}-${field}`,
+      "aria-invalid": errors[field] ? true : undefined,
+      "aria-describedby": errors[field] ? `${id}-${field}-error` : undefined,
+    };
+  }
+
+  function fieldError(field: Field) {
+    return errors[field] && (
+      <span id={`${id}-${field}-error`} className={styles.fieldError}>{errors[field]}</span>
+    );
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (result.status === "sending") return;
     const form = event.currentTarget;
-    if (!form.reportValidity()) return;
     const values = new FormData(form);
+    const invalid = validate(values);
+    setErrors(invalid);
+    const first = Object.keys(invalid)[0];
+    if (first) {
+      setResult({ status: "idle", message: "" });
+      const optional = form.querySelector("details");
+      if (invalid.phone && optional) optional.open = true;
+      requestAnimationFrame(() => {
+        const control = form.elements.namedItem(first);
+        if (control instanceof HTMLElement) control.focus();
+      });
+      return;
+    }
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 25000);
     setResult({ status: "sending", message: "" });
@@ -121,15 +213,13 @@ export default function ContactForm({
       <div className={styles.container}>
         <div className={styles.intro}>
           <p data-scroll-reveal className={styles.eyebrow}>
-            {securityReview ? "SEGURIDAD DE SOFTWARE" : "CONTACTO · VIALOOP"}
+            {initialService === "seguridad" ? "SEGURIDAD DE SOFTWARE" : "CONTACTO · VIALOOP"}
           </p>
           <Heading data-scroll-reveal data-scroll-delay="60" id={`${id}-title`}>
-            {securityReview ? "Revisemos la seguridad de tu sistema." : "Conversemos de tu proyecto."}
+            {content.title}
           </Heading>
           <p data-scroll-reveal data-scroll-delay="120">
-            {securityReview
-              ? "Cuéntanos qué hace tu sistema y qué necesitas revisar. Para empezar basta una descripción general, sin claves ni datos de clientes."
-              : "Cuéntanos qué necesitas. Te ayudamos a darle forma y definir cómo avanzar."}
+            {content.intro}
           </p>
           <div data-scroll-reveal data-scroll-delay="180" className={styles.direct}>
             <a href="mailto:dloayza@vialoop.cl">
@@ -176,27 +266,24 @@ export default function ContactForm({
           ) : (
             <form
               onSubmit={submit}
+              noValidate
+              onChange={event => {
+                if (Object.keys(errors).length) setErrors(validate(new FormData(event.currentTarget)));
+              }}
               aria-label="Contacto con Vialoop"
               aria-busy={result.status === "sending"}
             >
               <div data-scroll-reveal data-scroll-delay="80" className={styles.formHeading}>
-                <FormHeading>Escríbenos</FormHeading>
+                <FormHeading>{content.heading}</FormHeading>
                 <p>* Campos obligatorios</p>
-                {initialService && (
-                  <span className={styles.context}>
-                    <ContactIcon name={securityReview ? "security" : "briefcase"} />
-                    {serviceNames[initialService]}
-                  </span>
-                )}
               </div>
               <div data-scroll-reveal data-scroll-delay="120" className={styles.fields}>
-                <label htmlFor={`${id}-name`}>
-                  <span className={styles.fieldLabel}>Tu nombre *</span>
+                <div className={styles.field}>
+                  <label className={styles.fieldLabel} htmlFor={`${id}-fullName`}>Tu nombre *</label>
                   <span className={styles.control}>
                     <ContactIcon name="user" />
                     <input
-                      id={`${id}-name`}
-                      name="fullName"
+                      {...fieldProps("fullName")}
                       autoComplete="name"
                       placeholder="Nombre y apellido"
                       minLength={2}
@@ -204,98 +291,101 @@ export default function ContactForm({
                       required
                     />
                   </span>
-                </label>
-                <label htmlFor={`${id}-email`}>
-                  <span className={styles.fieldLabel}>Correo electrónico *</span>
+                  {fieldError("fullName")}
+                </div>
+                <div className={styles.field}>
+                  <label className={styles.fieldLabel} htmlFor={`${id}-email`}>Correo electrónico *</label>
                   <span className={styles.control}>
                     <ContactIcon name="mail" />
                     <input
-                      id={`${id}-email`}
+                      {...fieldProps("email")}
                       type="email"
-                      name="email"
                       autoComplete="email"
                       placeholder="nombre@empresa.cl"
                       maxLength={180}
                       required
                     />
                   </span>
-                </label>
-                <label htmlFor={`${id}-company`}>
-                  <span className={styles.fieldLabel}>
-                    Empresa <small>Opcional</small>
-                  </span>
-                  <span className={styles.control}>
-                    <ContactIcon name="building" />
-                    <input
-                      id={`${id}-company`}
-                      name="company"
-                      autoComplete="organization"
-                      placeholder="Tu empresa"
-                      maxLength={120}
-                    />
-                  </span>
-                </label>
-                <label htmlFor={`${id}-phone`}>
-                  <span className={styles.fieldLabel}>
-                    Teléfono <small>Opcional</small>
-                  </span>
-                  <span className={styles.control}>
-                    <ContactIcon name="phone" />
-                    <input
-                      id={`${id}-phone`}
-                      type="tel"
-                      name="phone"
-                      autoComplete="tel"
-                      placeholder="+56 9 1234 5678"
-                      maxLength={40}
-                    />
-                  </span>
-                </label>
-                <label htmlFor={`${id}-message`} className={styles.full}>
-                  <span className={styles.fieldLabel}>
-                    <span id={`${id}-message-label`}>
-                      {securityReview ? "¿Qué necesitas revisar?" : "¿Qué te gustaría hacer?"} *
-                    </span>
-                    <small id={`${id}-message-hint`}>Mín. 10 caracteres</small>
-                  </span>
+                  {fieldError("email")}
+                </div>
+                <div className={`${styles.field} ${styles.full}`}>
+                  <label htmlFor={`${id}-message`} className={styles.fieldLabel}>
+                    {content.question} *
+                  </label>
                   <span className={styles.control}>
                     <ContactIcon name="message" />
                     <textarea
-                      id={`${id}-message`}
-                      aria-labelledby={`${id}-message-label`}
-                      aria-describedby={`${id}-message-hint`}
-                      name="message"
+                      {...fieldProps("message")}
                       defaultValue={initialMessage}
-                      placeholder={securityReview
-                        ? "Por ejemplo: creamos un portal con IA y queremos verificar que cada cliente vea solo sus documentos."
-                        : "Por ejemplo: queremos que nuestros clientes puedan cotizar desde el sitio web."}
-                      rows={4}
+                      placeholder={content.example}
+                      rows={initialMessage ? 6 : 4}
                       minLength={10}
                       maxLength={2000}
                       required
+                      aria-describedby={errors.message ? `${id}-message-error` : `${id}-message-hint`}
                     />
                   </span>
-                </label>
+                  {fieldError("message") || (
+                    <small id={`${id}-message-hint`} className={styles.hint}>
+                      {initialMessage ? "Puedes editar este mensaje antes de enviarlo." : "Mínimo 10 caracteres."}
+                    </small>
+                  )}
+                </div>
               </div>
+              <details data-scroll-reveal data-scroll-delay="60" className={styles.optional}>
+                <summary>Empresa y teléfono <small>Opcional</small></summary>
+                <div className={styles.fields}>
+                  <div className={styles.field}>
+                    <label htmlFor={`${id}-company`} className={styles.fieldLabel}>Empresa</label>
+                    <span className={styles.control}>
+                      <ContactIcon name="building" />
+                      <input
+                        id={`${id}-company`}
+                        name="company"
+                        autoComplete="organization"
+                        placeholder="Tu empresa"
+                        maxLength={120}
+                      />
+                    </span>
+                  </div>
+                  <div className={styles.field}>
+                    <label htmlFor={`${id}-phone`} className={styles.fieldLabel}>Teléfono</label>
+                    <span className={styles.control}>
+                      <ContactIcon name="phone" />
+                      <input
+                        {...fieldProps("phone")}
+                        type="tel"
+                        autoComplete="tel"
+                        placeholder="+56 9 1234 5678"
+                        maxLength={40}
+                      />
+                    </span>
+                    {fieldError("phone")}
+                  </div>
+                </div>
+              </details>
               <label className={styles.honeypot} aria-hidden="true">
                 Sitio web
                 <input name="website" tabIndex={-1} autoComplete="off" />
               </label>
-              <label data-scroll-reveal data-scroll-delay="80" className={styles.consent}>
-                <input type="checkbox" name="privacyAccepted" required />
-                <span>
-                  He leído la{" "}
-                  <Link
-                    href="/politicasprivacidad"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Política de Privacidad
-                  </Link>{" "}
-                  y autorizo el uso de mis datos para responder esta consulta y
-                  enviarme su confirmación.
-                </span>
-              </label>
+              <div data-scroll-reveal data-scroll-delay="80" className={styles.consent}>
+                <label>
+                  <input {...fieldProps("privacyAccepted")} type="checkbox" required />
+                  <span>
+                    He leído la{" "}
+                    <Link
+                      href="/politicasprivacidad"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Política de Privacidad
+                    </Link>{" "}
+                    y autorizo el uso de mis datos para responder esta consulta y
+                    enviarme su confirmación.
+                  </span>
+                </label>
+                {fieldError("privacyAccepted")}
+              </div>
               {result.status === "error" && (
                 <p role="alert" className={styles.error}>
                   <ContactIcon name="alert" />
@@ -310,13 +400,9 @@ export default function ContactForm({
                   />
                   {result.status === "sending"
                     ? "Enviando consulta…"
-                    : "Enviar consulta"}
+                    : quote ? "Solicitar propuesta" : "Enviar consulta"}
                 </button>
-                <span>
-                  Tu consulta llega al área comercial.
-                  <br />
-                  Te enviamos una confirmación al correo.
-                </span>
+                <span>Recibirás una confirmación por correo.</span>
               </div>
             </form>
           )}

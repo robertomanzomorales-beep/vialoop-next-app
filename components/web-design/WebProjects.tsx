@@ -1,26 +1,31 @@
 import Image from "next/image";
 import { ArrowRightIcon } from "lucide-react";
+import SiteLink from "../NavigationMotion";
 import LandingReveal from "./LandingReveal";
 import RecentProjectsCarousel from "./RecentProjectsCarousel";
-import { webProjects, type WebProject } from "@/lib/web-design-projects";
+import { sectors, webProjects, type WebProject } from "@/lib/web-design-projects";
 import styles from "./WebDesign.module.css";
 
-function BrowserPreview({ project }: { project: WebProject }) {
+function BrowserPreview({ project, domain }: { project: WebProject; domain: string }) {
   return <div className={styles.browser}>
-    <div className={styles.browserBar} aria-hidden="true"><span className={styles.browserDots}><i /><i /><i /></span><span>{new URL(project.href).hostname.replace(/^www\./, "")}</span></div>
+    <div className={styles.browserBar} aria-hidden="true"><span className={styles.browserDots}><i /><i /><i /></span><span>{domain}</span></div>
     <div className={styles.previewImage}><Image src={project.image} alt={`Vista del sitio web de ${project.name}`} width={1280} height={773} sizes="(max-width: 700px) 95vw, (max-width: 1100px) 48vw, 380px" loading="lazy" /></div>
   </div>;
 }
 
 function Project({ project }: { project: WebProject }) {
+  const domain = new URL(project.href).hostname.replace(/^www\./, "");
   return <article className={styles.project}>
     <a href={project.href} target="_blank" rel="noopener noreferrer" className={styles.projectVisual} aria-label={`Visitar el sitio web de ${project.name} (abre en otra pestaña)`}>
-      <BrowserPreview project={project} />
+      <BrowserPreview project={project} domain={domain} />
       <div className={styles.projectInfo}>
-        <div><h3>{project.name}</h3><p className={styles.projectType}>{project.type}</p></div>
+        <h3>{project.name}</h3>
+        <p className={styles.projectType}>{project.type}</p>
         <span className={styles.visit}>Visitar sitio <ArrowRightIcon size={15} aria-hidden="true" /></span>
       </div>
     </a>
+    <SiteLink className={styles.quoteProject} prefetch={false} href={`/contacto?servicio=web&referencia=${domain}#cotizar`}
+      aria-label={`Cotizar un sitio similar al de ${project.name}`}>Cotizar uno similar</SiteLink>
   </article>;
 }
 
@@ -29,10 +34,10 @@ export default function WebProjects() {
     <div id="portafolio-completo" className={styles.container}>
       <LandingReveal className={styles.sectionHeading}>
         <div><p className={styles.eyebrow}>PORTAFOLIO WEB</p><h2 id="web-projects-title">Sitios web <em>realizados.</em></h2></div>
-        <p>Conoce los sitios que diseñamos para empresas de minería, industria, comercio y servicios.</p>
+        <p>Explora los proyectos por rubro. Si alguno se parece a lo que necesitas, úsalo como referencia para cotizar.</p>
       </LandingReveal>
       <LandingReveal delay={100}>
-        <RecentProjectsCarousel names={webProjects.map(project => project.name)}>
+        <RecentProjectsCarousel sectors={sectors} projects={webProjects.map(({ name, sector }) => ({ name, sector }))}>
           {webProjects.map(project => <Project key={project.href} project={project} />)}
         </RecentProjectsCarousel>
       </LandingReveal>

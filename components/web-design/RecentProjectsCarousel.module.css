@@ -46,6 +46,43 @@
   border-bottom: 1px solid #101e3829;
   background: var(--vl-paper);
 }
+.filters { display: flex; gap: clamp(16px, 2vw, 32px); }
+.filters button, .filterSelect {
+  position: relative;
+  min-height: 44px;
+  color: var(--vl-copy);
+  font-size: 14px;
+  font-weight: 510;
+  letter-spacing: -.01em;
+}
+.filters button[aria-pressed=true], .filters button:hover { color: var(--vl-blue); }
+.filters button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -13px;
+  height: 2px;
+  background: var(--vl-blue);
+  transform: scaleX(0);
+}
+.filters button[aria-pressed=true]::after { transform: scaleX(1); }
+.filterSelect { display: none; }
+.filterSelect select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+.filterSelect:focus-within, .filters button:focus-visible { outline: 2px solid var(--vl-blue); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .filters button::after { transition: transform .34s var(--entrance-ease); }
+  .filters button { transition: color .2s ease; }
+}
+@media (max-width: 990px) {
+  .filters { display: none; }
+  .filterSelect { display: inline-flex; align-items: center; gap: 8px; color: var(--vl-ink); }
+  .filterSelect svg { flex: none; color: var(--vl-blue); }
+}
+@media (max-width: 540px) {
+  .backLabel { display: none; }
+  .toolbar.pinned .mode { padding-inline: 3px; border-color: transparent; background: transparent; color: var(--vl-blue); }
+  .pinned .mode > span::first-letter { text-transform: uppercase; }
+  .filterSelect { font-size: 13px; }
+}
 .return {
   display: flex;
   width: fit-content;
@@ -76,7 +113,7 @@
 @media (min-width: 701px) and (max-width: 1100px) {
   .grid .slide:nth-child(even) { --entrance-delay: 60ms; }
 }
-.track, .grid { position: relative; gap: 42px 24px; margin: 0; padding: 6px; list-style: none; }
+.track, .grid { position: relative; gap: 30px 24px; margin: 0; padding: 6px; list-style: none; }
 .track {
   display: flex;
   margin-inline: -6px;
@@ -94,7 +131,7 @@
 .slide { flex: 0 0 calc((100% - 48px)/3); min-width: 0; scroll-snap-align: start; }
 .slide article { height: 100%; }
 .slide img { user-select: none; -webkit-user-drag: none; }
-.progress { height: 2px; margin-top: 24px; background: #101e3826; overflow: hidden; }
+.progress { height: 2px; margin-top: 14px; background: #101e3826; overflow: hidden; }
 .progress span { display: block; height: 100%; background: var(--vl-copper); transition: width .3s ease; }
 .carousel :is(.buttons button, .mode, .return, .track):focus-visible { outline: 2px solid var(--vl-blue); outline-offset: 4px; }
 @media (max-width: 1100px) {
@@ -102,7 +139,7 @@
   .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 @media (max-width: 700px) {
-  .grid { grid-template-columns: 1fr; row-gap: 32px; }
+  .grid { grid-template-columns: 1fr; row-gap: 22px; }
   .slide { flex-basis: 91%; }
   .track { gap: 16px; }
   /* Leave a slice of the adjacent screen, without a truncated caption. */

@@ -367,14 +367,24 @@ export default function MainMenu() {
         <nav ref={navRef} aria-label="Navegación principal" className={styles.desktopNav}>
           {mainLinks.map(desktopLink)}
           <div ref={portfolioRef} className={styles.portfolio}
+            onKeyDown={event => {
+              const { key } = event;
+              const fromTrigger = event.target === portfolioButton.current;
+              if (key !== "ArrowDown" && key !== "ArrowUp" &&
+                  (fromTrigger || (key !== "Home" && key !== "End"))) return;
+              if (event.metaKey || event.altKey || event.ctrlKey) return;
+              const links = Array.from(event.currentTarget.querySelectorAll("a"));
+              if (!links.length) return;
+              event.preventDefault();
+              const index = links.indexOf(event.target as HTMLAnchorElement);
+              const next = key === "Home" ? 0 : key === "End" ? links.length - 1
+                : key === "ArrowDown" ? (index + 1) % links.length
+                : index <= 0 ? links.length - 1 : index - 1;
+              if (fromTrigger) setPortfolioOpen(true);
+              requestAnimationFrame(() => links[next]?.focus());
+            }}
             onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPortfolioOpen(false); }}>
             <button ref={portfolioButton} type="button" aria-expanded={portfolioOpen} aria-controls="portfolio-nav"
-              onKeyDown={event => {
-                if (event.key !== "ArrowDown") return;
-                event.preventDefault();
-                setPortfolioOpen(true);
-                requestAnimationFrame(() => portfolioRef.current?.querySelector("a")?.focus());
-              }}
               className={styles.navLink} data-active={workActive || undefined} onClick={() => setPortfolioOpen(open => !open)}>
               Portafolio <ChevronDown size={14} aria-hidden="true" />
             </button>

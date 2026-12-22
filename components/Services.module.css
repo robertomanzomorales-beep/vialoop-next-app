@@ -13,27 +13,34 @@
   min-width:0;
   flex-direction:column;
   overflow:hidden;
-  background:#e1e9f5;
-  border-radius:6px;
+  --wash:#d3e1f7;
+  background-color:#e7eef9;
+  background-image:radial-gradient(ellipse 82% 66% at 50% 84%,var(--wash),transparent),
+                   linear-gradient(145deg,#ffffff52,transparent 62%);
+  border-radius:10px;
+  box-shadow:inset 0 0 0 1px #101e380a;
   transition:background-color 320ms ease;
 }
-.card:nth-child(2) { background:#eae5dc; }
+.card:nth-child(2) { --wash:#e5d7c5; background-color:#eeeae3; }
 .card:nth-child(2) .serviceIcon { color:var(--vl-copper); }
 .card:focus-within { outline:2px solid var(--vl-blue); outline-offset:3px; }
 @media (hover:hover) and (pointer:fine) {
-  .card:hover { background:#d9e5f6; }
-  .card:nth-child(2):hover { background:#e7dfd1; }
+  .card:hover { background-color:#dde9fa; }
+  .card:nth-child(2):hover { background-color:#eae3d8; }
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .card figure { transition: transform .48s cubic-bezier(.22,.68,.25,1); }
-  .card:is(:hover,:focus-within) figure { transform:translateY(-4px); }
+  .card [data-piece="computer"], .card [data-piece="handset"] {
+    transition: translate .64s cubic-bezier(.2,.72,.18,1);
+  }
+  .card:is(:hover,:focus-within) [data-piece="computer"] { translate:0 -4px; }
+  .card:is(:hover,:focus-within) [data-piece="handset"] { translate:3px -9px; }
 }
 .cardBody { display:flex; flex:1; flex-direction:column; align-items:flex-start; padding:32px 32px 14px; }
 .cardTop { display:flex; align-items:center; gap:12px; }
 .serviceIcon { display:inline-flex; flex-shrink:0; width:19px; height:19px; color:var(--vl-blue); }
 .serviceIcon svg { display:block; width:100%; height:100%; }
 .card h3 { margin:0; color:var(--vl-ink); font-size:24px; font-weight:570; line-height:1.35; letter-spacing:-.025em; }
-.cardText { max-width:50ch; margin:14px 0 9px; color:var(--vl-copy); font-size:15px; line-height:1.75; }
+.cardText { text-wrap:pretty; max-width:50ch; margin:14px 0 9px; color:var(--vl-copy); font-size:15px; line-height:1.75; }
 .serviceLink { position:relative; display:inline-flex; align-items:center; align-self:flex-start; gap:10px; min-height:44px; margin-top:auto; color:var(--vl-blue); font-size:14px; font-weight:500; line-height:1.5; text-decoration:none; transition:color 250ms ease; }
 .card .serviceLink { position:static; color:var(--vl-blue); font-weight:570; }
 
@@ -44,7 +51,7 @@
   .serviceLink:is(:focus-visible,:hover) svg, .security a:is(:focus-visible,:hover) svg { transform:translateX(4px); }
 }
 .serviceLink:focus-visible { outline:2px solid var(--vl-blue); outline-offset:4px; border-radius:2px; }
-.security { display:grid; grid-template-columns:19px 1fr auto; gap:14px; align-items:center; margin-top:20px; padding:30px 32px; color:white; border-radius:6px; background:#102852; }
+.security { display:grid; grid-template-columns:19px 1fr auto; gap:14px; align-items:center; margin-top:20px; padding:30px 32px; color:white; border-radius:10px; background:linear-gradient(112deg,#0b1d39,#153563); }
 .security > svg { align-self:start; margin-top:5px; width:19px; height:19px; color:var(--vl-sun); }
 .security h3 { margin:0; font-size:20px; line-height:1.4; font-weight:500; letter-spacing:-.025em; }
 .security em { color:#c2ddff; font-weight:500; font-style:normal; }

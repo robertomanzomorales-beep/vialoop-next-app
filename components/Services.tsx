@@ -18,7 +18,7 @@ import styles from "./Services.module.css";
 const services = [
   {
     title: "Diseño web",
-    text: "Presenta tus servicios y recibe solicitudes de cotización desde tu web. Incluye hosting y dominio.",
+    text: "Muestra tus servicios, publica tu catálogo o vende en línea. Incluimos hosting y dominio.",
     href: "/diseno-web",
     link: "Ver sitios web",
     Icon: PanelsTopLeftIcon,
@@ -32,7 +32,7 @@ const services = [
   },
   {
     title: "Software a medida",
-    text: "Gestiona cotizaciones, reservas y órdenes de trabajo desde un solo sistema, con permisos para cada rol.",
+    text: "Reúne cotizaciones, reservas y órdenes de trabajo. Cada persona ve lo que necesita para avanzar.",
     href: "/software-a-medida",
     link: "Ver soluciones de software",
     Icon: LayersIcon,
@@ -53,7 +53,7 @@ const services = [
   },
   {
     title: "Material comercial",
-    text: "Presenta tus servicios, equipos y experiencia en un brochure que puedas enviar a tus próximos clientes.",
+    text: "Envía una presentación de tu empresa con fotos de tus equipos, servicios y trabajos realizados.",
     href: "/contacto?servicio=material",
     link: "Preparar mi material",
     Icon: PresentationIcon,
@@ -72,7 +72,7 @@ export default function Services() {
             <p className={styles.eyebrow}><span aria-hidden="true" />Cómo te ayudamos</p>
             <h2 id="servicios-title" className={styles.heading}><span><span>Una web para vender.</span></span>{" "}<em><span>Software para operar.</span></em></h2>
           </div>
-          <p data-scroll-reveal data-scroll-delay="90" className={styles.introText}>Tus clientes pueden pedir una cotización en la web. Tu equipo puede convertirla en una orden de trabajo sin volver a escribir los datos.</p>
+          <p data-scroll-reveal data-scroll-delay="90" className={styles.introText}>Un cliente cotiza en tu web. Tu equipo revisa la solicitud y la convierte en una orden de trabajo sin volver a escribir los datos.</p>
         </header>
 
         <div className={styles.cardsGrid}>
@@ -103,7 +103,7 @@ export default function Services() {
           <LockKeyholeIcon size={20} aria-hidden="true" />
           <div>
             <h3 id="home-security-title">¿Creaste tu software con IA? <em>Revisemos su seguridad.</em></h3>
-            <p>Revisamos permisos, datos y registros de actividad para detectar riesgos y preparar tu sistema para una auditoría.</p>
+            <p>Comprobamos quién puede ver o modificar los datos y qué queda registrado para una auditoría.</p>
           </div>
           <Link href="/software-a-medida#seguridad">Ver qué revisamos <ArrowRightIcon size={16} aria-hidden="true" /></Link>
         </article>

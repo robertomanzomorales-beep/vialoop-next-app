@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { ArrowLeftIcon, ArrowRightIcon, GalleryHorizontalIcon, LayoutGridIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, ChevronDownIcon, GalleryHorizontalIcon, LayoutGridIcon } from "lucide-react";
+import type { Sector } from "@/lib/web-design-projects";
 import SiteLink from "../NavigationMotion";
 import useScrollReveal from "../useScrollReveal";
 import styles from "./RecentProjectsCarousel.module.css";
@@ -11,20 +12,48 @@ type Drag = { pointer: number; x: number; scroll: number; moved: boolean };
 
 function subscribeToView(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
-  return () => window.removeEventListener("hashchange", onChange);
+  window.addEventListener("popstate", onChange);
+  window.addEventListener("portfoliochange", onChange);
+  return () => {
+    window.removeEventListener("hashchange", onChange);
+    window.removeEventListener("popstate", onChange);
+    window.removeEventListener("portfoliochange", onChange);
+  };
 }
 
-const allSites = () => window.location.hash === "#portafolio-completo";
-const initialView = () => false;
+// Keep the selected sector with this history entry when returning from a quote.
+const view = (): string | null => window.location.hash === "#portafolio-completo"
+  ? window.history.state?.vialoopSector ?? "" : null;
+const initialView = () => null;
 
-export default function RecentProjectsCarousel({ children, names }: { children: ReactNode[]; names: string[] }) {
+type Props = {
+  children: ReactNode[];
+  projects: { name: string; sector: Sector }[];
+  sectors: Record<Sector, string>;
+};
+
+export default function RecentProjectsCarousel({ children, projects, sectors }: Props) {
+  const toolbarRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
   const dragRef = useRef<Drag | null>(null);
   const suppressClick = useRef(false);
   const targetIndexRef = useRef<number | null>(null);
   const frameRef = useRef(0);
-  const expanded = useSyncExternalStore(subscribeToView, allSites, initialView);
-  useScrollReveal(trackRef, "[data-scroll-reveal]", Number(expanded));
+  const selection = useSyncExternalStore(subscribeToView, view, initialView);
+  const expanded = selection !== null;
+  const sector = selection && Object.hasOwn(sectors, selection) ? selection as Sector : "";
+  const names = projects.map(project => project.name);
+  useScrollReveal(trackRef, "[data-scroll-reveal]", selection ?? "carousel");
+
+  function filter(next: string) {
+    if (next === sector) return;
+    const toolbar = toolbarRef.current;
+    const start = toolbar?.parentElement;
+    const pinned = toolbar && start && start.getBoundingClientRect().top < toolbar.getBoundingClientRect().top - 1;
+    window.history.replaceState({ vialoopSector: next }, "", window.location.href);
+    window.dispatchEvent(new Event("portfoliochange"));
+    if (pinned) start.scrollIntoView({ behavior: "instant", block: "start" });
+  }
   const [position, setPosition] = useState<Position>({ index: 0, count: 1, end: false });
 
   const measure = useCallback(() => {
@@ -124,13 +153,31 @@ export default function RecentProjectsCarousel({ children, names }: { children: 
 
   const last = expanded ? names.length : Math.min(names.length, position.index + position.count);
   return <div className={styles.carousel} role="region" aria-roledescription={expanded ? undefined : "carrusel"} aria-label="Portafolio de diseño web">
-    <div className={expanded ? `${styles.toolbar} ${styles.pinned}` : styles.toolbar}>
+    <div ref={toolbarRef} className={expanded ? `${styles.toolbar} ${styles.pinned}` : styles.toolbar}>
+      {expanded && <>
+        <div className={styles.filters} role="group" aria-label="Filtrar sitios por rubro">
+          {[["", "Todos"], ...Object.entries(sectors)].map(([value, label]) =>
+            <button key={value} type="button" onClick={() => filter(value)}
+              aria-pressed={sector === value} aria-controls="web-projects-list">{label}</button>
+          )}
+        </div>
+        <label className={styles.filterSelect}>
+          <span>{sector ? sectors[sector] : "Todos los rubros"}</span>
+          <ChevronDownIcon size={16} aria-hidden="true" />
+          <select value={sector} aria-label="Filtrar sitios por rubro" aria-controls="web-projects-list"
+            onChange={event => filter(event.currentTarget.value)}>
+            <option value="">Todos los rubros</option>
+            {Object.entries(sectors).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </label>
+        <span className="sr-only" role="status">{sector ? `Proyectos de ${sectors[sector]}` : "Todos los rubros"}</span>
+      </>}
       <SiteLink className={styles.mode} href={expanded ? "#trabajos" : "#portafolio-completo"}
         aria-controls="web-projects-list" aria-expanded={expanded} onClick={() => {
           targetIndexRef.current = null;
           suppressClick.current = false;
         }}>
-        {expanded ? <><GalleryHorizontalIcon size={16} aria-hidden="true" /> Volver al carrusel</> : <><LayoutGridIcon size={16} aria-hidden="true" /> Ver todos los sitios web</>}
+        {expanded ? <><GalleryHorizontalIcon size={16} aria-hidden="true" /><span><span className={styles.backLabel}>Volver al </span>carrusel</span></> : <><LayoutGridIcon size={16} aria-hidden="true" /> Ver todos los sitios web</>}
       </SiteLink>
       {!expanded && (
         <div className={styles.buttons}>
@@ -143,9 +190,9 @@ export default function RecentProjectsCarousel({ children, names }: { children: 
       )}
     </div>
     <ul id="web-projects-list" data-scene="gallery" ref={trackRef} className={expanded ? styles.grid : styles.track} tabIndex={expanded ? undefined : 0} aria-label={expanded ? "Sitios web realizados" : "Sitios web realizados; usa las flechas del teclado para recorrerlos"} onKeyDown={keyboard} onWheel={() => { targetIndexRef.current = null; }} onPointerDown={expanded ? undefined : pointerDown} onPointerMove={pointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag} onDragStart={event => event.preventDefault()} onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
-      {children.map((child, index) => <li key={names[index]} className={styles.slide}
+      {children.map((child, index) => sector && projects[index].sector !== sector ? null : <li key={names[index]} className={styles.slide}
         data-current={!expanded && index === position.index ? "" : undefined}
-        data-scroll-reveal={expanded && index >= 3 ? "" : undefined}
+        data-scroll-reveal={expanded && (sector || index >= 3) ? "" : undefined}
         aria-label={names[index]}>{child}</li>)}
     </ul>
     {expanded ? <SiteLink className={styles.return} href="#trabajos">Volver al carrusel</SiteLink> : <div className={styles.progress} aria-hidden="true"><span style={{ width: `${100 * last / names.length}%` }} /></div>}

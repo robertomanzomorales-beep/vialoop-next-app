@@ -63,6 +63,25 @@ h1, h2, h3 { text-wrap: pretty; }
 :where(button:enabled, summary) { cursor: pointer; }
 :where(main) :where(p, blockquote) { text-wrap: pretty; }
 
+/* Let adjacent answers exchange space instead of moving a tapped row in one frame. */
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    main details[name]::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: block-size .34s var(--entrance-ease), opacity .2s ease,
+                  content-visibility .34s allow-discrete;
+    }
+    main details[name][open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+    main details[name]:has(:focus-visible)::details-content { transition: none; }
+  }
+}
+
 /* A finite first-paint entrance also works before hydration or without JavaScript. */
 #inicio {
   --entrance-duration: 780ms;
