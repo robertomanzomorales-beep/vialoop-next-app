@@ -78,7 +78,7 @@ export default function SystemsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [choice, setChoice] = useState<number | null>(null);
   const selected = choice ?? 0;
-  const quoteLink = "/contacto?servicio=sistema" + (choice === null ? "" : "&proceso=" + challenges[choice].id);
+  const quoteLink = "/contacto?servicio=sistema" + (choice === null ? "" : "&proceso=" + challenges[choice].id) + "#cotizar";
   useScrollReveal(sectionRef);
 
   return (

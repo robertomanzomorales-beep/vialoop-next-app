@@ -189,7 +189,7 @@ export default function SoftwarePage() {
           <p>Tu cliente entra al portal para descargar una factura. ¿Qué impide que pueda ver también las de otra empresa?</p>
           <p>Revisamos el código y el servidor. Con cuentas de prueba comprobamos qué datos puede ver o modificar cada usuario.</p>
           <p><strong>Te mostramos los riesgos, qué corregir primero y cómo verificar cada solución.</strong></p>
-          <Link href="/contacto?servicio=seguridad" className={styles.primary}>Solicitar revisión de seguridad <ArrowRightIcon aria-hidden="true" size={16} /></Link>
+          <Link href="/contacto?servicio=seguridad#cotizar" className={styles.primary}>Solicitar revisión de seguridad <ArrowRightIcon aria-hidden="true" size={16} /></Link>
           <Link href="#auditoria" className={styles.auditLink}>Preparación para auditorías</Link>
         </LandingReveal>
         <LandingReveal motion="focus" delay={90} className={styles.controls}>
@@ -214,7 +214,7 @@ export default function SoftwarePage() {
           <h2 id="audit-title">¿Puedes demostrar <em>quién aprobó cada operación?</em></h2>
           <p>Una auditoría puede pedirte el historial de una cotización, los permisos de quien la aprobó o el resultado de una prueba de recuperación.</p>
           <p>Explora el ejemplo para ver qué evidencia conviene conservar. Si ya tienes los requisitos de un auditor, te ayudamos a identificar qué falta.</p>
-          <Link href="/contacto?servicio=seguridad" className={styles.secondary}>Preparar mi sistema para una auditoría</Link>
+          <Link href="/contacto?servicio=seguridad#cotizar" className={styles.secondary}>Preparar mi sistema para una auditoría</Link>
         </LandingReveal>
         <LandingReveal motion="focus" delay={100}><SecurityExample /></LandingReveal>
       </div>

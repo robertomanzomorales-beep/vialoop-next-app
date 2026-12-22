@@ -47,14 +47,14 @@ const services = [
   {
     title: "Google y visibilidad",
     text: "Haz que te encuentren cuando busquen tus servicios en Google o en el mapa de tu ciudad.",
-    href: "/contacto?servicio=google",
+    href: "/contacto?servicio=google#cotizar",
     link: "Mejorar mi visibilidad",
     Icon: ChartNoAxesColumnIncreasingIcon,
   },
   {
     title: "Material comercial",
     text: "Envía una presentación de tu empresa con fotos de tus equipos, servicios y trabajos realizados.",
-    href: "/contacto?servicio=material",
+    href: "/contacto?servicio=material#cotizar",
     link: "Preparar mi material",
     Icon: PresentationIcon,
   },

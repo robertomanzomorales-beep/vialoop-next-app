@@ -30,11 +30,11 @@ type QuoteProps = Pick<ComponentProps<typeof Link>, "className" | "children"> & 
 };
 export function QuoteLink({ security, onFollow, ...props }: QuoteProps) {
   const path = usePathname();
-  const service = path === "/diseno-web" ? "web"
-    : path === "/hosting" ? "hosting"
-    : path === "/software-a-medida" ? (security ? "seguridad" : "sistema") : "";
-  const href = path === "/contacto" ? "#cotizar"
-    : service ? `/contacto?servicio=${service}#cotizar` : "/contacto#cotizar";
+  // Reuse the mounted form, including any draft the visitor has started.
+  const href = path === "/software-a-medida" && security ? "/contacto?servicio=seguridad#cotizar"
+    : path === "/hosting" ? "/contacto?servicio=hosting#cotizar"
+    : ["/", "/contacto", "/diseno-web", "/software-a-medida"].includes(path) ? "#cotizar"
+    : "/contacto#cotizar";
   return onFollow ? <Link {...props} href={href} onNavigate={event => onFollow(event, href)} />
     : <SiteLink {...props} href={href} />;
 }

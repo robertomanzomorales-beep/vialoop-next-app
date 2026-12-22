@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { testimonials } from "@/lib/testimonials";
 
+const initialPosition = { activeIndex: 0, visibleCards: 1 };
+
 const controlStyle = "inline-flex size-11 items-center justify-center rounded-full border border-[#8593a8] transition-colors duration-200 enabled:hover:border-[var(--vl-blue)] enabled:hover:bg-[var(--vl-blue)] enabled:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--vl-blue)] disabled:cursor-default disabled:opacity-40 motion-reduce:transition-none";
 
 function Card({ name, detail, quote }: (typeof testimonials)[number]) {
@@ -33,12 +35,13 @@ export default function Testimonials() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
 
-  const currentIndexRef = useRef(0);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [visibleCards, setVisibleCards] = useState(1);
+  const progressRef = useRef<HTMLDivElement>(null);
+  const layout = useRef({ step: 1, maximum: 0, visible: 1 });
+  const destination = useRef<number | null>(null);
+  const position = useRef(initialPosition);
+  const [{ activeIndex, visibleCards }, setPosition] = useState(initialPosition);
+  const atStart = activeIndex === 0;
+  const atEnd = activeIndex + visibleCards >= testimonials.length;
   const [playing, setPlaying] = useState(true);
   const [hovering, setHovering] = useState(false);
 
@@ -59,10 +62,9 @@ export default function Testimonials() {
     let fade: Animation | undefined;
 
     const advance = () => {
-      const first = track.firstElementChild;
-      if (!first || document.hidden || track.scrollWidth <= track.clientWidth) return;
-      const step = first.getBoundingClientRect().width + 16;
-      const atLast = track.scrollWidth - track.clientWidth - track.scrollLeft < 2;
+      const { maximum, step } = layout.current;
+      if (document.hidden || !maximum) return;
+      const atLast = maximum - track.scrollLeft < 2;
       if (preference.matches) {
         track.scrollTo({ left: atLast ? 0 : (Math.round(track.scrollLeft / step) + 1) * step, behavior: "instant" });
       } else if (atLast) {
@@ -107,46 +109,72 @@ export default function Testimonials() {
 
   useScrollReveal(sectionRef);
 
-  function syncPosition() {
-    const track = trackRef.current;
-    const first = track?.firstElementChild as HTMLElement | null;
-    if (!track || !first) return;
-    const step = first.getBoundingClientRect().width + 16;
-    const maximum = track.scrollWidth - track.clientWidth;
-    const offset = Math.max(0, Math.min(maximum, track.scrollLeft));
-    const index = Math.min(testimonials.length - 1, Math.round(offset / step));
-    currentIndexRef.current = index;
-    setActiveIndex(index);
-    setAtStart(track.scrollLeft < 2);
-    setAtEnd(maximum - track.scrollLeft < 2);
-    setVisibleCards(Math.max(1, Math.round((track.clientWidth + 16) / step)));
-    setProgress(maximum > 0 ? offset / maximum : 1);
+  function select(activeIndex: number, visibleCards: number) {
+    if (position.current.activeIndex === activeIndex && position.current.visibleCards === visibleCards) return;
+    position.current = { activeIndex, visibleCards };
+    setPosition(position.current);
   }
 
   useEffect(() => {
     const track = trackRef.current;
-    if (!track) return;
-    const observer = new ResizeObserver(() => {
-      const first = track.firstElementChild as HTMLElement | null;
-      if (first) {
-        track.scrollTo({ left: currentIndexRef.current * (first.getBoundingClientRect().width + 16), behavior: "instant" });
+    const progress = progressRef.current;
+    if (!track || !progress) return;
+    const sync = () => {
+      const { maximum, step, visible } = layout.current;
+      const offset = Math.max(0, Math.min(maximum, track.scrollLeft));
+      const fraction = maximum ? offset / maximum : 1;
+      const last = testimonials.length - visible;
+      // Follow the finger directly. Only commit a new name when the card changes.
+      progress.style.transform = `scaleX(${(visible + fraction * last) / testimonials.length})`;
+      const index = Math.min(last, Math.round(offset / step));
+      if (destination.current === index && Math.abs(offset - Math.min(maximum, index * step)) < 2) {
+        destination.current = null;
       }
-      syncPosition();
+      if (destination.current === null) select(index, visible);
+    };
+    const settle = () => {
+      destination.current = null;
+      sync();
+    };
+    const observer = new ResizeObserver(() => {
+      if (!track.clientWidth) return;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const step = (track.scrollWidth + gap) / testimonials.length;
+      const maximum = Math.max(0, track.scrollWidth - track.clientWidth);
+      const visible = Math.max(1, Math.round((track.clientWidth + gap) / step));
+      layout.current = { step, maximum, visible };
+      track.scrollTo({ left: position.current.activeIndex * step, behavior: "instant" });
+      settle();
     });
     observer.observe(track);
-    return () => observer.disconnect();
+    track.addEventListener("scroll", sync, { passive: true });
+    track.addEventListener("scrollend", settle);
+    return () => {
+      observer.disconnect();
+      track.removeEventListener("scroll", sync);
+      track.removeEventListener("scrollend", settle);
+    };
   }, []);
 
-  function moveCarousel(direction: "prev" | "next") {
+  function manualScroll() {
+    destination.current = null;
+    setPlaying(false);
+  }
+
+  function moveCarousel(direction: "prev" | "next" | "Home" | "End") {
     setPlaying(false);
     const track = trackRef.current;
-    const first = track?.firstElementChild as HTMLElement | null;
-    if (!track || !first) return;
-    const step = first.getBoundingClientRect().width + 16;
-    const current = Math.round(track.scrollLeft / step);
-    const target = Math.max(0, current + (direction === "next" ? 1 : -1));
+    if (!track) return;
+    const { maximum, step, visible } = layout.current;
+    const last = testimonials.length - visible;
+    const current = destination.current ?? position.current.activeIndex;
+    const target = direction === "Home" ? 0 : direction === "End" ? last
+      : Math.min(last, Math.max(0, current + (direction === "next" ? 1 : -1)));
+    const left = Math.min(maximum, target * step);
+    destination.current = Math.abs(left - track.scrollLeft) < 2 ? null : target;
+    select(target, visible);
     track.scrollTo({
-      left: target * step,
+      left,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   }
@@ -205,11 +233,14 @@ export default function Testimonials() {
             aria-roledescription="carrusel"
             aria-label="Reseñas de clientes. Usa las flechas o desliza para recorrerlas"
             tabIndex={0}
-            onPointerDown={() => setPlaying(false)}
-            onWheel={(event) => { if (event.deltaX) setPlaying(false); }}
-            onScroll={syncPosition}
+            onPointerDown={manualScroll}
+            onWheel={(event) => { if (event.deltaX || event.shiftKey) manualScroll(); }}
             onKeyDown={(event) => {
-              if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+              if (event.altKey || event.metaKey || event.ctrlKey) return;
+              if (event.key === "Home" || event.key === "End") {
+                event.preventDefault();
+                moveCarousel(event.key);
+              } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
                 event.preventDefault();
                 moveCarousel(event.key === "ArrowRight" ? "next" : "prev");
               }
@@ -217,7 +248,7 @@ export default function Testimonials() {
             className="grid auto-cols-[100%] grid-flow-col items-stretch gap-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-2 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:auto-cols-[calc((100%-16px)/2)] lg:auto-cols-[calc((100%-32px)/3)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--vl-blue)]"
           >
             {testimonials.map(item => (
-              <div key={item.name} role="group" aria-roledescription="diapositiva" aria-label={item.name} className="min-w-0 snap-start snap-always">
+              <div key={item.name} role="group" aria-roledescription="diapositiva" aria-label={item.name} className="min-w-0 snap-start">
                 <Card name={item.name} detail={item.detail} quote={item.quote} />
               </div>
             ))}
@@ -225,9 +256,9 @@ export default function Testimonials() {
 
           <div className="mt-6 flex items-center gap-5 text-[12px] text-[var(--vl-copy)]">
             <div className="h-[2px] flex-1 overflow-hidden bg-[#16233d20]" aria-hidden="true">
-              <div className="h-full bg-[var(--vl-copper)] transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${(visibleCards + progress * (testimonials.length - visibleCards)) / testimonials.length * 100}%` }} />
+              <div ref={progressRef} className="h-full origin-left bg-[var(--vl-copper)]" style={{ transform: `scaleX(${1 / testimonials.length})` }} />
             </div>
-            <span className="shrink-0 text-[11px] tracking-normal sm:hidden">Desliza para leer más</span>
+            <span aria-hidden="true" className="min-w-[110px] shrink-0 text-right text-[11px] tracking-normal sm:hidden">{atEnd ? "Desliza para volver" : "Desliza para leer más"}</span>
           </div>
         </div>
       </div>

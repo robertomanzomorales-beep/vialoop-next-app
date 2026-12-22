@@ -239,7 +239,7 @@ export default function ContactForm({
             </p>
           </div>
         </div>
-        <div id={embedded ? undefined : "cotizar"} className={styles.formColumn}>
+        <div id="cotizar" className={styles.formColumn}>
           {result.status === "success" ? (
             <div ref={confirmation} tabIndex={-1} className={styles.success} role="status" aria-live="polite">
               <span className={styles.successMark} aria-hidden="true">

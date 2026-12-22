@@ -1,7 +1,80 @@
-.section{padding:var(--section-space) 0;color:#eaf1fc}.container{width:min(1192px,calc(100% - 80px));margin:0 auto}.heading{margin-bottom:37px}.heading>p{font-size:11px;font-weight:500;letter-spacing:.13em;line-height:1.7;color:#9cb2d0;margin:0 0 18px}.heading h2{font-size:var(--font-section-title);text-wrap:balance;line-height:1.24;letter-spacing:-.035em;font-weight:500;margin:0}.heading h2 em{display:block;color:#a5c7fb;font-weight:430;font-style:italic;margin-top:4px}.stories{display:grid;grid-template-columns:1.25fr 1fr;gap:55px;align-items:stretch}.featured{display:flex}.featured article{display:flex;flex-direction:column;justify-content:center;padding:35px 38px;border:1px solid #9bbdea2b;border-radius:13px;background:linear-gradient(130deg,#17325655,#0b1a2f22);width:100%}.stars{display:block;color:#f0ba59;font-size:13px;letter-spacing:.12em;line-height:1;margin-bottom:26px}.featured blockquote{font-size:23px;font-weight:430;line-height:1.65;letter-spacing:-.026em;margin:0;color:#e2ecfc;max-width:540px}.stories footer{display:grid;gap:5px;margin-top:25px}.stories footer strong{font-size:14px;font-weight:500;line-height:1.5;color:#cadcf7}.stories footer span{font-size:12px;line-height:1.6;color:#9db4d5}.otherStories{display:grid;gap:25px}.otherStories article{border-top:1px solid #a2c3ed2e;padding:23px 0 0}.otherStories blockquote{font-size:15px;line-height:1.9;color:#afc2dd;font-weight:400;margin:0;max-width:450px}.otherStories footer{margin-top:19px}
-@media(max-width:1100px){.container{width:calc(100% - 56px)}.stories{gap:35px}.featured article{padding:30px}.featured blockquote{font-size:21px}}
-@media(max-width:700px){.section{padding:var(--section-space) 0}.container{width:calc(100% - 40px)}.heading{margin-bottom:30px}.heading h2{font-size:var(--font-section-title)}.heading>p{font-size:10px}.stories{grid-template-columns:1fr;gap:30px}.featured article{padding:28px 25px}.featured blockquote{font-size:20px;line-height:1.7}.otherStories{gap:26px}.otherStories blockquote{font-size:14px;line-height:1.9}.stars{font-size:12px;margin-bottom:21px}.stories footer{margin-top:23px}}
-@media(max-width:360px){.container{width:calc(100% - 32px)}.heading h2{font-size:26px}.featured article{padding:25px 22px}.featured blockquote{font-size:19px}}
+.section { padding-block:var(--section-space); color:#eaf1fc; }
+.container { width:min(1192px,calc(100% - 80px)); margin-inline:auto; }
+.heading { margin-bottom:clamp(26px,3vw,38px); }
+.heading > p {
+  display:flex; align-items:center; gap:11px;
+  margin:0 0 15px; color:var(--vl-sun); font-family:var(--vl-label);
+  font-size:11px; font-weight:500; letter-spacing:.13em; line-height:1.6; text-transform:uppercase;
+}
+.heading > p::before { content:""; width:25px; height:1px; background:currentColor; }
+.heading h2 {
+  font-size:var(--font-section-title); text-wrap:balance; line-height:1.24;
+  letter-spacing:-.035em; font-weight:510; margin:0;
+}
+.heading h2 em { display:inline-block; color:var(--vl-sky); font-style:normal; }
+.stories {
+  display:grid; grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);
+  gap:clamp(32px,4vw,56px); align-items:stretch;
+}
+.featured { display:flex; }
+.featured article {
+  display:flex; flex-direction:column; justify-content:center; width:100%;
+  padding:clamp(26px,2.75vw,38px); border:1px solid #9bbdea2b; border-radius:13px;
+  background:linear-gradient(118deg,#19375d78,#0b1a2f22);
+}
+.stars { display:block; color:#f0ba59; font-size:13px; letter-spacing:.12em; line-height:1; margin-bottom:21px; }
+.stories blockquote { margin:0; text-wrap:pretty; }
+.featured blockquote { font-size:clamp(19px,1.57vw,22px); font-weight:430; line-height:1.56; letter-spacing:-.021em; color:#e2ecfc; }
+.stories footer {
+  display:flex; flex-wrap:wrap; align-items:center; gap:14px;
+  margin-top:26px; font-size:13px; color:#a8bedc; line-height:1.5;
+}
+.stories footer div { flex:1 1 auto; }
+.stories strong { display:block; font-size:15px; color:#e4efff; font-weight:540; margin-bottom:2px; }
+.portrait { flex:none; width:48px; height:48px; border-radius:50%; overflow:hidden; background:#142d50; }
+.portrait img { width:150%; height:auto; max-width:none; }
+.stories footer a {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:44px; gap:9px; color:#b9d5ff; text-decoration:none; font-weight:510;
+}
+.video { padding-inline:16px; border:1px solid #97c3ff52; border-radius:7px; }
+.otherStories { display:grid; gap:24px; }
+.otherStories article { border-top:1px solid #a2c3ed2e; padding-top:21px; }
+.otherStories blockquote { font-size:16px; line-height:1.7; color:#c9d9ee; font-weight:400; letter-spacing:-.012em; }
+.otherStories footer { margin-top:15px; }
+.stories footer a:is(:hover,:focus-visible) { color:white; }
+.video:is(:hover,:focus-visible) { border-color:#97c3ff9c; background:#78a5f11a; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .stories footer a { transition:color .22s, background-color .22s, border-color .22s; }
+  .stories a svg { transition:transform .35s var(--entrance-ease); }
+  .otherStories a:hover svg { transform:translateX(4px); }
+  .video:hover svg { transform:scale(1.12); }
+}
+@media (max-width:1100px) {
+  .container { width:calc(100% - 56px); }
+}
+@media (max-width:920px) {
+  .stories { grid-template-columns:1fr; gap:30px; }
+  .otherStories { grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px; }
+  .otherStories article { display:flex; flex-direction:column; height:100%; }
+  .otherStories footer { margin-top:auto; padding-top:15px; }
+  .otherStories blockquote { font-size:15px; }
+}
+@media (max-width:700px) {
+  .container { width:calc(100% - 40px); }
+  .otherStories { grid-template-columns:1fr; gap:22px; }
+  .featured article { padding:24px 21px; }
+  .featured footer { margin-top:20px; }
+  .featured footer div { flex:1 1 150px; }
+  .video { width:100%; margin-top:5px; }
+  .stars { font-size:12px; margin-bottom:17px; }
+  .otherStories footer { gap:6px 10px; }
+}
+@media (max-width:360px) {
+  .container { width:calc(100% - 32px); }
+  .featured article { padding:22px 17px; }
+  .featured blockquote { font-size:18px; }
+}
 
 @media screen and (prefers-reduced-motion:no-preference) {
   .featured[data-scroll-state="entering"] {

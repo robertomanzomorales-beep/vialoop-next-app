@@ -175,9 +175,9 @@ export default function MainMenu() {
       "experiencia-clientes": "#testimonios", "sistemas-para-empresas": "#servicios",
       herramientas: "#servicios", testimonios: "#testimonios", contacto: "#contacto",
     } : pathname === "/diseno-web" ? {
-      trabajos: "#portafolio-completo",
+      trabajos: "#portafolio-completo", contacto: "#contacto",
     } : pathname === "/software-a-medida" ? {
-      seguridad: "#seguridad", auditoria: "#seguridad", soluciones: "#soluciones",
+      seguridad: "#seguridad", auditoria: "#seguridad", soluciones: "#soluciones", contacto: "#contacto",
     } : {};
     const sections = Object.keys(anchors)
       .map(id => document.getElementById(id))
@@ -268,7 +268,7 @@ export default function MainMenu() {
     return () => desktop.removeEventListener("change", onResize);
   }, [finishClose]);
 
-  const activeHref = pathname === "/" && activeSection === "#contacto"
+  const activeHref = activeSection === "#contacto" || activeSection === "#cotizar"
     ? "/contacto"
     : navigation.find(item => item.href === pathname + activeSection)?.href ?? pathname;
   const isActive = (href: string) => href === activeHref;
