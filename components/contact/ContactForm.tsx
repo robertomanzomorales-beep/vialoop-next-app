@@ -313,7 +313,6 @@ export default function ContactForm({
             >
               <div data-scroll-reveal data-scroll-delay="80" className={styles.formHeading}>
                 <FormHeading>{content.heading}</FormHeading>
-                <p>* Campos obligatorios</p>
               </div>
               {portfolio && (
                 <div className={styles.projectPicker} data-scroll-reveal data-scroll-delay="100">
@@ -346,9 +345,8 @@ export default function ContactForm({
               )}
               <div data-scroll-reveal data-scroll-delay="120" className={styles.fields}>
                 <div className={styles.field}>
-                  <label className={styles.fieldLabel} htmlFor={`${id}-fullName`}>Tu nombre *</label>
+                  <label className={styles.fieldLabel} htmlFor={`${id}-fullName`}>Tu nombre</label>
                   <span className={styles.control}>
-                    <ContactIcon name="user" />
                     <input
                       {...fieldProps("fullName")}
                       autoComplete="name"
@@ -361,9 +359,8 @@ export default function ContactForm({
                   {fieldError("fullName")}
                 </div>
                 <div className={styles.field}>
-                  <label className={styles.fieldLabel} htmlFor={`${id}-email`}>Correo electrónico *</label>
+                  <label className={styles.fieldLabel} htmlFor={`${id}-email`}>Correo electrónico</label>
                   <span className={styles.control}>
-                    <ContactIcon name="mail" />
                     <input
                       {...fieldProps("email")}
                       type="email"
@@ -376,9 +373,8 @@ export default function ContactForm({
                   {fieldError("email")}
                 </div>
                 <div className={styles.field}>
-                  <label htmlFor={`${id}-phone`} className={styles.fieldLabel}>Teléfono de contacto *</label>
+                  <label htmlFor={`${id}-phone`} className={styles.fieldLabel}>Teléfono de contacto</label>
                   <span className={styles.control}>
-                    <ContactIcon name="phone" />
                     <input
                       {...fieldProps("phone")}
                       type="tel"
@@ -398,12 +394,11 @@ export default function ContactForm({
                 <div className={styles.field}>
                   <label htmlFor={`${id}-company`} className={styles.fieldLabel}>Empresa <small>(opcional)</small></label>
                   <span className={styles.control}>
-                    <ContactIcon name="building" />
                     <input
                       id={`${id}-company`}
                       name="company"
                       autoComplete="organization"
-                      placeholder="Nombre de la empresa"
+                      placeholder="Nombre o razón social"
                       maxLength={120}
                     />
                   </span>
@@ -411,7 +406,7 @@ export default function ContactForm({
                 <div className={`${styles.field} ${styles.full}`}>
                   <div className={styles.messageLabel}>
                     <label htmlFor={`${id}-message`} className={styles.fieldLabel}>
-                      {content.question} *
+                      {content.question}
                     </label>
                     {!errors.message && (
                       <small id={`${id}-message-hint`} className={styles.hint}>
@@ -420,7 +415,6 @@ export default function ContactForm({
                     )}
                   </div>
                   <span className={styles.control}>
-                    <ContactIcon name="message" />
                     <textarea
                       {...fieldProps("message")}
                       ref={messageRef}
@@ -466,13 +460,12 @@ export default function ContactForm({
               )}
               <div className={styles.submitRow}>
                 <button type="submit" disabled={result.status === "sending"}>
-                  <ContactIcon
-                    name={result.status === "sending" ? "loader" : "send"}
-                    className={result.status === "sending" ? styles.spinner : undefined}
-                  />
                   {result.status === "sending"
                     ? "Enviando consulta…"
                     : quote ? "Solicitar propuesta" : "Enviar consulta"}
+                  {result.status === "sending"
+                    ? <ContactIcon name="loader" className={styles.spinner} />
+                    : <ContactIcon name="arrow" />}
                 </button>
                 <span>Recibirás una confirmación por correo.</span>
               </div>

@@ -1,31 +1,21 @@
 import {
-  BriefcaseBusinessIcon,
-  Building2Icon,
+  ArrowRightIcon,
   CircleAlertIcon,
   CircleCheckIcon,
   LoaderCircleIcon,
-  LockKeyholeIcon,
   MailIcon,
   MapPinIcon,
-  MessageSquareTextIcon,
   PhoneIcon,
-  SendHorizontalIcon,
-  UserRoundIcon,
 } from "lucide-react";
 
 const icons = {
-  user: UserRoundIcon,
   mail: MailIcon,
-  building: Building2Icon,
   phone: PhoneIcon,
-  message: MessageSquareTextIcon,
   pin: MapPinIcon,
   check: CircleCheckIcon,
   loader: LoaderCircleIcon,
-  send: SendHorizontalIcon,
+  arrow: ArrowRightIcon,
   alert: CircleAlertIcon,
-  briefcase: BriefcaseBusinessIcon,
-  security: LockKeyholeIcon,
 };
 
 type Props = {
