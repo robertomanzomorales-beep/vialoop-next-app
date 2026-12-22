@@ -9,79 +9,30 @@ const phrases = [
   "conectado a tu operación.",
 ];
 
-export default function HeroTypewriter() {
+export default function HeroPhrases() {
   const rootRef = useRef<HTMLElement>(null);
-  const textRef = useRef<HTMLSpanElement>(null);
 
+  // Keep a complete heading in the HTML. Only the visible hero runs the reel.
   useEffect(() => {
     const root = rootRef.current;
-    const text = textRef.current;
-    if (!root || !text || !("IntersectionObserver" in window)) return;
-
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let timer: ReturnType<typeof setTimeout> | undefined;
+    if (!root || !("IntersectionObserver" in window)) return;
     let visible = false;
-    let index = 0;
-    let length = Array.from(phrases[0]).length;
-    let deleting = true;
-
-    function stop() {
-      clearTimeout(timer);
-      root!.removeAttribute("data-typing-active");
-    }
-
-    function tick() {
-      if (!visible || document.hidden || preference.matches) return;
-      const letters = Array.from(phrases[index]);
-      length += deleting ? -1 : 1;
-      text!.textContent = letters.slice(0, length).join("");
-      let delay = deleting ? 29 : 58;
-
-      if (length === 0) {
-        index = (index + 1) % phrases.length;
-        deleting = false;
-        delay = 280;
-      } else if (length === letters.length && !deleting) {
-        deleting = true;
-        delay = 2500;
-      }
-      timer = setTimeout(tick, delay);
-    }
-
-    function sync() {
-      stop();
-      if (preference.matches) {
-        index = 0;
-        length = Array.from(phrases[0]).length;
-        deleting = true;
-        text!.textContent = phrases[0];
-        return;
-      }
-      if (visible && !document.hidden) {
-        root!.dataset.typingActive = "true";
-        timer = setTimeout(tick, length === Array.from(phrases[index]).length ? 2500 : 100);
-      }
-    }
-
+    const sync = () => root.toggleAttribute("data-playing", visible && !document.hidden);
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+      visible = entry.intersectionRatio >= .5;
       sync();
-    }, { threshold: .2 });
+    }, { threshold: .5 });
     observer.observe(root);
     document.addEventListener("visibilitychange", sync);
-    preference.addEventListener("change", sync);
     return () => {
-      stop();
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
-      preference.removeEventListener("change", sync);
     };
   }, []);
 
   return (
-    <em ref={rootRef} className={styles.typingLine} aria-hidden="true">
-      <span className={styles.typingSizer} aria-hidden="true">conectado a tu operación.<span className={styles.cursorSpace} /></span>
-      <span className={styles.typedPhrase} aria-hidden="true"><span ref={textRef} data-hero-typed>{phrases[0]}</span><span className={styles.typingCursor} /></span>
+    <em ref={rootRef} className={styles.reel} aria-hidden="true">
+      {phrases.map(phrase => <span key={phrase}>{phrase}</span>)}
     </em>
   );
 }

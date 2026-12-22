@@ -53,34 +53,39 @@
   flex:none;
   color:#f6f8fd;
   background:transparent;
-  transition:background-color .36s ease,box-shadow .36s ease,backdrop-filter .36s ease;
 }
-.header[data-scrolled="true"] {
-  background:#091429fa;
-  box-shadow:0 6px 26px #030a1917;
+.header::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #08152afc;
+  box-shadow: inset 0 -1px #c6d5ee1c, 0 8px 24px #0209141a;
+  opacity: 0;
 }
+.header[data-scrolled="true"]::before { opacity: 1; }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-  .header[data-scrolled="true"] {
-    background:rgb(6 16 35 / 85%);
-    -webkit-backdrop-filter:saturate(118%) blur(22px);
-    backdrop-filter:saturate(118%) blur(22px);
+  .header::before {
+    background: linear-gradient(180deg, #071329e6, #071329cf);
+    -webkit-backdrop-filter: saturate(125%) blur(20px);
+    backdrop-filter: saturate(125%) blur(20px);
   }
 }
-.header::after {
-  position:absolute;
-  content:"";
-  pointer-events:none;
-  height:1px;
-  bottom:0;
-  left:0;
-  right:0;
-  background:linear-gradient(90deg, transparent, #c6d5ee25 20% 80%, transparent);
-  opacity:0;
-}
-.header[data-scrolled="true"]::after { opacity:1; }
 @media (prefers-reduced-motion:no-preference) {
-  .header::after { transition:opacity .36s ease; }
+  .header::before { transition:opacity .34s var(--entrance-ease); }
+  .brand .logo { transition:transform .45s var(--entrance-ease); transform-origin:left; }
+  .header[data-scrolled="true"] .brand .logo { transform: scale(.95); }
+  @supports (animation-timeline: scroll(root)) and (animation-range: 0px 60px) {
+    .header::before {
+      transition: none;
+      animation: glass linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 60px;
+    }
+  }
 }
+@keyframes glass { from { opacity:0; } to { opacity:1; } }
 .bar,.mobileTop { display:flex; align-items:center; justify-content:space-between; }
 .bar { height:100%; gap:22px; }
 .brand { display:inline-flex; align-items:center; min-height:44px; }
@@ -112,7 +117,7 @@
   left:4px;
   right:4px;
   border-radius:2px;
-  background:#b7d4ff;
+  background:linear-gradient(90deg,#8cbdff,#d6eaff);
   pointer-events:none;
 }
 .desktopNav[data-indicator]::after {
@@ -126,7 +131,7 @@
 }
 @media(prefers-reduced-motion:no-preference) {
   .desktopNav[data-indicator]::after {
-    transition:transform .39s cubic-bezier(.21,.76,.21,1),opacity .18s ease;
+    transition:transform .45s cubic-bezier(.18,.8,.18,1),opacity .18s ease;
   }
 }
 .navLink svg { transition:transform .4s cubic-bezier(.22,.75,.2,1); }
@@ -160,13 +165,13 @@
   content:"";
   position:absolute;
   inset:100% auto auto -21px;
-  width:248px;
+  width:272px;
   height:4px;
 }
 .header:not([data-scrolled="true"]) .popover { max-height:calc(100dvh - var(--header-height) - 60px); }
 .popover {
   position:absolute;
-  width:248px;
+  width:272px;
   left:-21px;
   top:calc(100% + 3px);
   max-height:calc(100dvh - var(--header-height) - 14px);
@@ -211,8 +216,12 @@
 }
 .popover .portfolioList li:nth-child(-n+2) a {
   color:#edf2fa;
-  font-weight:510;
+  font-weight:535;
+  min-height:65px;
+  padding-block:9px;
 }
+.portfolioList small { display:block; margin-top:3px; font-size:12px; font-weight:400; color:#a7bbd7; line-height:1.45; }
+.mobileNav .portfolioList small { display:none; }
 .popover .portfolioList li:nth-child(3)::before {
   content:"";
   display:block;
@@ -267,7 +276,9 @@
   max-height:none;
   padding:0;
   border:0;
-  background:radial-gradient(ellipse 100% 70% at 100% 105%, #102544, transparent),#09162c;
+  background:
+    radial-gradient(ellipse 82% 56% at 110% 54%, #244d893d, transparent),
+    linear-gradient(#09162c 16%, #0b1c36 76%, #09172e);
   color:#eff3fa;
   overflow-x:hidden;
   overflow-y:auto;
@@ -275,7 +286,7 @@
   touch-action:pan-y pinch-zoom;
   scroll-padding-block:calc(var(--header-height) + 8px) 10px;
   transform:translate3d(100%,0,0);
-  transition:transform 630ms cubic-bezier(.29,.08,.14,1);
+  transition:transform 590ms cubic-bezier(.2,.7,.16,1);
 }
 .dialog[open] { display:flex; flex-direction:column; }
 .dialog[data-open] { transform:translate3d(0,0,0); }
@@ -287,7 +298,7 @@
 }
 .dialog[data-closing] {
   transform:translate3d(100%,0,0);
-  transition:transform 420ms cubic-bezier(.46,.02,.22,1);
+  transition:transform 390ms cubic-bezier(.46,.02,.26,1);
   pointer-events:none;
 }
 .dialog::backdrop { background:#030914; opacity:0; transition:opacity .34s; }
@@ -345,6 +356,15 @@
   color:#a8c3e8;
 }
 .mobileNav .portfolioList a { min-height:clamp(44px,5.45svh,50px); }
+@media (min-height:775px) and (orientation:portrait) {
+  .mobileNav .portfolioList small { display:block; font-size:12.5px; }
+  .mobileNav .portfolioList li:nth-child(-n+2) a {
+    min-height:clamp(58px,7.5svh,68px);
+    color:#e6efff;
+    font-weight:500;
+  }
+  .menuEyebrow { margin-bottom:6px; }
+}
 .mobileBottom { display:grid; gap:9px; padding-top:clamp(16px,3dvh,30px); margin-top:auto; }
 .mobileBottom .quote { min-height:49px; }
 .mobileBottom .contacts a { min-height:44px; }
@@ -427,7 +447,8 @@
   .dialog .portfolioList li:nth-child(3) { --item-delay:.33s; }
   .dialog .portfolioList li:nth-child(4) { --item-delay:.36s; }
   .dialog[data-open] .mobileBottom { animation:lift 480ms cubic-bezier(.2,.71,.2,1) 315ms backwards; }
-  .dialog[data-open] .close .toggleGlyph { animation:turn .56s cubic-bezier(.22,.73,.2,1) .15s backwards; }
+  .dialog[data-open] .close .toggleGlyph i { animation:cross .46s cubic-bezier(.21,.72,.18,1) .16s backwards; }
+  .dialog[data-open] .mobileNav a[aria-current]::after { transform-origin:right; animation:mark .52s var(--entrance-ease) .39s backwards; }
   .mobileLink span,.quote,.close { transition:scale .23s,opacity .23s,background-color .28s,color .28s; }
   .mobileLink span { transform-origin:left; }
   .mobileLink:active span,.close:active { scale:.97; opacity:.8; }
@@ -438,7 +459,8 @@
 
 @keyframes linkEnter { from { opacity:0; transform:translate3d(32px,0,0); } to { opacity:1; transform:none; } }
 @keyframes lift { from { opacity:0; transform:translate3d(0,18px,0); } to { opacity:1; transform:none; } }
-@keyframes turn { from { opacity:0; transform:rotate(-70deg); } to { opacity:1; transform:none; } }
+@keyframes cross { from { transform:none; } }
+@keyframes mark { from { transform:scaleX(0); } }
 
 @media(prefers-reduced-motion:reduce) {
   .dialog[data-swiping] { transform:none; }

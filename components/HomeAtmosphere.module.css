@@ -2,42 +2,33 @@
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;
-  height: var(--sky-height);
+  height: 660px;
   overflow: clip;
   pointer-events: none;
 }
-.atmosphere, body:has(.atmosphere)::before {
-  --sky-height: 660px;
-  background:
-    radial-gradient(ellipse 32% 49% at 97% 31%, #ce623629, transparent),
-    radial-gradient(ellipse 40% 62% at 0 37%, #194fac5c, transparent),
-    linear-gradient(#071329, #0a1934 54%, var(--vl-night));
-}
-/* Mirror only the backdrop under the contact strip and transparent menu.
-   The contours and the content below keep their original coordinates. */
-body:has(.atmosphere) { isolation:isolate; }
-body:has(.atmosphere)::before {
-  content:"";
-  position:absolute;
-  pointer-events:none;
-  z-index:-1;
-  inset:0 0 auto;
-  height:calc(var(--header-height) + 40px + env(safe-area-inset-top,0px));
-  background-size:100% var(--sky-height);
-  background-repeat:no-repeat;
-  transform:scaleY(-1);
+/* A single continuous sky starts behind the contact rail and the sticky header. */
+body:has(.atmosphere) {
+  --sky-height: calc(700px + var(--header-height) + env(safe-area-inset-top, 0px));
+  background-image:
+    radial-gradient(ellipse 30% 48% at 96% 41%, #d77a4333, transparent),
+    radial-gradient(ellipse 42% 56% at 0 42%, #235ebe61, transparent),
+    linear-gradient(#061226, #0a1b38 53%, var(--vl-night));
+  background-size: 100% var(--sky-height);
+  background-repeat: no-repeat;
 }
 .east, .west {
   position: absolute;
   top: 106px;
   width: min(38%,720px);
   height: 376px;
-  mask-image: linear-gradient(90deg,#000 4%,#000a 45%,transparent 82%);
+  mask-image: linear-gradient(90deg,#000 9%,#000c 43%,transparent 86%);
 }
 .west { left: 0; color: #659eff; }
 .east { right: 0; transform: scaleX(-1); color: #f29a62; }
 .west .near { color: #9acaff; }
 .east .near { color: #ffa469; }
+.trace { opacity: 0; stroke: #d9ecff; stroke-width: 1.4; stroke-linecap: round; }
+.east .trace { stroke: #ffe2ab; }
 @media (max-width:1100px) {
   .east, .west { width: 33%; top: 135px; height: 310px; }
 }
@@ -45,7 +36,7 @@ body:has(.atmosphere)::before {
   .east, .west { width: 29%; top: 140px; height: 280px; opacity:.72; }
 }
 @media (max-width:700px) {
-  .atmosphere, body:has(.atmosphere)::before { --sky-height: 550px; }
+  body:has(.atmosphere) { --sky-height: 650px; }
   .east, .west { width: 220px; height: 152px; top: -4px; }
   .east { right: -27px; }
   .west { left: -35px; }
@@ -60,6 +51,25 @@ body:has(.atmosphere)::before {
   .ridge { animation: horizon 1.52s cubic-bezier(.19,.7,.23,1) 75ms backwards; }
   .near { animation: horizon 1.7s cubic-bezier(.19,.77,.16,1) 210ms backwards; }
   .sun { animation: sunrise 1.45s cubic-bezier(.18,.66,.23,1) 290ms backwards; }
+  .trace { stroke-dasharray: .17 1; animation: glint 2.3s cubic-bezier(.3,.07,.21,1) 1.05s; }
+  .east .trace { animation-delay: 1.28s; }
+  @supports (animation-timeline: scroll(root)) and (animation-range: 0px 400px) {
+    .west, .east {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 450px;
+    }
+    .east { --drift: 30px; }
+    @media (max-width: 700px) {
+      .west, .east { --drift: 12px; animation-range: 0px 140px; }
+    }
+  }
+}
+@keyframes drift { from { translate: 0 0; } to { translate: 0 var(--drift, 52px); } }
+@keyframes glint {
+  0% { stroke-dashoffset: .18; opacity: 0; }
+  25% { opacity: .85; }
+  100% { stroke-dashoffset: -.82; opacity: 0; }
 }
 @keyframes horizon {
   from { transform: translate(-100px,58px); opacity:0; }

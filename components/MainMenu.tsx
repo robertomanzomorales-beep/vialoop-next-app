@@ -15,8 +15,8 @@ const mainLinks = [
   { href: "/software-a-medida", label: "Software" },
 ];
 const portfolioLinks = [
-  { href: "/diseno-web#portafolio-completo", label: "Sitios web" },
-  { href: "/software-a-medida#soluciones", label: "Software a medida" },
+  { href: "/diseno-web#portafolio-completo", label: "Sitios web", detail: "Busca por empresa o rubro" },
+  { href: "/software-a-medida#soluciones", label: "Software a medida", detail: "Cotizaciones, reservas y gestión" },
   { href: "/#clientes", label: "Clientes" },
   { href: "/#testimonios", label: "Testimonios" },
 ];
@@ -320,8 +320,8 @@ export default function MainMenu() {
     const selector = `.${styles.navLink}`;
     function place(preview?: Element | null) {
       if (!nav || !nav.clientWidth) return;
-      const current = preview ?? nav.querySelector(`${selector}:focus-visible`)
-        ?? nav.querySelector(`${selector}:hover`) ?? nav.querySelector(`${selector}[aria-expanded="true"]`)
+      const current = nav.querySelector(`${selector}[aria-expanded="true"]`)
+        ?? preview ?? nav.querySelector(`${selector}:focus-visible`) ?? nav.querySelector(`${selector}:hover`)
         ?? nav.querySelector(`${selector}:is([aria-current],[data-active])`);
       nav.dataset.indicator = "";
       nav.style.setProperty("--line-opacity", current ? "1" : "0");
@@ -368,7 +368,7 @@ export default function MainMenu() {
         <li key={item.href}>
           <Link href={item.href} onNavigate={event => followLink(event, item.href)}
             aria-current={isActive(item.href) ? "location" : undefined}>
-            <span>{item.label}</span>
+            <span>{item.label}{item.detail && <small aria-hidden="true">{item.detail}</small>}</span>
           </Link>
         </li>
       ))}

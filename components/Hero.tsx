@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "@/components/NavigationMotion";
+import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import useScrollReveal from "./useScrollReveal";
 import styles from "./Hero.module.css";
-import HeroTypewriter from "./HeroTypewriter";
+import HeroPhrases from "./HeroTypewriter";
 
 const services = [
-  { title: "Diseño web", text: "Una presencia a la altura de tu negocio.", icon: "web" },
-  { title: "Software a medida", text: "Tu operación, más simple y conectada.", icon: "software" },
-  { title: "Soporte y continuidad", text: "Acompañamiento para seguir avanzando.", icon: "support" },
+  { title: "Diseño web", text: "Sitios, catálogos y tiendas en línea.", icon: "web", href: "/diseno-web" },
+  { title: "Software a medida", text: "Cotizaciones, inventario y gestión.", icon: "software", href: "/software-a-medida" },
+  { title: "Soporte y continuidad", text: "Hosting, correo y asistencia técnica.", icon: "support", href: "/hosting" },
 ];
 
 function ServiceIcon({ type }: { type: string }) {
@@ -29,9 +30,9 @@ export default function Hero() {
           <p data-scroll-reveal className={styles.eyebrow}><span aria-hidden="true" />Diseño, tecnología y personas</p>
           <h1 data-scroll-reveal data-scroll-delay="60" id="hero-title" aria-label="Diseño web y software a medida de tu empresa." className={styles.title}>
             <span className={styles.line}><span>Diseño web y software</span></span>{" "}
-            <span className={styles.line}><HeroTypewriter /></span>
+            <span className={styles.line}><HeroPhrases /></span>
           </h1>
-          <p data-scroll-reveal data-scroll-delay="120" className={styles.description}>Creamos experiencias digitales que presentan tu negocio y simplifican tu operación. Con diseño cuidado y acompañamiento cercano.</p>
+          <p data-scroll-reveal data-scroll-delay="120" className={styles.description}>Diseñamos sitios para que tus clientes te encuentren y sistemas para que tu equipo trabaje mejor. Te acompañamos desde la primera idea.</p>
           <div data-scroll-reveal data-scroll-delay="180" className={styles.actions}>
             <Link href="#contacto" className={styles.primaryButton}>Hablemos de tu proyecto</Link>
             <Link href="#servicios" className={styles.secondaryButton}>Explorar soluciones</Link>
@@ -41,8 +42,10 @@ export default function Hero() {
         <ul className={styles.services} aria-label="Soluciones de Vialoop">
           {services.map((service, index) => (
             <li key={service.icon} data-scroll-reveal data-scroll-delay={160 + index * 40} className={`${styles.service}${service.icon === "support" ? ` ${styles.support}` : ""}`}>
-              <span className={styles.serviceIcon}><ServiceIcon type={service.icon} /></span>
-              <span className={styles.serviceContent}><strong>{service.title}</strong><span>{service.text}</span></span>
+              <Link href={service.href} className={styles.serviceLink}>
+                <span className={styles.serviceIcon}><ServiceIcon type={service.icon} /></span>
+                <span className={styles.serviceContent}><strong>{service.title} <ArrowRight size={14} aria-hidden="true" /></strong><span>{service.text}</span></span>
+              </Link>
             </li>
           ))}
         </ul>

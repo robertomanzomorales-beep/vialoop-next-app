@@ -22,7 +22,22 @@ function Contours({ east = false }: { east?: boolean }) {
               : `M-5 ${211+i*6} C98 ${194+i*6} 151 ${115+i*9} 240 ${200+i*3} S399 ${211+i*5} 536 ${207+i*5}`} />
         ))}
       </g>
-      {east && <circle className={styles.sun} cx="130" cy="62" r="10" fill="var(--vl-sun)" stroke="none" />}
+      <path className={styles.trace} pathLength="1"
+        d={east ? "M-5 63 C73 210 165 128 282 222 S431 263 526 223" : "M-5 211 C98 194 151 115 240 200 S399 211 536 207"} />
+      {east && <g className={styles.sun} stroke="none">
+        <defs>
+          <radialGradient id="dawn-halo">
+            <stop stopColor="#ffb573" stopOpacity=".34" />
+            <stop offset="1" stopColor="#ed8d4d" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="dawn-disc" x2="0" y2="1">
+            <stop stopColor="#ffe2af" />
+            <stop offset="1" stopColor="#ff9f62" />
+          </linearGradient>
+        </defs>
+        <circle cx="130" cy="62" r="60" fill="url(#dawn-halo)" />
+        <circle cx="130" cy="62" r="11" fill="url(#dawn-disc)" />
+      </g>}
     </svg>
   );
 }
