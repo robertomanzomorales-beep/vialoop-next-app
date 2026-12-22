@@ -21,50 +21,50 @@ export type ContactService =
 
 const copy = {
   web: {
-    title: "Conversemos de tu sitio web.",
+    title: ["Conversemos", "de tu sitio web."],
     intro: "Cuéntanos qué ofrece tu empresa y qué quieres que tus clientes puedan hacer desde tu sitio.",
     heading: "Cotiza tu sitio web",
     question: "¿Qué necesitas en tu sitio?",
     example: "Queremos mostrar nuestro catálogo y recibir solicitudes de cotización por WhatsApp.",
   },
   sistema: {
-    title: "¿Qué proceso quieres simplificar?",
+    title: ["¿Qué proceso", "quieres simplificar?"],
     intro: "Cuéntanos cómo trabaja tu equipo hoy y dónde pierde tiempo. Te ayudamos a definir qué conviene automatizar primero.",
     heading: "Cotiza tu software",
     question: "¿Cómo te gustaría trabajar?",
     example: "Hoy usamos planillas. Queremos saber qué órdenes siguen pendientes y quién está a cargo de cada una.",
   },
   seguridad: {
-    title: "Revisemos la seguridad de tu sistema.",
+    title: ["Revisemos la seguridad", "de tu sistema."],
     intro: "Cuéntanos qué hace tu sistema y qué necesitas revisar. Para empezar basta una descripción general, sin claves ni datos de clientes.",
     heading: "Revisión de seguridad",
     question: "¿Qué necesitas revisar?",
     example: "Creamos un portal con IA y queremos verificar que cada cliente vea solo sus documentos.",
   },
   hosting: {
-    title: "Hosting y correo para tu empresa.",
+    title: ["Hosting y correo", "para tu empresa."],
     intro: "Cuéntanos si ya tienes un dominio, dónde está alojado tu sitio y cuántas personas usan el correo.",
     heading: "Hosting y correos",
     question: "¿Qué servicios necesitas?",
     example: "Queremos trasladar el sitio y mantener nuestras direcciones de correo.",
   },
   google: {
-    title: "¿Qué buscas conseguir en Google?",
+    title: ["¿Qué buscas", "conseguir en Google?"],
     intro: "Cuéntanos qué servicios quieres promocionar, a qué clientes quieres llegar y en qué ciudades trabajas.",
     heading: "Presencia en Google",
     question: "¿Qué quieres promocionar?",
     example: "Queremos recibir más consultas por arriendo de maquinaria en Antofagasta.",
   },
   material: {
-    title: "¿Qué quieres mostrar de tu empresa?",
+    title: ["¿Qué quieres mostrar", "de tu empresa?"],
     intro: "Cuéntanos quién verá el material, en qué formato lo necesitas y para qué fecha.",
     heading: "Material comercial",
     question: "¿Qué pieza necesitas?",
     example: "Necesitamos una presentación de nuestros servicios para enviar a clientes.",
   },
   otro: {
-    title: "Conversemos de tu proyecto.",
-    intro: "Cuéntanos qué necesitas. Doris, del equipo comercial, te contactará para definir juntos el siguiente paso.",
+    title: ["Conversemos", "de tu proyecto."],
+    intro: "Cuéntanos qué necesitas. Doris, de nuestro equipo comercial, te ayudará a definir el siguiente paso.",
     heading: "Escríbenos",
     question: "¿Qué te gustaría hacer?",
     example: "Queremos renovar nuestro sitio y ofrecer reservas en línea.",
@@ -244,7 +244,7 @@ export default function ContactForm({
     <section
       ref={sectionRef}
       id={embedded ? "contacto" : "contacto-vialoop"}
-      className={`${styles.section} ${embedded ? styles.embedded : ""}`}
+      className={`${styles.section} ${embedded ? styles.embedded : styles.standalone}`}
       aria-labelledby={`${id}-title`}
     >
       <div className={styles.container}>
@@ -253,7 +253,9 @@ export default function ContactForm({
             {initialService === "seguridad" ? "SEGURIDAD DE SOFTWARE" : "CONTACTO · VIALOOP"}
           </p>
           <Heading data-scroll-reveal data-scroll-delay="60" id={`${id}-title`}>
-            {content.title}
+            {embedded ? content.title.join(" ") : <>
+              <span>{content.title[0]}</span>{" "}<em>{content.title[1]}</em>
+            </>}
           </Heading>
           <p data-scroll-reveal data-scroll-delay="120">
             {content.intro}

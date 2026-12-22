@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import ContactForm, { type ContactService } from "@/components/contact/ContactForm";
+import HomeAtmosphere from "@/components/HomeAtmosphere";
+import layout from "../page.module.css";
 import { webProjects } from "@/lib/web-design-projects";
 import { softwareProjects } from "@/lib/software-projects";
 
@@ -40,7 +42,8 @@ export default async function ContactPage({ searchParams }: {
   const services: ContactService[] = ["web", "sistema", "seguridad", "google", "material", "hosting", "otro"];
   const initialService = services.find(item => item === servicio);
   return (
-    <main id="main-content" tabIndex={-1} className="main-content">
+    <main id="main-content" tabIndex={-1} className={`${layout.home} main-content`}>
+      <HomeAtmosphere contact />
       <ContactForm key={selected?.id ?? brief ?? initialService} initialService={initialService}
         initialMessage={selected ? undefined : brief}
         portfolio={selected ? { initial: selected.id, options } : undefined} />

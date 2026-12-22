@@ -42,8 +42,8 @@ function Contours({ east = false }: { east?: boolean }) {
   );
 }
 
-export default function HomeAtmosphere() {
-  return <div className={styles.atmosphere} aria-hidden="true">
+export default function HomeAtmosphere({ contact = false }: { contact?: boolean }) {
+  return <div className={contact ? `${styles.atmosphere} ${styles.contact}` : styles.atmosphere} aria-hidden="true">
     <Contours />
     <Contours east />
   </div>;
