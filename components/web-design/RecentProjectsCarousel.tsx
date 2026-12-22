@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, ChevronDownIcon, GalleryHorizontalIcon, LayoutGridIcon } from "lucide-react";
-import type { Sector } from "@/lib/web-design-projects";
+import type { Sector, WebProject } from "@/lib/web-design-projects";
 import SiteLink from "../NavigationMotion";
 import useScrollReveal from "../useScrollReveal";
 import styles from "./RecentProjectsCarousel.module.css";
@@ -21,14 +21,14 @@ function subscribeToView(onChange: () => void) {
   };
 }
 
-// Keep the selected sector with this history entry when returning from a quote.
+// The filter can be shared directly and restored after visiting a quote.
 const view = (): string | null => window.location.hash === "#portafolio-completo"
-  ? window.history.state?.vialoopSector ?? "" : null;
+  ? new URLSearchParams(window.location.search).get("rubro") ?? "" : null;
 const initialView = () => null;
 
 type Props = {
   children: ReactNode[];
-  projects: { name: string; sector: Sector }[];
+  projects: Pick<WebProject, "name" | "sector" | "portfolioOnly">[];
   sectors: Record<Sector, string>;
 };
 
@@ -42,7 +42,11 @@ export default function RecentProjectsCarousel({ children, projects, sectors }: 
   const selection = useSyncExternalStore(subscribeToView, view, initialView);
   const expanded = selection !== null;
   const sector = selection && Object.hasOwn(sectors, selection) ? selection as Sector : "";
-  const names = projects.map(project => project.name);
+  const visible = projects.flatMap((project, index) => {
+    if (!expanded && project.portfolioOnly) return [];
+    if (sector && project.sector !== sector) return [];
+    return [{ name: project.name, card: children[index] }];
+  });
   useScrollReveal(trackRef, "[data-scroll-reveal]", selection ?? "carousel");
 
   function filter(next: string) {
@@ -50,7 +54,10 @@ export default function RecentProjectsCarousel({ children, projects, sectors }: 
     const toolbar = toolbarRef.current;
     const start = toolbar?.parentElement;
     const pinned = toolbar && start && start.getBoundingClientRect().top < toolbar.getBoundingClientRect().top - 1;
-    window.history.replaceState({ vialoopSector: next }, "", window.location.href);
+    const url = new URL(window.location.href);
+    if (next) url.searchParams.set("rubro", next);
+    else url.searchParams.delete("rubro");
+    window.history.replaceState(null, "", url);
     window.dispatchEvent(new Event("portfoliochange"));
     if (pinned) start.scrollIntoView({ behavior: "instant", block: "start" });
   }
@@ -65,12 +72,12 @@ export default function RecentProjectsCarousel({ children, projects, sectors }: 
     const target = targetIndexRef.current === null ? null : slides[targetIndexRef.current];
     if (target && Math.abs(track.scrollLeft - Math.min(max, target.offsetLeft - slides[0].offsetLeft)) < 2) targetIndexRef.current = null;
     const next = {
-      index: Math.min(names.length - 1, Math.max(0, Math.round(track.scrollLeft / Math.max(1, step)))),
+      index: Math.min(visible.length - 1, Math.max(0, Math.round(track.scrollLeft / Math.max(1, step)))),
       end: track.scrollLeft >= max - 2,
       count: Math.max(1, Math.round(track.clientWidth / Math.max(1, step))),
     };
     setPosition(previous => previous.index === next.index && previous.end === next.end && previous.count === next.count ? previous : next);
-  }, [names.length, expanded]);
+  }, [visible.length, expanded]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -147,11 +154,11 @@ export default function RecentProjectsCarousel({ children, projects, sectors }: 
     if (expanded || event.target !== event.currentTarget) return;
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
-    if (event.key === "Home" || event.key === "End") goTo(event.key === "Home" ? 0 : names.length - 1);
+    if (event.key === "Home" || event.key === "End") goTo(event.key === "Home" ? 0 : visible.length - 1);
     else move(event.key === "ArrowRight" ? 1 : -1);
   }
 
-  const last = expanded ? names.length : Math.min(names.length, position.index + position.count);
+  const last = expanded ? visible.length : Math.min(visible.length, position.index + position.count);
   return <div className={styles.carousel} role="region" aria-roledescription={expanded ? undefined : "carrusel"} aria-label="Portafolio de diseño web">
     <div ref={toolbarRef} className={expanded ? `${styles.toolbar} ${styles.pinned}` : styles.toolbar}>
       {expanded && <>
@@ -182,7 +189,7 @@ export default function RecentProjectsCarousel({ children, projects, sectors }: 
       {!expanded && (
         <div className={styles.buttons}>
           <span className="sr-only" aria-live="polite" aria-atomic="true">
-            {names.slice(position.index, last).join(", ")}
+            {visible.slice(position.index, last).map(project => project.name).join(", ")}
           </span>
           <button type="button" aria-label="Ver proyectos anteriores" aria-controls="web-projects-list" disabled={position.index === 0} onClick={() => move(-1)}><ArrowLeftIcon size={16} aria-hidden="true" /></button>
           <button type="button" aria-label="Ver proyectos siguientes" aria-controls="web-projects-list" disabled={position.end} onClick={() => move(1)}><ArrowRightIcon size={16} aria-hidden="true" /></button>
@@ -190,11 +197,19 @@ export default function RecentProjectsCarousel({ children, projects, sectors }: 
       )}
     </div>
     <ul id="web-projects-list" data-scene="gallery" ref={trackRef} className={expanded ? styles.grid : styles.track} tabIndex={expanded ? undefined : 0} aria-label={expanded ? "Sitios web realizados" : "Sitios web realizados; usa las flechas del teclado para recorrerlos"} onKeyDown={keyboard} onWheel={() => { targetIndexRef.current = null; }} onPointerDown={expanded ? undefined : pointerDown} onPointerMove={pointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag} onDragStart={event => event.preventDefault()} onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
-      {children.map((child, index) => sector && projects[index].sector !== sector ? null : <li key={names[index]} className={styles.slide}
+      {visible.map(({ name, card }, index) => <li key={name} className={styles.slide}
         data-current={!expanded && index === position.index ? "" : undefined}
         data-scroll-reveal={expanded && (sector || index >= 3) ? "" : undefined}
-        aria-label={names[index]}>{child}</li>)}
+        aria-label={name}>{card}</li>)}
     </ul>
-    {expanded ? <SiteLink className={styles.return} href="#trabajos">Volver al carrusel</SiteLink> : <div className={styles.progress} aria-hidden="true"><span style={{ width: `${100 * last / names.length}%` }} /></div>}
+    {expanded ? (
+      sector ? <button type="button" className={styles.return} onClick={() => {
+        filter("");
+        const toolbar = toolbarRef.current;
+        const first = toolbar?.querySelector("button");
+        const control = first?.offsetWidth ? first : toolbar?.querySelector("select");
+        control?.focus({ preventScroll: true });
+      }}>Ver todos los rubros</button> : <SiteLink className={styles.return} href="#trabajos">Volver al carrusel</SiteLink>
+    ) : <div className={styles.progress} aria-hidden="true"><span style={{ width: `${100 * last / visible.length}%` }} /></div>}
   </div>;
 }

@@ -4,10 +4,11 @@ export const sectors = {
   comercio: "Comercio",
   turismo: "Turismo y hotelería",
   servicios: "Servicios",
+  educacion: "Educación",
 } as const;
 
 export type Sector = keyof typeof sectors;
-export type WebProject = { name: string; sector: Sector; type: string; description: string; href: string; image: string };
+export type WebProject = { name: string; sector: Sector; type: string; description: string; href: string; image: string; portfolioOnly?: boolean };
 
 export const recentWebProjects: WebProject[] = [
   {
@@ -141,6 +142,15 @@ export const recentWebProjects: WebProject[] = [
 ];
 
 export const moreWebProjects: WebProject[] = [
+  {
+    "name": "Rincón de los Sueños",
+    "sector": "educacion",
+    "type": "Jardín infantil en Calama",
+    "description": "Las familias pueden conocer el jardín, comparar los niveles por edad y consultar por la admisión desde el mismo sitio.",
+    "href": "https://rincondelosuenos.cl/",
+    "image": "/projects/rincon-de-los-suenos.webp",
+    "portfolioOnly": true
+  },
   {
     "name": "Gran Norte",
     "sector": "servicios",

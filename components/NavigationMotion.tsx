@@ -139,6 +139,7 @@ export function NavigationMotion({ children }: { children: ReactNode }) {
       if (samePage) {
         // Retain campaign parameters or the pre-selected service on local jumps.
         url.search = here.search;
+        if (here.pathname === "/diseno-web" && url.hash !== "#portafolio-completo") url.searchParams.delete("rubro");
         if (here.href !== url.href) {
           window.history.pushState(null, "", url);
           window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL: here.href, newURL: url.href }));
