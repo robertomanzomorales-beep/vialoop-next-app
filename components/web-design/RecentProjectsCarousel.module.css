@@ -170,5 +170,5 @@
   @media (min-width: 1101px) {
     .slide:nth-child(3) { --print-delay:220ms; }
   }
-  [data-scene-state="ready"] > .slide:nth-child(-n+3) article { opacity:0; }
+  .track[data-scene-state="ready"] > .slide:nth-child(-n+3) article { opacity:0; }
 }

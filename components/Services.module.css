@@ -126,21 +126,33 @@
   100% { clip-path:inset(0 round 7px); }
 }
 @media (max-width:700px) and (prefers-reduced-motion:no-preference) {
-  .introText[data-scroll-state="entering"], .complementary[data-scroll-state="entering"],
-  .complementary + .complementary[data-scroll-state="entering"] {
+  .introText[data-scroll-state="entering"] {
     --entrance-x: 0px;
-    --entrance-y: 16px;
-    --entrance-duration: .62s;
+    --entrance-y: 20px;
+    --entrance-duration: .68s;
   }
-  .card[data-scroll-state="entering"] { --entrance-delay: 0ms; }
-  .card[data-scroll-state="entering"]::after,
-  .card:nth-child(2)[data-scroll-state="entering"]::after {
-    transform-origin: bottom;
-    animation-name: unroll;
-    animation-duration: .68s;
+  /* Keep the copy on a complete surface, even when a swipe brings the
+     device, heading and card into view together. */
+  .card[data-scroll-state="entering"], .security[data-scroll-state="entering"] {
+    --entrance-delay: 0ms;
+    transform-origin: 50% 0;
+    animation: surfaceIn .76s cubic-bezier(.2,.72,.18,1) backwards;
   }
-  .card[data-scroll-state="entering"] .cardBody > * { animation-duration: .6s; }
-  .pitch[data-scroll-state="entering"] .heading > * > span { animation-duration: .78s; }
-  .pitch[data-scroll-state="entering"] .heading > em > span { animation-delay: .12s; }
+  .card[data-scroll-state="entering"]::after { content:none; }
+  .card[data-scroll-state="entering"] .cardBody > * { animation-duration: .62s; animation-delay: 0ms; }
+  .card[data-scroll-state="entering"] .cardBody .cardText { animation-delay: 55ms; }
+  .card[data-scroll-state="entering"] .cardBody .serviceLink { animation-delay: 105ms; }
+  .security[data-scroll-state="entering"] a { animation:setCopy .56s var(--entrance-ease) 115ms backwards; }
+  .complementary[data-scroll-state="entering"], .complementary + .complementary[data-scroll-state="entering"] {
+    --entrance-x: -18px;
+    --entrance-y: 0px;
+    --entrance-duration: .64s;
+  }
+  .pitch[data-scroll-state="entering"] .heading > * > span { animation-duration: .86s; }
+  .pitch[data-scroll-state="entering"] .heading > em > span { animation-delay: .105s; }
 }
-@keyframes unroll { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+@keyframes surfaceIn {
+  from { opacity:0; transform:translate3d(0,32px,0) scale(.962); }
+  36% { opacity:1; }
+  to { opacity:1; transform:none; }
+}

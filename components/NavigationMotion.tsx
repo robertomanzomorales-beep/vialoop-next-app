@@ -78,10 +78,13 @@ export function NavigationMotion({ children }: { children: ReactNode }) {
   const release = useRef<ReturnType<typeof setTimeout> | null>(null);
   const clear = useCallback(() => {
     if (rescue.current) clearTimeout(rescue.current);
+    const menuOpen = current.current?.menu?.open;
     current.current = null;
     const layer = curtain.current;
     if (layer?.hasAttribute("data-cover")) {
-      const cover = layer.dataset.cover;
+      // A fast reveal only works behind the moving menu. When the network
+      // outlasts the panel, use the same dissolve as a regular page change.
+      const cover = layer.dataset.cover === "menu" && !menuOpen ? "page" : layer.dataset.cover;
       layer.removeAttribute("data-cover");
       layer.dataset.uncover = cover;
       if (release.current) clearTimeout(release.current);

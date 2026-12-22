@@ -167,14 +167,22 @@ h1, h2, h3 { text-wrap: pretty; }
 @media screen and (max-width: 700px) and (prefers-reduced-motion: no-preference) {
   [data-scene="devices"] {
     --device-delay: 0ms;
-    --device-from: -5%;
-    --lid-angle: -54deg;
-    --phone-lift: 46%;
-    --phone-wait: 240ms;
-    --arrive-time: .78s;
-    --open-time: .91s;
-    --phone-time: .76s;
+    --device-from: -7%;
+    --lid-angle: -59deg;
+    --phone-wait: 175ms;
+    --arrive-time: .82s;
+    --open-time: .92s;
+    --phone-time: .73s;
   }
+  [data-scene-state="play"] [data-piece="handset"] {
+    animation-name: via-pocket;
+    transform-origin: 50% 90%;
+  }
+}
+@keyframes via-pocket {
+  from { opacity:0; translate:38% 30%; scale:.91; rotate:3deg; }
+  38% { opacity:1; }
+  to { opacity:1; translate:0; scale:1; rotate:0deg; }
 }
 @keyframes via-computer {
   from { opacity: 0; translate: var(--device-from,-16%) 11%; scale: .8; }
@@ -196,8 +204,7 @@ h1, h2, h3 { text-wrap: pretty; }
   to { opacity: 1; translate: 0; scale: 1; }
 }
 
-/* Keep the incoming page at frame zero while the link transition covers it.
-   The first 160ms of the dissolve are the opaque part of the curtain. */
+/* Hold entrance animations until the incoming page is visible. */
 @media screen and (prefers-reduced-motion:no-preference) {
   body:has([data-cover],[data-uncover]) main :is([data-scroll-state="entering"], [data-scene-state="play"]),
   body:has([data-cover],[data-uncover]) main :is([data-scroll-state="entering"], [data-scene-state="play"]) * {
@@ -283,4 +290,34 @@ h1, h2, h3 { text-wrap: pretty; }
   from { opacity:0; clip-path:inset(0 -5% 100%); translate:0 .72em; }
   45% { opacity:1; }
   to { opacity:1; clip-path:inset(-20% -5%); translate:0; }
+}
+
+@media screen and (max-width:700px) and (prefers-reduced-motion:no-preference) {
+  /* Give the lead line room to land before the second thought follows. */
+  :is(
+    #web-value-title, #web-process-title, #web-projects-title, #capabilities-title,
+    #security-title, #audit-title, #web-faq-title, #faq-title
+  ) em {
+    display:inline-block;
+    [data-scroll-state="entering"] & { animation:via-phrase .56s var(--entrance-ease) 60ms backwards; }
+  }
+
+  /* Keep tap targets still while the first visible labels settle. */
+  [data-landing-reveal="right"]:has(> details[name]) {
+    --entrance-duration:.68s;
+    --entrance-x:0px;
+    --entrance-y:0px;
+    --entrance-delay:0ms;
+  }
+  [data-landing-reveal="right"][data-scroll-state="entering"] > details[name]:nth-child(-n+4) > summary {
+    animation:via-row .48s var(--entrance-ease) var(--row-delay,0ms) backwards;
+  }
+  details[name]:nth-child(2) { --row-delay:55ms; }
+  details[name]:nth-child(3) { --row-delay:110ms; }
+  details[name]:nth-child(4) { --row-delay:165ms; }
+}
+
+@keyframes via-row {
+  from { opacity:.1; }
+  to { opacity:1; }
 }

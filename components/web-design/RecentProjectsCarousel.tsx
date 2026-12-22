@@ -199,7 +199,7 @@ export default function RecentProjectsCarousel({ children, projects, sectors }: 
     <ul id="web-projects-list" data-scene="gallery" ref={trackRef} className={expanded ? styles.grid : styles.track} tabIndex={expanded ? undefined : 0} aria-label={expanded ? "Sitios web realizados" : "Sitios web realizados; usa las flechas del teclado para recorrerlos"} onKeyDown={keyboard} onWheel={() => { targetIndexRef.current = null; }} onPointerDown={expanded ? undefined : pointerDown} onPointerMove={pointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag} onDragStart={event => event.preventDefault()} onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
       {visible.map(({ name, card }, index) => <li key={name} className={styles.slide}
         data-current={!expanded && index === position.index ? "" : undefined}
-        data-scroll-reveal={expanded && (sector || index >= 3) ? "" : undefined}
+        data-scroll-reveal={expanded ? "" : undefined}
         aria-label={name}>{card}</li>)}
     </ul>
     {expanded ? (

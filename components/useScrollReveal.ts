@@ -4,8 +4,13 @@ import { useLayoutEffect, type RefObject } from "react";
 
 // Short elements start first. Let the viewer see more of a device or portrait
 // before opening it. Recalculate the pixel margins on rotation, not on scroll.
-const inset = (art: boolean) =>
-  Math.min(art ? 186 : 74, Math.round(window.innerHeight * (art ? .21 : .09)));
+function inset(art: boolean) {
+  // A phone preview can be shorter than the desktop trigger distance.
+  if (window.innerWidth <= 700) {
+    return Math.min(art ? 82 : 40, Math.round(window.innerHeight * (art ? .1 : .05)));
+  }
+  return Math.min(art ? 186 : 74, Math.round(window.innerHeight * (art ? .21 : .09)));
+}
 
 function entranceObserver(art: boolean) {
   const pending = new Set<HTMLElement>();
@@ -57,8 +62,9 @@ function entranceObserver(art: boolean) {
 
 const copy = entranceObserver(false);
 const artwork = entranceObserver(true);
-// The short connector starts just ahead of the result it points to.
-const triggerFor = (scene: HTMLElement) => scene.dataset.scene === "flow" ? copy : artwork;
+// The first line of a quote or title should arrive with its surrounding copy.
+const textScenes = new Set(["flow", "reviews", "client-heading", "counter"]);
+const triggerFor = (scene: HTMLElement) => textScenes.has(scene.dataset.scene ?? "") ? copy : artwork;
 
 function show(element: HTMLElement, immediate = false) {
   copy.unobserve(element);

@@ -48,9 +48,10 @@
 @keyframes travel { from { transform:translateX(-100%); } to { transform:translateX(100%); } }
 
 @media(max-width:700px) {
-  .curtain { --fade-out:335ms; }
-  .curtain[data-cover="page"] { transition-duration:165ms; }
-  .curtain[data-uncover="jump"] { --fade-out:285ms; }
+  .curtain { --fade-out:360ms; }
+  .curtain[data-cover="page"] { transition-duration:140ms; }
+  .curtain[data-uncover="jump"] { --fade-out:310ms; }
+  .curtain[data-uncover="menu"] { --fade-out:185ms; }
 }
 
 @media (prefers-reduced-motion: reduce), print {
