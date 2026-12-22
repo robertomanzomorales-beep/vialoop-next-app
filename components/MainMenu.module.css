@@ -118,16 +118,18 @@
 .desktopNav[data-indicator]::after {
   left:0;
   right:auto;
-  width:var(--line-width,0px);
+  width:1px;
+  border-radius:0;
   opacity:var(--line-opacity,0);
-  transform:translateX(var(--line-x,0px));
+  transform-origin:left;
+  transform:translate3d(var(--line-x,0px),0,0) scaleX(var(--line-width,0));
 }
 @media(prefers-reduced-motion:no-preference) {
   .desktopNav[data-indicator]::after {
-    transition:transform .48s cubic-bezier(.25,.79,.18,1),width .36s ease,opacity .2s ease;
+    transition:transform .39s cubic-bezier(.21,.76,.21,1),opacity .18s ease;
   }
 }
-.navLink svg { transition:transform .28s; }
+.navLink svg { transition:transform .4s cubic-bezier(.22,.75,.2,1); }
 .navLink[aria-expanded="true"] svg { transform:rotate(180deg); }
 .actions { display:flex; align-items:center; gap:14px; }
 .quote {
@@ -154,6 +156,13 @@
 .rail a:focus-visible,.desktopNav .navLink:focus-visible { outline-offset:-1px; }
 
 .portfolio { position:relative; height:100%; }
+.portfolio:has([aria-expanded="true"])::after {
+  content:"";
+  position:absolute;
+  inset:100% auto auto -21px;
+  width:248px;
+  height:4px;
+}
 .header:not([data-scrolled="true"]) .popover { max-height:calc(100dvh - var(--header-height) - 60px); }
 .popover {
   position:absolute;
@@ -168,12 +177,14 @@
   border-radius:12px;
   box-shadow:0 20px 56px #00081857;
   transform-origin:25% top;
-  transition:opacity 230ms ease,transform 340ms cubic-bezier(.22,.72,.22,1);
-  transition:opacity 230ms ease,transform 340ms cubic-bezier(.22,.72,.22,1),display 340ms allow-discrete;
+  transition:opacity 180ms ease,transform 240ms cubic-bezier(.22,.72,.22,1);
+  transition-behavior:allow-discrete;
+  transition-property:opacity,transform,display;
 }
-.popover[hidden] { opacity:0; transform:translateY(-10px) scale(.975); pointer-events:none; }
+.popover[hidden] { opacity:0; transform:translateY(-7px) scale(.986); pointer-events:none; }
+.popover:not([hidden]) { transition-duration:220ms,410ms,410ms; }
 @starting-style {
-  .popover:not([hidden]) { opacity:0; transform:translateY(-10px) scale(.975); }
+  .popover:not([hidden]) { opacity:0; transform:translateY(-14px) scale(.975); }
 }
 .portfolioList {
   list-style:none;
@@ -215,9 +226,15 @@
 }
 .popover .portfolioList a:focus-visible { outline-offset:-2px; }
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
-  .popover .portfolioList a { transition:background-color .24s,color .24s,padding .32s cubic-bezier(.2,.72,.22,1); }
-  .popover .portfolioList a:hover { padding-left:20px; }
+  .popover .portfolioList a span { transition:translate .32s cubic-bezier(.2,.72,.22,1); }
+  .popover .portfolioList a:is(:hover,:focus-visible) span { translate:5px 0; }
+  .popover:not([hidden]) li { animation:itemIn .32s var(--entrance-ease) var(--cascade,0ms) backwards; }
+  .popover li:nth-child(2) { --cascade:32ms; }
+  .popover li:nth-child(3) { --cascade:64ms; }
+  .popover li:nth-child(4) { --cascade:96ms; }
+  .popover:focus-within li { animation:none; }
 }
+@keyframes itemIn { from { opacity:.05; transform:translateY(-7px); } }
 
 .toggle,.close {
   display:none;

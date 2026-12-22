@@ -226,6 +226,21 @@
   }
 }
 @keyframes trace { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media screen and (min-width:821px) and (prefers-reduced-motion:no-preference) {
+  .steps li > [data-scroll-state="entering"] {
+    --entrance-duration:.94s;
+    --entrance-y:0px;
+  }
+  .steps [data-scroll-state="entering"] .number::after {
+    animation-delay:var(--entrance-delay);
+  }
+  .steps [data-scroll-state="entering"] h3,
+  .steps [data-scroll-state="entering"] p {
+    animation: stepIn .66s var(--entrance-ease) calc(var(--entrance-delay) + 65ms) backwards;
+  }
+  .steps [data-scroll-state="entering"] p { animation-delay:calc(var(--entrance-delay) + 135ms); }
+}
+@keyframes stepIn { from { opacity:0; translate:0 23px; } }
 @media (max-width: 1100px) {
   .container { width: calc(100% - 56px); }
   .valueGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }

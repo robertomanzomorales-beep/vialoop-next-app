@@ -37,32 +37,57 @@ function ContactLinks() {
 }
 
 export default function MainMenu() {
-  const [portfolioOpen, setPortfolioOpen] = useState(false);
+  const [portfolioMode, setPortfolioMode] = useState<"preview" | "pinned" | null>(null);
+  const portfolioOpen = portfolioMode !== null;
   const portfolioRef = useRef<HTMLDivElement>(null);
   const portfolioButton = useRef<HTMLButtonElement>(null);
+  const intent = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const dismissPortfolio = useCallback(() => {
+    clearTimeout(intent.current);
+    setPortfolioMode(null);
+  }, []);
+
+  function previewPortfolio(event: ReactPointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse") return;
+    clearTimeout(intent.current);
+    if (!portfolioOpen) {
+      intent.current = setTimeout(() => setPortfolioMode(mode => mode ?? "preview"), 140);
+    }
+  }
+
+  function leavePortfolio(event: ReactPointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse") return;
+    clearTimeout(intent.current);
+    if (portfolioMode !== "preview") return;
+    intent.current = setTimeout(() => {
+      if (!portfolioRef.current?.contains(document.activeElement)) {
+        setPortfolioMode(mode => mode === "preview" ? null : mode);
+      }
+    }, 190);
+  }
+
   useEffect(() => {
-    if (!portfolioOpen) return;
     function closeOutside(event: PointerEvent) {
-      if (event.target instanceof Node && !portfolioRef.current?.contains(event.target)) setPortfolioOpen(false);
+      if (event.target instanceof Node && !portfolioRef.current?.contains(event.target)) dismissPortfolio();
     }
     function escape(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setPortfolioOpen(false);
-        portfolioButton.current?.focus({ preventScroll: true });
+        if (portfolioRef.current?.contains(document.activeElement)) portfolioButton.current?.focus({ preventScroll: true });
+        dismissPortfolio();
       }
     }
-    function dismiss() { setPortfolioOpen(false); }
     window.addEventListener("pointerdown", closeOutside);
     window.addEventListener("keydown", escape);
-    window.addEventListener("popstate", dismiss);
-    window.addEventListener("resize", dismiss);
+    window.addEventListener("popstate", dismissPortfolio);
+    window.addEventListener("resize", dismissPortfolio);
     return () => {
+      clearTimeout(intent.current);
       window.removeEventListener("pointerdown", closeOutside);
       window.removeEventListener("keydown", escape);
-      window.removeEventListener("popstate", dismiss);
-      window.removeEventListener("resize", dismiss);
+      window.removeEventListener("popstate", dismissPortfolio);
+      window.removeEventListener("resize", dismissPortfolio);
     };
-  }, [portfolioOpen]);
+  }, [dismissPortfolio]);
   const navigate = useSiteNavigation();
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState("");
@@ -275,7 +300,7 @@ export default function MainMenu() {
 
   function followLink(event: { preventDefault: () => void }, href: string) {
     event.preventDefault();
-    setPortfolioOpen(false);
+    dismissPortfolio();
     const menu = dialogRef.current?.open ? dialogRef.current : null;
     if (menu && closingRef.current) return;
     navigate(href, menu);
@@ -295,14 +320,15 @@ export default function MainMenu() {
     const selector = `.${styles.navLink}`;
     function place(preview?: Element | null) {
       if (!nav || !nav.clientWidth) return;
-      const current = preview ?? nav.querySelector(`${selector}:is([aria-expanded="true"],:focus-visible)`)
+      const current = preview ?? nav.querySelector(`${selector}:focus-visible`)
+        ?? nav.querySelector(`${selector}:hover`) ?? nav.querySelector(`${selector}[aria-expanded="true"]`)
         ?? nav.querySelector(`${selector}:is([aria-current],[data-active])`);
       nav.dataset.indicator = "";
       nav.style.setProperty("--line-opacity", current ? "1" : "0");
       if (!current) return;
       const rect = current.getBoundingClientRect();
       nav.style.setProperty("--line-x", `${rect.left - nav.getBoundingClientRect().left + 4}px`);
-      nav.style.setProperty("--line-width", `${rect.width - 8}px`);
+      nav.style.setProperty("--line-width", String(rect.width - 8));
     }
     function preview(event: Event) {
       if (event instanceof PointerEvent && event.pointerType !== "mouse") return;
@@ -342,7 +368,7 @@ export default function MainMenu() {
         <li key={item.href}>
           <Link href={item.href} onNavigate={event => followLink(event, item.href)}
             aria-current={isActive(item.href) ? "location" : undefined}>
-            {item.label}
+            <span>{item.label}</span>
           </Link>
         </li>
       ))}
@@ -367,6 +393,7 @@ export default function MainMenu() {
         <nav ref={navRef} aria-label="Navegación principal" className={styles.desktopNav}>
           {mainLinks.map(desktopLink)}
           <div ref={portfolioRef} className={styles.portfolio}
+            onPointerEnter={previewPortfolio} onPointerLeave={leavePortfolio}
             onKeyDown={event => {
               const { key } = event;
               const fromTrigger = event.target === portfolioButton.current;
@@ -380,15 +407,22 @@ export default function MainMenu() {
               const next = key === "Home" ? 0 : key === "End" ? links.length - 1
                 : key === "ArrowDown" ? (index + 1) % links.length
                 : index <= 0 ? links.length - 1 : index - 1;
-              if (fromTrigger) setPortfolioOpen(true);
-              requestAnimationFrame(() => links[next]?.focus());
+              if (fromTrigger) {
+                clearTimeout(intent.current);
+                setPortfolioMode("pinned");
+              }
+              if (portfolioOpen) links[next]?.focus();
+              else requestAnimationFrame(() => links[next]?.focus());
             }}
-            onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPortfolioOpen(false); }}>
+            onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) dismissPortfolio(); }}>
             <button ref={portfolioButton} type="button" aria-expanded={portfolioOpen} aria-controls="portfolio-nav"
-              className={styles.navLink} data-active={workActive || undefined} onClick={() => setPortfolioOpen(open => !open)}>
+              className={styles.navLink} data-active={workActive || undefined} onClick={() => {
+                clearTimeout(intent.current);
+                setPortfolioMode(mode => mode === "pinned" ? null : "pinned");
+              }}>
               Portafolio <ChevronDown size={14} aria-hidden="true" />
             </button>
-            <div id="portfolio-nav" className={styles.popover} hidden={!portfolioOpen}>
+            <div id="portfolio-nav" className={styles.popover} hidden={!portfolioOpen} inert={!portfolioOpen}>
               {portfolioList}
             </div>
           </div>

@@ -9,7 +9,7 @@ function inset(art: boolean) {
   if (window.innerWidth <= 700) {
     return Math.min(art ? 82 : 40, Math.round(window.innerHeight * (art ? .1 : .05)));
   }
-  return Math.min(art ? 186 : 74, Math.round(window.innerHeight * (art ? .21 : .09)));
+  return Math.min(art ? 124 : 62, Math.round(window.innerHeight * (art ? .14 : .07)));
 }
 
 function entranceObserver(art: boolean) {

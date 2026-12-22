@@ -211,8 +211,8 @@ h1, h2, h3 { text-wrap: pretty; }
     animation-play-state:paused !important;
   }
   @media (min-width: 701px) {
-    [data-landing-reveal="left"] { --entrance-x:clamp(-64px,-5vw,-28px); --entrance-y:0px; --entrance-duration:.94s; }
-    [data-landing-reveal="right"] { --entrance-x:clamp(28px,5vw,64px); --entrance-y:0px; --entrance-duration:.94s; }
+    [data-landing-reveal="left"] { --entrance-x:clamp(-48px,-3.8vw,-28px); --entrance-y:8px; --entrance-duration:.89s; }
+    [data-landing-reveal="right"] { --entrance-x:clamp(28px,3.8vw,48px); --entrance-y:8px; --entrance-duration:.89s; }
   }
   [data-landing-reveal="focus"][data-scroll-state="entering"] {
     transform-origin:50% 72%;
@@ -260,7 +260,8 @@ h1, h2, h3 { text-wrap: pretty; }
   to { clip-path:inset(-6% -3%); translate:0; }
 }
 @keyframes via-focus {
-  from { opacity:0; transform:perspective(1300px) scale(.82) rotateX(21deg); }
+  from { opacity:0; transform:perspective(1600px) translateY(32px) scale(.945) rotateX(9deg); }
+  50% { opacity:1; }
   to { opacity:1; transform:none; }
 }
 @keyframes via-settle {
@@ -292,6 +293,29 @@ h1, h2, h3 { text-wrap: pretty; }
   to { opacity:1; clip-path:inset(-20% -5%); translate:0; }
 }
 
+@media screen and (min-width:701px) and (prefers-reduced-motion:no-preference) {
+  /* Two-column headings: settle the title, then bring in its explanation. */
+  [data-landing-reveal]:has(> div > :is(#web-projects-title,#projects-title,#capabilities-title,#method-title)) {
+    --entrance-duration:1.04s;
+    --entrance-y:0px;
+  }
+  [data-scroll-state="entering"]:has(> div > :is(#web-projects-title,#projects-title,#capabilities-title,#method-title)) {
+    & > div { animation:via-heading .82s var(--entrance-ease) backwards; }
+    & > p { animation:via-aside .79s var(--entrance-ease) .13s backwards; }
+  }
+  :is(#web-projects-title,#capabilities-title,#web-value-title,#web-process-title,#security-title,#audit-title,#web-faq-title,#faq-title) em {
+    display:inline-block;
+    [data-scroll-state="entering"] & { animation:via-phrase .69s var(--entrance-ease) .13s backwards; }
+  }
+}
+@keyframes via-heading {
+  from { transform:translateY(35px); opacity:0; }
+  48% { opacity:1; }
+}
+@keyframes via-aside {
+  from { transform:translateX(36px); opacity:0; }
+}
+
 @media screen and (max-width:700px) and (prefers-reduced-motion:no-preference) {
   /* Give the lead line room to land before the second thought follows. */
   :is(
@@ -320,4 +344,24 @@ h1, h2, h3 { text-wrap: pretty; }
 @keyframes via-row {
   from { opacity:.1; }
   to { opacity:1; }
+}
+
+@media screen and (min-width:1100px) and (prefers-reduced-motion:no-preference) {
+  body > header { view-transition-name: vialoop-nav; }
+  ::view-transition-group(vialoop-nav) {
+    animation-duration:.38s;
+    animation-timing-function:var(--entrance-ease);
+    z-index:2;
+  }
+  ::view-transition-old(vialoop-nav) { display:none; }
+  ::view-transition-new(vialoop-nav) { animation:none; mix-blend-mode:normal; }
+  ::view-transition-old(root) { animation:via-away .26s ease-in both; }
+  ::view-transition-new(root) { animation:via-arrive .44s cubic-bezier(.22,.68,.19,1) both; }
+}
+@keyframes via-away {
+  to { opacity:0; transform:translateY(-10px); }
+}
+@keyframes via-arrive {
+  from { opacity:0; transform:translateY(16px); }
+  70% { opacity:1; }
 }

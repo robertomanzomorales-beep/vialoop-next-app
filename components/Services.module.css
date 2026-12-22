@@ -96,7 +96,7 @@
     background: var(--vl-paper);
     pointer-events: none;
     transform-origin: left;
-    animation: openPaper .84s cubic-bezier(.55,.03,.16,1) var(--entrance-delay) both;
+    animation: openPaper .86s cubic-bezier(.38,.08,.16,1) var(--entrance-delay) both;
   }
   .card:nth-child(2)[data-scroll-state="entering"]::after { transform-origin: right; }
   .card[data-scroll-state="entering"] .cardBody > * {
@@ -104,26 +104,47 @@
   }
   .card[data-scroll-state="entering"] .cardText { animation-delay: calc(var(--entrance-delay) + 145ms); }
   .card[data-scroll-state="entering"] .serviceLink { animation-delay: calc(var(--entrance-delay) + 205ms); }
-  .security[data-scroll-state="entering"] {
-    animation: scanner 1s cubic-bezier(.24,.76,.18,1) backwards;
-  }
-  .complementary[data-scroll-state="entering"] { --entrance-x:-54px; --entrance-y:0px; }
-  .complementary + .complementary[data-scroll-state="entering"] { --entrance-x:54px; }
+  .complementary[data-scroll-state="entering"] { --entrance-x:-34px; --entrance-y:0px; }
+  .complementary + .complementary[data-scroll-state="entering"] { --entrance-x:34px; }
 }
 @keyframes press {
   from { transform:translateY(115%) skewY(4deg); }
   to { transform:none; }
 }
 @keyframes line { from { transform:scaleX(0); } to { transform:none; } }
-@keyframes openPaper { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes openPaper { from { transform: scaleX(1); } to { transform: scaleX(0); opacity:0; } }
 @keyframes setCopy {
   from { opacity: 0; translate: 0 24px; }
   to { opacity: 1; translate: 0; }
 }
-@keyframes scanner {
-  0% { clip-path:inset(47% 50% round 7px); }
-  40% { clip-path:inset(47% 0 round 7px); }
-  100% { clip-path:inset(0 round 7px); }
+@media screen and (min-width:701px) and (prefers-reduced-motion:no-preference) {
+  .pitch[data-scroll-state="entering"] .heading > * > span { animation-duration:.89s; }
+  .pitch[data-scroll-state="entering"] .heading > em > span { animation-delay:.12s; }
+  .introText[data-scroll-state="entering"] { --entrance-delay:140ms; --entrance-x:36px; }
+  .card [data-scene="devices"] {
+    --device-from:-12%;
+    --lid-angle:-68deg;
+    --phone-lift:52%;
+    --phone-wait:260ms;
+    --open-time:1.08s;
+  }
+  .card:nth-child(2) [data-scene="devices"] { --device-from:12%; --device-delay:105ms; }
+  .security[data-scroll-state="entering"] {
+    --entrance-duration:.92s;
+    --entrance-y:28px;
+  }
+  .security[data-scroll-state="entering"] h3,
+  .security[data-scroll-state="entering"] p {
+    animation: setCopy .63s var(--entrance-ease) 55ms backwards;
+  }
+  .security[data-scroll-state="entering"] p { animation-delay:120ms; }
+  .security[data-scroll-state="entering"] a {
+    animation: invite .62s var(--entrance-ease) 155ms backwards;
+  }
+}
+@keyframes invite {
+  from { opacity:0; translate:28px 0; }
+  to { opacity:1; translate:0; }
 }
 @media (max-width:700px) and (prefers-reduced-motion:no-preference) {
   .introText[data-scroll-state="entering"] {

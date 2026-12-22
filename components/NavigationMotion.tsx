@@ -5,7 +5,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useTransition, type ComponentProps, type ReactNode } from "react";
 import styles from "./NavigationMotion.module.css";
 
-type Trip = { url: URL; keyboard: boolean; smooth: boolean; menu?: HTMLDialogElement | null };
+type Trip = {
+  url: URL;
+  keyboard: boolean;
+  smooth: boolean;
+  menu?: HTMLDialogElement | null;
+  finishCapture?: () => void;
+};
 type Navigate = (href: string, menu?: HTMLDialogElement | null) => void;
 const Motion = createContext<Navigate | null>(null);
 export function useSiteNavigation() {
@@ -79,6 +85,7 @@ export function NavigationMotion({ children }: { children: ReactNode }) {
   const clear = useCallback(() => {
     if (rescue.current) clearTimeout(rescue.current);
     const menuOpen = current.current?.menu?.open;
+    current.current?.finishCapture?.();
     current.current = null;
     const layer = curtain.current;
     if (layer?.hasAttribute("data-cover")) {
@@ -105,6 +112,13 @@ export function NavigationMotion({ children }: { children: ReactNode }) {
 
   useLayoutEffect(() => {
     if (!arrival || pending || current.current !== arrival) return;
+    // During a native view transition paint is suspended. Position the new
+    // content in the commit itself, before the browser takes its second snapshot.
+    if (arrival.finishCapture) {
+      position(arrival);
+      clear();
+      return;
+    }
     // Let the destination mount its hash-dependent content (e.g. the full
     // portfolio), position it once, then dissolve on the next painted frame.
     let frame = requestAnimationFrame(() => {
@@ -131,8 +145,9 @@ export function NavigationMotion({ children }: { children: ReactNode }) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const distance = samePage ? Math.abs((url.hash ? anchor(url)?.getBoundingClientRect().top : -window.scrollY) ?? 0) : Infinity;
     const smooth = !reduced && !menu && samePage && distance < window.innerHeight * 1.75;
-    const trip = { url, smooth, menu, keyboard: !!document.activeElement?.matches(":focus-visible") };
+    const trip: Trip = { url, smooth, menu, keyboard: !!document.activeElement?.matches(":focus-visible") };
     if (rescue.current) clearTimeout(rescue.current);
+    current.current?.finishCapture?.();
     current.current = trip;
     // A stalled request must never trap visitors behind the loading surface.
     rescue.current = setTimeout(() => layer.removeAttribute("data-cover"), 6500);
@@ -164,6 +179,25 @@ export function NavigationMotion({ children }: { children: ReactNode }) {
       if (menu?.open && !samePage && !reduced) layer.dataset.cover = "menu";
       else layer.removeAttribute("data-cover");
       visit();
+    } else if (typeof document.startViewTransition === "function" && window.matchMedia("(min-width:1100px)").matches
+      && !layer.dataset.cover && here.hash !== "#portafolio-completo") {
+      // Share the header across desktop views. Never hold the previous frame
+      // indefinitely while waiting for an uncached route.
+      const transition = document.startViewTransition(() => new Promise<void>(resolve => {
+        if (current.current !== trip) return resolve();
+        const slow = setTimeout(() => {
+          transition.skipTransition();
+          if (current.current === trip) layer.dataset.cover = "page";
+          trip.finishCapture?.();
+        }, 360);
+        trip.finishCapture = () => {
+          clearTimeout(slow);
+          delete trip.finishCapture;
+          resolve();
+        };
+        visit();
+      }));
+      void transition.ready.catch(() => { /* Navigation also completes when the animation is skipped. */ });
     } else {
       layer.dataset.cover = samePage ? "jump" : "page";
       const fade = layer.getAnimations?.()[0];
