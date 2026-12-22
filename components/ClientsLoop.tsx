@@ -1,7 +1,4 @@
-"use client";
-
-import { useState } from "react";
-import { ArrowRight, GalleryHorizontal, LayoutGrid } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "./NavigationMotion";
 import LandingReveal from "./web-design/LandingReveal";
 import BrandMarquee from "./BrandMarquee";
@@ -114,20 +111,16 @@ const homeRows = [
 const webClients = [hotTap, afuen, symSolar, granNorte, promaq, loaRental, hc, rioLoa, klp, rohuer];
 
 export default function ClientsLoop({ appearance = "default", showProof = true }: { appearance?: "default" | "landing"; showProof?: boolean }) {
-  const [expanded, setExpanded] = useState(false);
-  const toggle = <button type="button" aria-expanded={expanded} aria-controls="client-marks"
-    className={styles.view} onClick={() => setExpanded(value => !value)}>
-    {expanded ? <GalleryHorizontal size={15} aria-hidden="true" /> : <LayoutGrid size={15} aria-hidden="true" />}
-    {expanded ? "Volver al carrusel" : "Ver todos los logos"}
-  </button>;
-  const gallery = <div id="client-marks" data-grid={expanded || undefined}>
+  const gallery = (
     <BrandMarquee variant="clients" colored={appearance === "landing"} label="Clientes"
       rows={appearance === "landing" ? [webClients] : homeRows} />
-  </div>;
+  );
   if (appearance === "landing") {
     return <section id="clientes" className={`${styles.section} ${styles.landing}`} aria-labelledby="clientes-vialoop">
       <div className={styles.container}>
-        <LandingReveal className={styles.trustTop}><h2 id="clientes-vialoop" className={styles.trustTitle}>Empresas que nos confiaron su sitio web.</h2>{toggle}</LandingReveal>
+        <LandingReveal>
+          <h2 id="clientes-vialoop" className={styles.trustTitle}>Empresas que nos confiaron su sitio web.</h2>
+        </LandingReveal>
         <LandingReveal motion="focus" delay={100}>{gallery}</LandingReveal>
         {showProof && <LandingReveal delay={160}><p className={styles.trustProof}><strong>+250 sitios web realizados.</strong> Para empresas de distintos rubros.</p></LandingReveal>}
       </div>
@@ -165,7 +158,6 @@ export default function ClientsLoop({ appearance = "default", showProof = true }
               <span className={styles.line}><span>Empresas que han</span></span>{" "}
               <span className={styles.line}><span>confiado en <em>Vialoop.</em></span></span>
             </h2>
-            {toggle}
           </div>
         </LandingReveal>
         <LandingReveal delay={100}>{gallery}</LandingReveal>

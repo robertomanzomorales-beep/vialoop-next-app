@@ -17,8 +17,12 @@
   --mark-gap: clamp(34px, 3.7vw, 56px);
 }
 .clients .rows { gap: 4px; padding-block: 5px; }
+.clients .row {
+  --fade: clamp(24px, 8%, 98px);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
 .clients .mark span { display: none; }
-.clients .list { gap: var(--mark-gap); padding-right: var(--mark-gap); }
+.clients .list { gap: var(--mark-gap); padding-inline: calc(var(--mark-gap) / 2); }
 .clients .mark { position:relative; min-width: 0; width: var(--mark-width); height: var(--mark-height); }
 .clients .mark a {
   color: #d2e3ff;
@@ -44,17 +48,20 @@
 .clients .mark[data-brand="SyM Solar Chile"] img { width: 45%; }
 .clients .mark[data-brand="Afüen"] img { width: 84%; }
 .clients .mark[data-brand="Rerchar"] img { width: 88%; }
-.clients .track { animation-duration: 58s; }
+.clients .track {
+  --travel: -50%;
+  animation-duration: 58s;
+  animation-delay: 1.6s;
+}
 .clients .reverse { animation-duration: 60s; }
-@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-33.333333%); } }
+.clients[data-color] .track { animation-duration: 72s; }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(var(--travel, -33.333333%)); } }
 @media (max-width: 700px) {
   .rows { gap: 12px; padding-top: 8px; }
   .list { gap: 30px; padding-right: 30px; }
   .mark { min-width: 116px; gap: 10px; min-height: 47px; font-size: 14px; }
   .mark img { width: 26px; height: 26px; }
-  .clients { --mark-width: clamp(87px, 25vw, 122px); --mark-height: 70px; --mark-gap: 5vw; }
-  .clients .row { mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-  .clients .list { padding-inline: calc(var(--mark-gap) / 2); }
+  .clients { --mark-width: clamp(74px, 28vw - 14px, 122px); --mark-height: 70px; --mark-gap: 5vw; }
 }
 @media (prefers-reduced-motion: reduce) {
   .track { width: 100%; animation: none; transform: none; will-change: auto; }
@@ -65,58 +72,13 @@
   .clients .mark img { height:62px; }
   .clients .mark span { display:block; font-size:12px; line-height:1.5; text-wrap:balance; }
   .list[aria-hidden="true"] { display: none; }
-  .row { mask-image: none; }
+  .row, .clients .row { mask-image: none; }
   .mark, .mark img { transition: none; }
 }
 
 @media (prefers-reduced-motion:reduce) and (max-width:700px) {
   .clients .list { grid-template-columns:repeat(2,1fr); }
 }
-/* Use the original lists and captions. Only the moving view needs repeated logos. */
-[data-grid] .clients .row { mask-image: none; }
-[data-grid] .clients .track { width:100%; animation:none; transform:none; will-change:auto; }
-[data-grid] .clients .list[aria-hidden=true] { display:none; }
-[data-grid] .clients .list {
-  display:grid;
-  width:100%;
-  grid-template-columns:repeat(8,minmax(0,1fr));
-  align-items:start;
-  gap:18px 8px;
-  padding:0;
-}
-[data-grid] .clients[data-color] .list { grid-template-columns:repeat(5,minmax(0,1fr)); }
-[data-grid] .clients .rows { gap:18px; }
-[data-grid] .clients .mark {
-  width:100%;
-  height:auto;
-  flex-direction:column;
-  gap:6px;
-  white-space:normal;
-}
-[data-grid] .clients .mark img { height:70px; max-width:122px; }
-[data-grid] .clients .mark span {
-  display:block;
-  max-width:100%;
-  font-size:12px;
-  line-height:1.4;
-  text-wrap:balance;
-  color:#c3d2e8;
-}
-@media(max-width:1099px) {
-  [data-grid] .clients:not([data-color]) .list { grid-template-columns:repeat(4,minmax(0,1fr)); }
-}
-@media(max-width:700px) {
-  [data-grid] .clients .list, [data-grid] .clients:not([data-color]) .list,
-  [data-grid] .clients[data-color] .list { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  [data-grid] .clients .mark img { height:56px; max-width:102px; }
-  [data-grid] .clients .mark { gap:4px; }
-}
-@media (prefers-reduced-motion:no-preference) {
-  [data-grid] .clients .list { animation:displayBrands .5s var(--entrance-ease) backwards; }
-  [data-grid] .clients .reverse .list { animation-delay:85ms; }
-}
-@keyframes displayBrands { from { transform:translateY(14px); opacity:.1; } to { transform:none; opacity:1; } }
-
 .clients[data-color] .mark img,.clients[data-color] .mark:hover img { filter:none; mix-blend-mode:normal; opacity:1; }
 .clients[data-color] .mark[data-brand="SyM Solar Chile"] img { filter: invert(1) hue-rotate(180deg); }
 

@@ -29,7 +29,8 @@ export default function BrandMarquee({
         {rows.map((row, rowIndex) => (
           <div key={rowIndex} className={styles.row}>
             <div className={`${styles.track} ${rowIndex === 1 ? styles.reverse : ""}`}>
-              {[0, 1, 2].map(copy => (
+              {/* Each client row already fills the viewport; one repeat closes the loop. */}
+              {(variant === "clients" ? [0, 1] : [0, 1, 2]).map(copy => (
                 <ul key={copy} className={styles.list} aria-label={copy === 0 ? `${label}, fila ${rowIndex + 1}` : undefined} aria-hidden={copy !== 0 || undefined}>
                   {row.map(mark => (
                     <li key={mark.src} className={styles.mark} data-brand={mark.name}>
