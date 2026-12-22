@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import nodemailer from "nodemailer";
 import { NextResponse, type NextRequest } from "next/server";
+import { contactPhone } from "../../../lib/contact/phone";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 const recipients = ["contacto@vialoop.cl", "dloayza@vialoop.cl"];
@@ -106,7 +107,7 @@ export async function POST(request: NextRequest) {
   const fullName = text(body.fullName, 120),
     email = text(body.email, 180).toLowerCase(),
     company = text(body.company, 120),
-    phone = text(body.phone, 40),
+    phone = contactPhone(body.phone),
     message = text(body.message, 2000),
     service = text(body.service, 30);
   if (
@@ -128,9 +129,9 @@ export async function POST(request: NextRequest) {
       },
       { status: 400 },
     );
-  if (phone && phone.replace(/\D/g, "").length < 7)
+  if (!phone)
     return NextResponse.json(
-      { ok: false, message: "Revisa tu teléfono o deja ese campo vacío." },
+      { ok: false, message: "Ingresa un teléfono de contacto válido para que podamos llamarte." },
       { status: 400 },
     );
   if (body.privacyAccepted !== true)
@@ -183,8 +184,20 @@ export async function POST(request: NextRequest) {
     tls: { minVersion: "TLSv1.2" },
   });
   const requestId = `VL-${randomUUID().slice(0, 8).toUpperCase()}`;
-  const category = services[service] || services.otro;
-  const details = `<p><strong>Nombre:</strong> ${escape(fullName)}<br><strong>Correo:</strong> ${escape(email)}<br><strong>Empresa:</strong> ${escape(company || "No informada")}<br><strong>Teléfono:</strong> ${escape(phone || "No informado")}<br><strong>Consulta:</strong> ${escape(category)}<br><strong>Referencia:</strong> ${requestId}</p><p style="padding-top:16px;border-top:1px solid #e2e8f1">${paragraph(message)}</p>`;
+  const category = Object.hasOwn(services, service) ? services[service] : services.otro;
+  const whatsapp = phone.number.startsWith("+569")
+    ? `https://wa.me/${phone.number.slice(1)}`
+    : null;
+  const details = `
+    <p style="margin:0 0 4px;color:#456080">${escape(category)} · ${requestId}</p>
+    <p style="margin:0;font-size:19px"><strong>${escape(fullName)}</strong></p>
+    ${company ? `<p style="margin:0">${escape(company)}</p>` : ""}
+    <p style="margin:12px 0">
+      <strong>Teléfono:</strong> <a href="tel:${phone.number}" style="color:#154caa;white-space:nowrap">${escape(phone.label)}</a>
+      ${whatsapp ? ` · <a href="${whatsapp}" style="color:#154caa">WhatsApp</a>` : ""}
+      <br><strong>Correo:</strong> ${escape(email)}
+    </p>
+    <p style="padding-top:16px;border-top:1px solid #e2e8f1">${paragraph(message)}</p>`;
   try {
     await transporter.sendMail({
       from: `"Vialoop Contacto" <${user}>`,
@@ -194,9 +207,10 @@ export async function POST(request: NextRequest) {
       text: [
         `Nueva consulta ${requestId}`,
         `Nombre: ${fullName}`,
+        `Teléfono: ${phone.label}`,
+        ...(whatsapp ? [`WhatsApp: ${whatsapp}`] : []),
         `Correo: ${email}`,
         `Empresa: ${company || "No informada"}`,
-        `Teléfono: ${phone || "No informado"}`,
         `Servicio: ${category}`,
         "",
         message,

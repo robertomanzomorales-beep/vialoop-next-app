@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { trackContactLead } from "@/lib/analytics/conversions";
+import { contactPhone } from "@/lib/contact/phone";
 import { WHATSAPP_CONTACT_URL } from "@/lib/contact/whatsapp";
 import useScrollReveal from "../useScrollReveal";
 import WhatsAppIcon from "../icons/WhatsAppIcon";
@@ -64,14 +65,14 @@ const copy = {
   },
   otro: {
     title: ["Conversemos", "de tu proyecto."],
-    intro: "Cuéntanos qué necesitas. Doris, de nuestro equipo comercial, te ayudará a definir el siguiente paso.",
+    intro: "Cuéntanos qué necesitas. Doris, de nuestro equipo comercial, te contactará para preparar tu propuesta.",
     heading: "Escríbenos",
     question: "¿Qué te gustaría hacer?",
     example: "Queremos renovar nuestro sitio y ofrecer reservas en línea.",
   },
 };
 
-type Field = "fullName" | "email" | "message" | "phone" | "privacyAccepted";
+type Field = "fullName" | "email" | "phone" | "message" | "privacyAccepted";
 type Errors = Partial<Record<Field, string>>;
 type ProjectOption = {
   id: string;
@@ -94,10 +95,11 @@ function validate(values: FormData, messageLimit: number) {
   if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(read("email"))) {
     errors.email = "Escribe un correo válido, por ejemplo nombre@empresa.cl.";
   }
+  const phone = read("phone");
+  if (!phone) errors.phone = "Ingresa tu teléfono de contacto.";
+  else if (!contactPhone(phone)) errors.phone = "Usa 9 dígitos para Chile o incluye el código de país con +.";
   if (read("message").length < 10) errors.message = "Cuéntanos un poco más, al menos 10 caracteres.";
   if (read("message").length > messageLimit) errors.message = `Acorta tu mensaje a ${messageLimit} caracteres para incluir la referencia.`;
-  const phone = read("phone");
-  if (phone && phone.replace(/\D/g, "").length < 7) errors.phone = "Escribe al menos 7 dígitos o deja el teléfono en blanco.";
   if (!values.has("privacyAccepted")) errors.privacyAccepted = "Acepta la política de privacidad para enviar tu consulta.";
   return errors;
 }
@@ -188,8 +190,6 @@ export default function ContactForm({
     const first = Object.keys(invalid)[0];
     if (first) {
       setResult({ status: "idle", message: "" });
-      const optional = form.querySelector("details");
-      if (invalid.phone && optional) optional.open = true;
       requestAnimationFrame(() => {
         const control = form.elements.namedItem(first);
         if (control instanceof HTMLElement) control.focus();
@@ -292,8 +292,7 @@ export default function ContactForm({
                 </p>
               )}
               <p>
-                Doris, del área comercial, revisará tu consulta para conversar
-                contigo sobre el siguiente paso.
+                Doris, de nuestro equipo comercial, revisará tu consulta y se pondrá en contacto contigo.
               </p>
               <button
                 type="button"
@@ -376,10 +375,50 @@ export default function ContactForm({
                   </span>
                   {fieldError("email")}
                 </div>
+                <div className={styles.field}>
+                  <label htmlFor={`${id}-phone`} className={styles.fieldLabel}>Teléfono de contacto *</label>
+                  <span className={styles.control}>
+                    <ContactIcon name="phone" />
+                    <input
+                      {...fieldProps("phone")}
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      placeholder="+56 9 1234 5678"
+                      maxLength={40}
+                      required
+                      onBlur={({ currentTarget }) => {
+                        const parsed = contactPhone(currentTarget.value);
+                        if (parsed) currentTarget.value = parsed.label;
+                      }}
+                    />
+                  </span>
+                  {fieldError("phone")}
+                </div>
+                <div className={styles.field}>
+                  <label htmlFor={`${id}-company`} className={styles.fieldLabel}>Empresa <small>(opcional)</small></label>
+                  <span className={styles.control}>
+                    <ContactIcon name="building" />
+                    <input
+                      id={`${id}-company`}
+                      name="company"
+                      autoComplete="organization"
+                      placeholder="Nombre de la empresa"
+                      maxLength={120}
+                    />
+                  </span>
+                </div>
                 <div className={`${styles.field} ${styles.full}`}>
-                  <label htmlFor={`${id}-message`} className={styles.fieldLabel}>
-                    {content.question} *
-                  </label>
+                  <div className={styles.messageLabel}>
+                    <label htmlFor={`${id}-message`} className={styles.fieldLabel}>
+                      {content.question} *
+                    </label>
+                    {!errors.message && (
+                      <small id={`${id}-message-hint`} className={styles.hint}>
+                        {suggestion ? "Puedes editar este mensaje." : "Mínimo 10 caracteres."}
+                      </small>
+                    )}
+                  </div>
                   <span className={styles.control}>
                     <ContactIcon name="message" />
                     <textarea
@@ -387,52 +426,16 @@ export default function ContactForm({
                       ref={messageRef}
                       defaultValue={suggestion}
                       placeholder={content.example}
-                      rows={portfolio ? 3 : 4}
+                      rows={3}
                       minLength={10}
                       maxLength={messageLimit}
                       required
                       aria-describedby={errors.message ? `${id}-message-error` : `${id}-message-hint`}
                     />
                   </span>
-                  {fieldError("message") || (
-                    <small id={`${id}-message-hint`} className={styles.hint}>
-                      {suggestion ? "Puedes editar este mensaje antes de enviarlo." : "Mínimo 10 caracteres."}
-                    </small>
-                  )}
+                  {fieldError("message")}
                 </div>
               </div>
-              <details data-scroll-reveal data-scroll-delay="60" className={styles.optional}>
-                <summary>Empresa y teléfono <small>Opcional</small></summary>
-                <div className={styles.fields}>
-                  <div className={styles.field}>
-                    <label htmlFor={`${id}-company`} className={styles.fieldLabel}>Empresa</label>
-                    <span className={styles.control}>
-                      <ContactIcon name="building" />
-                      <input
-                        id={`${id}-company`}
-                        name="company"
-                        autoComplete="organization"
-                        placeholder="Tu empresa"
-                        maxLength={120}
-                      />
-                    </span>
-                  </div>
-                  <div className={styles.field}>
-                    <label htmlFor={`${id}-phone`} className={styles.fieldLabel}>Teléfono</label>
-                    <span className={styles.control}>
-                      <ContactIcon name="phone" />
-                      <input
-                        {...fieldProps("phone")}
-                        type="tel"
-                        autoComplete="tel"
-                        placeholder="+56 9 1234 5678"
-                        maxLength={40}
-                      />
-                    </span>
-                    {fieldError("phone")}
-                  </div>
-                </div>
-              </details>
               <label className={styles.honeypot} aria-hidden="true">
                 Sitio web
                 <input name="website" tabIndex={-1} autoComplete="off" />

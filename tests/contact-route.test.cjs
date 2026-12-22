@@ -6,22 +6,20 @@ const path = require("node:path");
 const ts = require("typescript");
 const { NextRequest } = require("next/server");
 const project = path.resolve(__dirname, "..");
-const output = path.join(project, ".next", "contact-route-test.cjs");
-fs.mkdirSync(path.dirname(output), { recursive: true });
-fs.writeFileSync(
-  output,
-  ts.transpileModule(
-    fs.readFileSync(path.join(project, "app/api/contacto/route.ts"), "utf8"),
-    {
-      compilerOptions: {
-        module: ts.ModuleKind.CommonJS,
-        target: ts.ScriptTarget.ES2022,
-        esModuleInterop: true,
-      },
+const output = fs.mkdtempSync(path.join(project, ".contact-test-"));
+for (const file of ["app/api/contacto/route.ts", "lib/contact/phone.ts"]) {
+  const target = path.join(output, file.replace(/\.ts$/, ".js"));
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  const source = fs.readFileSync(path.join(project, file), "utf8");
+  fs.writeFileSync(target, ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2022,
+      esModuleInterop: true,
     },
-  ).outputText,
-);
-const { POST } = require(output);
+  }).outputText);
+}
+const { POST } = require(path.join(output, "app/api/contacto/route.js"));
 let server,
   captured = [],
   rejectInternal = false,
@@ -111,13 +109,13 @@ after(async () => {
     if (value === undefined) delete process.env[key];
     else process.env[key] = value;
   }
-  fs.rmSync(output, { force: true });
+  fs.rmSync(output, { recursive: true, force: true });
 });
 const payload = () => ({
   fullName: "Prueba Vialoop",
   email: "visitor@example.test",
   company: "",
-  phone: "",
+  phone: "9 1234 5678",
   message: "Quiero conversar sobre una página web para mi empresa.",
   privacyAccepted: true,
   website: "",
@@ -137,7 +135,11 @@ async function send(body, options = {}) {
   const response = await POST(request);
   return { status: response.status, body: await response.json() };
 }
-test("minimal contact sends internal notification and acknowledgement without company or phone", async () => {
+const decode = data => data
+  .replace(/=\r\n/g, "")
+  .replace(/=([A-F0-9]{2})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+
+test("Doris receives callable mobile details even when company is omitted", async () => {
   const response = await send(payload());
   assert.equal(response.status, 200);
   assert.equal(response.body.ok, true);
@@ -149,6 +151,22 @@ test("minimal contact sends internal notification and acknowledgement without co
     "dloayza@vialoop.cl",
   ]);
   assert.deepEqual(captured[1].recipients, ["visitor@example.test"]);
+  const notification = decode(captured[0].data);
+  assert.match(notification, /href="tel:\+56912345678"/);
+  assert.match(notification, /\+56 9 1234 5678/);
+  assert.match(notification, /href="https:\/\/wa.me\/56912345678"/);
+  assert.doesNotMatch(decode(captured[1].data), /56912345678/);
+});
+test("fixed and international numbers are dialable without a Chilean mobile link", async () => {
+  for (const [phone, number] of [
+    ["+56 (55) 234-5678", "+56552345678"],
+    ["+1 202 555 0132", "+12025550132"],
+  ]) {
+    assert.equal((await send({ ...payload(), phone })).status, 200);
+    const notification = decode(captured.at(-2).data);
+    assert.ok(notification.includes(`href="tel:${number}"`));
+    assert.doesNotMatch(notification, /wa\.me/);
+  }
 });
 test("HTML supplied in the message is escaped in both emails", async () => {
   const response = await send({
@@ -157,11 +175,7 @@ test("HTML supplied in the message is escaped in both emails", async () => {
   });
   assert.equal(response.status, 200);
   for (const email of captured) {
-    const decoded = email.data
-      .replace(/=\r\n/g, "")
-      .replace(/=([A-F0-9]{2})/g, (_, hex) =>
-        String.fromCharCode(parseInt(hex, 16)),
-      );
+    const decoded = decode(email.data);
     const html = decoded.slice(decoded.indexOf("<!doctype html>"));
     assert.match(html, /&lt;script&gt;/);
     assert.doesNotMatch(html, /<script>/);
@@ -174,13 +188,15 @@ test("missing privacy acceptance does not send email", async () => {
   );
   assert.equal(captured.length, 0);
 });
-test("malformed email and invalid optional phone are rejected", async () => {
+test("malformed email and missing or invalid phone are rejected", async () => {
   assert.equal((await send({ ...payload(), email: "invalid" })).status, 400);
   assert.equal(
     (await send({ ...payload(), email: "a@@example.test" })).status,
     400,
   );
-  assert.equal((await send({ ...payload(), phone: "12" })).status, 400);
+  for (const phone of [undefined, "", "   ", "12", "+56 9 1234 567", "a912345678", "+56 99 1234 5678"]) {
+    assert.equal((await send({ ...payload(), phone })).status, 400);
+  }
   assert.equal(captured.length, 0);
 });
 test("honeypot returns neutral success without email", async () => {
