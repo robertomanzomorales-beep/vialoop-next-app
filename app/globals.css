@@ -16,12 +16,12 @@
   --header-height: 78px;
   --font-page-title: clamp(32px, 3.4vw, 46px);
   --font-section-title: clamp(26px, 2.7vw, 36px);
-  --action-background: #235ee2;
-  --action-hover-background: #194ecb;
-  --action-border: #8cb7ff66;
-  --action-hover-border: #b0cfff99;
-  --action-shadow: 0 3px 9px #06143120;
-  --action-hover-shadow: 0 6px 18px #06143138;
+  --action-background: #265bc4;
+  --action-hover-background: #204eaf;
+  --action-border: #b7d0ff29;
+  --action-hover-border: #b7d0ff47;
+  --action-shadow: 0 2px 5px #06143114;
+  --action-hover-shadow: 0 4px 10px #06143124;
   --surface-background: linear-gradient(145deg, #18325266, #0c1b3066 68%);
   --section-space: clamp(52px, 5vw, 72px);
   --entrance-duration: 740ms;

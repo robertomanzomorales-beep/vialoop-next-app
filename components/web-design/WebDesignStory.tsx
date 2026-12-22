@@ -103,7 +103,7 @@ export default function WebDesignStory() {
               <h3>Hosting y dominio incluidos</h3>
               <p>Te ayudamos a elegir un nombre disponible y configuramos el alojamiento de tu sitio web.</p>
             </div>
-            <Link href="#contacto" className={styles.cta}>
+            <Link href="#cotizar" className={styles.cta}>
               Cotizar mi sitio web <ArrowRightIcon size={16} aria-hidden="true" />
             </Link>
           </LandingReveal>

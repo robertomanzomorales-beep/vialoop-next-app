@@ -122,7 +122,7 @@ export default function MobileWebShowcase() {
         <LandingReveal delay={90} className={styles.copy}>
           <p>Cambia fotos y textos, agrega productos o actualiza precios desde un panel fácil de usar, sin necesidad de programar.</p>
           <p><strong>Te guiamos paso a paso</strong> para que aprendas a editar, revisar y publicar los cambios por tu cuenta.</p>
-          <Link href="#contacto" className={styles.action}>Cotizar mi proyecto <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link href="#cotizar" className={styles.action}>Cotizar mi proyecto <ArrowRight size={16} aria-hidden="true" /></Link>
         </LandingReveal>
       </div>
     </section>

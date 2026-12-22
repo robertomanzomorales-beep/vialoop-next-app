@@ -35,7 +35,7 @@ export default function Hero() {
           <p data-scroll-reveal data-scroll-delay="120" className={styles.description}>Diseñamos sitios para que tus clientes te encuentren y sistemas para que tu equipo trabaje mejor. Te acompañamos desde la primera idea.</p>
           <div data-scroll-reveal data-scroll-delay="180" className={styles.actions}>
             <Link href="#contacto" className={styles.primaryButton}>Hablemos de tu proyecto</Link>
-            <Link href="#servicios" className={styles.secondaryButton}>Explorar soluciones</Link>
+            <Link href="#servicios" className={styles.secondaryButton}>Ver servicios</Link>
           </div>
         </div>
 

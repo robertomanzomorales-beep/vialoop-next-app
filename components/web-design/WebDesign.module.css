@@ -15,9 +15,14 @@
 .primary{padding:13px 23px;min-height:47px;border-radius:7px;background:var(--action-background);border:1px solid var(--action-border);color:#fff;box-shadow:var(--action-shadow);transition:background .25s,transform .25s,border-color .25s,box-shadow .25s}
 .primary:hover{background:var(--action-hover-background);border-color:var(--action-hover-border);box-shadow:var(--action-hover-shadow);transform:translateY(-1px)}
 .primary:active{transform:translateY(0);box-shadow:var(--action-shadow)}
-.portfolioLink{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px 20px;font-size:14px;font-weight:500;color:#e7f0ff;border:1px solid #8fb6f381;border-radius:7px;background:#84adf30e;text-decoration:none;transition:border-color .22s,background-color .22s}
-.portfolioLink:is(:hover,:focus-visible){background:#8bb9ff20;border-color:#94b8f3}
-@media(max-width:540px){.actions{flex-direction:column}.actions a{width:min(100%,310px)}.portfolioLink{font-size:13px}}
+.portfolioLink{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:49px;line-height:1.5;padding:10px 20px;font-size:14px;font-weight:500;color:#e7f0ff;border:1px solid #b1ccf34a;border-radius:7px;background:#84adf309;text-decoration:none;transition:border-color .22s,background-color .22s}
+.portfolioLink:is(:hover,:focus-visible){background:#8bb9ff19;border-color:#b1ccf38c}
+@media(prefers-reduced-motion:no-preference){
+  .actions svg{transition:transform .35s var(--entrance-ease)}
+  .primary:is(:hover,:focus-visible) svg{transform:translateX(4px)}
+  .portfolioLink:is(:hover,:focus-visible) svg{transform:translateY(3px)}
+}
+@media(max-width:540px){.actions{flex-direction:column}.actions a{width:min(100%,310px)}}
 .secondary{color:#d2dded;border-bottom:1px solid #657b9c;padding:8px 0}
 .secondary:hover{color:#fff;border-color:#9dbffa}
 .section{position:relative;padding:var(--section-space) 0}
@@ -205,11 +210,11 @@ details[open]>summary .plus::after{transform:rotate(0)}
 @keyframes answerIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 @media(max-width:1100px){.container{width:calc(100% - 56px)}.sectionHeading{gap:50px}.faqLayout{gap:60px}.hero{padding-top:65px}.hero h1{font-size:42px}.heroLead{font-size:15px}}
 @media(max-width:850px){.hero h1{font-size:38px}.heroLead{max-width:570px}.section{padding:var(--section-space) 0}.sectionHeading{gap:35px}.sectionHeading>p{font-size:14px}.faqLayout{gap:40px}}
-@media(max-width:700px){.container{width:calc(100% - 40px)}.hero{padding-top:45px}.eyebrow{font-size:10px;margin-bottom:21px}.hero h1{font-size:clamp(29px,7.7vw,38px);max-width:550px;line-height:1.23}.hero h1 em{margin-top:8px}.heroLead{font-size:14px;line-height:1.85;max-width:440px;margin-top:22px}.actions{gap:10px 18px;margin-top:25px}.primary{padding:12px 16px}.primary,.secondary{font-size:13px;gap:7px}.browserBar{font-size:11px;min-height:28px;padding:0 11px}.section{padding:var(--section-space) 0}.workSection{padding-top:56px;padding-bottom:45px}.sectionHeading{grid-template-columns:1fr;gap:18px;margin-bottom:25px}.page h2{font-size:var(--font-section-title)}.sectionHeading>p{font-size:14px;max-width:440px}.projectInfo{padding-top:15px}.projectInfo h3{font-size:17px}.projectType{font-size:13px}.faqLayout{grid-template-columns:1fr;gap:32px}.faqIntro>p:not(.eyebrow){font-size:14px;max-width:360px}.faqList summary{font-size:15px;padding:19px 0}.faqList details>p{font-size:14px;margin-right:15px}}
+@media(max-width:700px){.container{width:calc(100% - 40px)}.hero{padding-top:45px}.eyebrow{font-size:10px;margin-bottom:21px}.hero h1{font-size:clamp(25px,7.6vw,38px);max-width:550px;line-height:1.23}.hero h1 em{margin-top:4px}.heroLead{font-size:14px;line-height:1.85;max-width:440px;margin-top:22px}.actions{gap:10px 18px;margin-top:25px}.primary{padding:12px 16px}.primary,.secondary{font-size:13px;gap:7px}.portfolioLink{min-height:47px;font-size:13px}.browserBar{font-size:11px;min-height:28px;padding:0 11px}.section{padding:var(--section-space) 0}.workSection{padding-top:56px;padding-bottom:45px}.sectionHeading{grid-template-columns:1fr;gap:18px;margin-bottom:25px}.page h2{font-size:var(--font-section-title)}.sectionHeading>p{font-size:14px;max-width:440px}.projectInfo{padding-top:15px}.projectInfo h3{font-size:17px}.projectType{font-size:13px}.faqLayout{grid-template-columns:1fr;gap:32px}.faqIntro>p:not(.eyebrow){font-size:14px;max-width:360px}.faqList summary{font-size:15px;padding:19px 0}.faqList details>p{font-size:14px;margin-right:15px}}
 @media(max-width:420px){
   .projectInfo{padding-top:13px}
   .projectType{margin-top:2px}
   .visit{font-size:13px;gap:4px}
 }
-@media(max-width:360px){.container{width:calc(100% - 32px)}.hero h1{font-size:29px}.actions{flex-direction:column;gap:8px}.primary{width:100%}.projectInfo h3{font-size:16px}.visit,.quoteProject{font-size:12px}}
+@media(max-width:360px){.container{width:calc(100% - 32px)}.actions{flex-direction:column;gap:8px}.primary{width:100%}.projectInfo h3{font-size:16px}.visit,.quoteProject{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.faqList details>p{animation:none}.primary,.secondary,.portfolioLink,.faqList summary,.browser,.previewImage img,.plus::after{transition:none}.visit svg{transition:none}.primary:hover,.project:has(.visit:is(:hover,:focus-visible)) .browser,.project:has(.visit:is(:hover,:focus-visible)) img,.visit:is(:hover,:focus-visible) svg{transform:none}}

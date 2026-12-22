@@ -14,8 +14,8 @@
 .line > span { display: block; }
 .description { max-width: 62ch; margin: 24px auto 0; text-wrap: balance; color: #becde5; font-size: 15px; font-weight: 400; line-height: 1.8; }
 .actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 25px; margin-top: 28px; }
-.primaryButton, .secondaryButton { display: inline-flex; align-items: center; justify-content: center; min-height: 47px; font-size: 13px; font-weight: 500; line-height: 1.5; text-decoration: none; }
-.primaryButton { padding: 0 24px; border: 1px solid var(--action-border); border-radius: 5px; color: #fff; background: var(--action-background); box-shadow: var(--action-shadow); transition: background 220ms ease, border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease; }
+.primaryButton, .secondaryButton { display: inline-flex; align-items: center; justify-content: center; min-height: 49px; font-size: 14px; font-weight: 500; line-height: 1.5; text-decoration: none; }
+.primaryButton { padding: 0 23px; border: 1px solid var(--action-border); border-radius: 7px; color: #fff; background: var(--action-background); box-shadow: var(--action-shadow); transition: background 220ms ease, border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease; }
 .primaryButton:hover { background: var(--action-hover-background); border-color: var(--action-hover-border); transform: translateY(-1px); box-shadow: var(--action-hover-shadow); }
 .primaryButton:active { transform: translateY(0); box-shadow: var(--action-shadow); }
 .secondaryButton { position: relative; color: #d2dded; transition: color 220ms ease; }
@@ -67,14 +67,14 @@
   .title { font-size: clamp(23px, 7.65vw, 36px); line-height: 1.23; }
   .description { margin-top: 21px; font-size: 15px; line-height: 1.8; max-width: 37ch; }
   .actions { gap: 18px; margin-top: 25px; }
-  .primaryButton, .secondaryButton { min-height: 46px; font-size: 12px; }
+  .primaryButton, .secondaryButton { min-height: 47px; font-size: 13px; }
   .primaryButton { padding: 0 17px; }
   .footnote { margin-top: 24px; gap: 0; flex-direction: column; }
   .footnote > span { display: none; }
   .footnote p { font-size: 11px; line-height: 1.8; }
   .footnote p:last-child { display: none; }
 }
-@media (max-width: 374px) {
+@media (max-width: 380px) {
   .actions { gap: 8px 14px; }
   .primaryButton { padding-inline: 12px; }
   .serviceLink { gap: 11px; padding-right: 22px; }
@@ -98,7 +98,7 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   .line > span, .reel { animation: headlineIn .88s cubic-bezier(.18,.78,.16,1) backwards; }
   .reel { animation-delay: .12s; }
-  .reel > span { animation: phrase 15s cubic-bezier(.45,0,.18,1) -.75s infinite paused; }
+  .reel > span { animation: phrase 15s cubic-bezier(.52,0,.22,1) -.75s infinite paused; }
   .reel > span:nth-child(2) { animation-delay: 4.25s; }
   .reel > span:nth-child(3) { animation-delay: 9.25s; }
   .reel[data-playing] > span { animation-play-state: running; }
@@ -111,7 +111,7 @@
   to { transform: translate3d(0,0,0); opacity: 1; }
 }
 @keyframes phrase {
-  0% { transform: translateY(95%); opacity: 0; }
-  5%, 33.333% { transform: translateY(0); opacity: 1; }
-  38.333%, 100% { transform: translateY(-95%); opacity: 0; }
+  0% { transform: translateY(110%); opacity: 0; }
+  5.5%, 33.333% { transform: translateY(0); opacity: 1; }
+  38.833%, 100% { transform: translateY(-110%); opacity: 0; }
 }

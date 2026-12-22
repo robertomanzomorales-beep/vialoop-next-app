@@ -137,7 +137,7 @@ export default function SoftwarePage() {
           <h1 data-scroll-reveal data-scroll-delay="60" id="software-title">Software que se adapta<br /><em>a tu forma de trabajar.</em></h1>
           <p data-scroll-reveal data-scroll-delay="120" className={styles.heroLead}>Reúne cotizaciones, reservas y órdenes de trabajo en un solo sistema. Tu equipo puede ver qué falta y quién está a cargo, desde el computador o el celular.</p>
           <div data-scroll-reveal data-scroll-delay="180" className={styles.actions}>
-            <Link href="/software-a-medida#contacto" className={styles.primary}>Cotizar mi software <ArrowRightIcon size={15} aria-hidden="true" /></Link>
+            <Link href="#cotizar" className={styles.primary}>Cotizar mi software <ArrowRightIcon size={16} aria-hidden="true" /></Link>
             <Link href="/software-a-medida#soluciones" className={styles.secondary}>Ver proyectos <ArrowDownIcon size={15} aria-hidden="true" /></Link>
           </div>
           <p data-scroll-reveal data-scroll-delay="220" className={styles.heroNote}>¿Creaste tu sistema con IA? <Link href="#seguridad">Conoce nuestra revisión de seguridad</Link></p>

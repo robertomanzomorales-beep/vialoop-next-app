@@ -10,12 +10,12 @@
 .hero h1 em { font-style: italic; font-weight: 450; display: inline-block; margin-top: 5px; }
 .heroLead { max-width: 620px; margin: 24px auto 0; color: #becde5; font-size: 16px; line-height: 1.75; text-wrap: balance; }
 .actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
-.actions a { min-height: 47px; gap: 11px; font-size: 14px; }
-.actions .secondary { padding: 11px 21px; border: 1px solid #8fb6f376; border-radius: 7px; background: #84adf30b; color: #e7f0ff; }
-.actions .secondary:is(:hover,:focus-visible) { border-color: #adceff; background: #84adf31a; }
+.actions a { min-height: 49px; gap: 10px; font-size: 14px; }
+.actions .secondary { padding: 11px 21px; border: 1px solid #b1ccf34a; border-radius: 7px; background: #84adf309; color: #e7f0ff; }
+.actions .secondary:is(:hover,:focus-visible) { border-color: #b1ccf38c; background: #8bb9ff19; }
 @media (prefers-reduced-motion:no-preference) {
-  .actions svg { transition: transform .24s ease; }
-  .actions .primary:is(:hover,:focus-visible) svg { transform: translateX(3px); }
+  .actions svg { transition: transform .35s var(--entrance-ease); }
+  .actions .primary:is(:hover,:focus-visible) svg { transform: translateX(4px); }
   .actions .secondary:is(:hover,:focus-visible) svg { transform: translateY(3px); }
 }
 .primary, .secondary { display: inline-flex; justify-content: center; align-items: center; color: #d2dded; font-size: 13px; line-height: 1.5; font-weight: 500; text-decoration: none; transition: color .25s, background .25s, transform .25s, border-color .25s; }
@@ -305,8 +305,9 @@ details[open] > summary .plus::after { transform: rotate(0); }
   .hero h1 { max-width: 550px; font-size: clamp(25px, 7.9vw, 38px); line-height: 1.23; }
   .hero h1 em { margin-top: 4px; }
   .heroLead { max-width: 440px; margin-top: 22px; font-size: 14px; }
-  .actions { gap: 10px; margin-top: 25px; }
-  .primary { min-height: 46px; padding: 13px 17px; }
+  .actions { gap: 10px 18px; margin-top: 25px; }
+  .actions a { min-height: 47px; font-size: 13px; }
+  .primary { min-height: 46px; padding: 12px 17px; }
   .heroNote a { display: block; }
   .heroStrip { grid-template-columns: 1fr 1fr; margin-top: 30px; }
   .heroStrip a { font-size: 12px; }
@@ -412,9 +413,9 @@ details[open] > summary .plus::after { transform: rotate(0); }
   .faqList summary { padding: 21px 0; font-size: 15px; }
   .faqList details > p { margin-right: 15px; }
 }
-@media (max-width: 480px) {
+@media (max-width: 540px) {
   .actions { flex-direction: column; }
-  .actions a { width: min(100%, 310px); font-size: 13px; }
+  .actions a { width: min(100%, 310px); }
 }
 @media (max-width: 360px) {
   .container { width: calc(100% - 32px); }

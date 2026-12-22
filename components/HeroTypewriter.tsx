@@ -5,8 +5,8 @@ import styles from "./Hero.module.css";
 
 const phrases = [
   "a medida de tu empresa.",
-  "pensado para tu equipo.",
-  "conectado a tu operación.",
+  "para vender en línea.",
+  "para ahorrar tiempo.",
 ];
 
 export default function HeroPhrases() {

@@ -38,10 +38,10 @@ export default function WebDesignPage() {
       <div className={styles.container}>
         <RevealGroup className={styles.heroCopy}>
           <p data-scroll-reveal className={styles.eyebrow}><span className={styles.statusDot} /> DISEÑO WEB · VIALOOP</p>
-          <h1 data-scroll-reveal data-scroll-delay="60" id="web-design-title">Tu sitio web, <em>a la medida de tu empresa.</em></h1>
+          <h1 data-scroll-reveal data-scroll-delay="60" id="web-design-title">Tu sitio web, <em>a medida de tu empresa.</em></h1>
           <p data-scroll-reveal data-scroll-delay="120" className={styles.heroLead}>Diseñamos sitios corporativos, catálogos y cotizadores para que tus clientes conozcan tu oferta y puedan pedir un presupuesto. <strong>Hosting y dominio incluidos.</strong></p>
           <div data-scroll-reveal data-scroll-delay="180" className={styles.actions}>
-            <Link href="#contacto" className={styles.primary}>Cotizar mi sitio web <ArrowRightIcon size={16} aria-hidden="true" /></Link>
+            <Link href="#cotizar" className={styles.primary}>Cotizar mi sitio web <ArrowRightIcon size={16} aria-hidden="true" /></Link>
             <Link href="#portafolio-completo" className={styles.portfolioLink}>Ver todos los sitios web <ArrowDownIcon size={15} aria-hidden="true" /></Link>
           </div>
         </RevealGroup>
