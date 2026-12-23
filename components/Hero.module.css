@@ -11,31 +11,33 @@
 .eyebrow::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--vl-sun); }
 .typing { position: relative; white-space: nowrap; font-variant-ligatures: none; }
 .typing > span { display:block; }
-.title { margin: 0; font-size: clamp(36px, 3.9vw, 52px); font-weight: 530; letter-spacing: -.045em; line-height: 1.2; }
+.title { margin: 0; font-size: clamp(36px, 24px + 2.15vw, 52px); font-weight: 530; letter-spacing: -.045em; line-height: 1.2; }
 .line { display: block; overflow: hidden; padding: 0 .08em .12em; margin-bottom: -.12em; }
 .line > span { display: block; }
 .description { max-width: 62ch; margin: 24px auto 0; text-wrap: balance; color: #becde5; font-size: 15px; font-weight: 400; line-height: 1.8; }
 .actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 25px; margin-top: 28px; }
 .primaryButton, .secondaryButton { display: inline-flex; align-items: center; justify-content: center; min-height: 49px; font-size: 14px; font-weight: 500; line-height: 1.5; text-decoration: none; }
-.primaryButton { padding: 0 23px; border: 1px solid var(--action-border); border-radius: 7px; color: #fff; background: var(--action-background); box-shadow: var(--action-shadow); transition: background 220ms ease, border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease; }
-.primaryButton:hover { background: var(--action-hover-background); border-color: var(--action-hover-border); transform: translateY(-1px); box-shadow: var(--action-hover-shadow); }
-.primaryButton:active { transform: translateY(0); box-shadow: var(--action-shadow); }
+.primaryButton { padding: 0 23px; border: 1px solid var(--action-border); border-radius: 7px; color: #fff; background: linear-gradient(180deg, #ffffff0b, transparent 80%) var(--action-background); box-shadow: inset 0 1px #ffffff13, var(--action-shadow); transition: background-color 220ms ease, border-color 220ms ease, transform .38s var(--entrance-ease), box-shadow 220ms ease; }
 .secondaryButton { position: relative; color: #d2dded; transition: color 220ms ease; }
-.secondaryButton::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: #657b9c; transform-origin: left; transition: transform 250ms ease, background 250ms ease; }
-.secondaryButton:hover { color: #fff; }
-.secondaryButton:hover::after { transform: scaleX(.68); background: #9dbffa; }
+.secondaryButton::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: linear-gradient(90deg, #b9d6ff 50%, #657b9c 50%); background-size: 200% 100%; background-position: right; transition: background-position .45s var(--entrance-ease); }
+.secondaryButton:focus-visible::after { background-position: left; }
+@media (hover: hover) and (pointer: fine) {
+  .primaryButton:hover { background-color: var(--action-hover-background); border-color: var(--action-hover-border); box-shadow: inset 0 1px #ffffff20, var(--action-hover-shadow); }
+  .secondaryButton:hover, .serviceLink:hover :is(strong, strong svg, .serviceIcon) { color: #fff; }
+  .secondaryButton:hover::after { background-position: left; }
+}
+.primaryButton:active { background-color: #1d479a; box-shadow: inset 0 2px 4px #06143133; transition-duration: 70ms; }
+.serviceLink:active :is(strong, svg), .secondaryButton:active { color: var(--vl-sky); transition-duration: 70ms; }
 .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 42px; max-width: 1000px; margin: 53px auto 0; padding: 26px 0 0; border-top: 1px solid #adc9f020; list-style: none; }
 .service { min-width: 0; }
 .serviceLink { display: flex; align-items: flex-start; gap: 13px; min-height: 44px; text-decoration: none; }
 .serviceContent strong svg { display: inline-block; vertical-align: -.17em; margin-left: 3px; color: #a5c8ff; }
-.serviceLink:is(:hover, :focus-visible) strong { color: #fff; }
-.serviceLink:is(:hover, :focus-visible) strong svg { color: #fff; }
 
 .serviceIcon { display: flex; width: 22px; margin-top: 1px; flex-shrink: 0; color: #a9c9ff; }
 .serviceIcon svg { display: block; width: 100%; height: 22px; }
 .serviceContent { display: flex; flex-direction: column; gap: 6px; }
-.serviceContent > strong { color: #e7effc; font-size: 14px; font-weight: 540; line-height: 1.5; letter-spacing: -.01em; }
-.serviceContent > span { color: #b5c7df; font-size: 12px; line-height: 1.6; }
+.serviceContent > strong { text-wrap: balance; color: #e7effc; font-size: 14px; font-weight: 540; line-height: 1.5; letter-spacing: -.01em; }
+.serviceContent > span { text-wrap: balance; color: #b5c7df; font-size: 12px; line-height: 1.6; }
 .support .serviceIcon { width: 20px; color: #a9c9ff; }
 .support .serviceIcon svg { height: 20px; }
 .support .serviceContent > strong { color: #dce6f4; }
@@ -46,7 +48,7 @@
 .hero a:focus-visible { outline: 2px solid #a7c8ff; outline-offset: 5px; border-radius: 5px; }
 @media (min-width: 1500px) { .container { padding-top: 93px; padding-bottom: 74px; } .services { margin-top: 61px; } }
 @media (max-width: 1100px) { .container { width: calc(100% - 56px); } .services { column-gap: 28px; } .serviceContent > span { max-width: 27ch; } }
-@media (max-width: 800px) { .container { width: calc(100% - 48px); padding-top: 58px; padding-bottom: 58px; } .title { font-size: clamp(34px, 5.6vw, 44px); } .description { max-width: 49ch; } .services { margin-top: 43px; column-gap: 24px; } .serviceLink { gap: 10px; } .serviceContent > strong { font-size: 12px; } .serviceContent > span { font-size: 12px; } }
+@media (max-width: 800px) { .container { width: calc(100% - 48px); padding-top: 58px; padding-bottom: 58px; } .description { max-width: 49ch; } .services { margin-top: 43px; column-gap: 24px; } .serviceLink { gap: 10px; } .serviceContent > strong { font-size: 12px; } .serviceContent > span { font-size: 12px; } }
 @media (min-width: 701px) and (max-width: 870px) {
   .services { column-gap: 16px; }
   .serviceLink { gap: 9px; }
@@ -82,12 +84,13 @@
   .serviceLink { gap: 11px; padding-right: 22px; }
 }
 @media (max-width: 354px) {
+  .serviceContent > span { font-size: 12px; }
   .title { font-size: 7.45vw; }
   .primaryButton { width: 100%; }
   .actions { gap: 2px; }
   .services { margin-top: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .hero *, .hero *::before, .hero *::after { animation: none; transition: none; } .primaryButton:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero *, .hero *::before, .hero *::after { animation: none; transition: none; } }
 
 
 /* Stack complete phrases so the line has a stable height throughout the handoff. */
@@ -99,16 +102,19 @@
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   .line > span { animation: headlineIn .88s cubic-bezier(.18,.78,.16,1) backwards; }
-  .serviceContent strong { transition: color .25s; }
+  .serviceIcon, .serviceContent strong { transition: color .25s; }
   .serviceContent strong svg { transition: color .25s, transform .4s var(--entrance-ease); }
-  .serviceLink:is(:hover,:focus-visible) strong svg { transform: translateX(5px); }
+  @media (hover: hover) and (pointer: fine) {
+    .primaryButton:hover:not(:active) { transform: translateY(-2px); }
+    .serviceLink:hover strong svg { transform: translateX(3px); }
+  }
 }
 
 /* The heading, lettering and two contours use one clock. The text remains
    intact in the DOM; clipping reveals whole monospaced characters. */
 @media screen and (prefers-reduced-motion:no-preference) and (scripting:enabled) {
   main:has(.headline) { --hero-beat: 5s; --hero-play: running; }
-  main:has(.headline[data-paused]), body:has([data-cover],[data-uncover]) main:has(.headline) { --hero-play: paused; }
+  main:has(.headline[data-paused]), body:has([data-cover],[data-uncover],dialog[open]) main:has(.headline) { --hero-play: paused; }
   .typing > span { animation: typeLine var(--hero-beat) steps(var(--letters), end) infinite var(--hero-play); }
   .typing::after {
     content: "";
@@ -118,17 +124,18 @@
     pointer-events: none;
     animation: typeCursor var(--hero-beat) steps(var(--letters), end) infinite var(--hero-play);
   }
-  .reel > span { animation: phrase calc(3 * var(--hero-beat)) cubic-bezier(.52,0,.22,1) infinite both var(--hero-play); }
+  .reel > span { animation: phrase calc(3 * var(--hero-beat)) linear infinite both var(--hero-play); }
   .reel > span:nth-child(2) { animation-delay: var(--hero-beat); }
   .reel > span:nth-child(3) { animation-delay: calc(2 * var(--hero-beat)); }
 }
 @keyframes typeLine {
-  0% { clip-path: inset(0 100% 0 0); opacity: 1; }
+  0%, 3% { clip-path: inset(0 100% 0 0); opacity: 1; }
   31%, 93% { clip-path: inset(0); opacity: 1; animation-timing-function: linear; }
   100% { clip-path: inset(0); opacity: 0; }
 }
 @keyframes typeCursor {
-  0% { transform: translateX(-100%); opacity: 1; }
+  0% { transform: translateX(-100%); opacity: 0; animation-timing-function: linear; }
+  3% { transform: translateX(-100%); opacity: 1; }
   31%, 37%, 49%, 53% { transform: translateX(0); opacity: 1; animation-timing-function: linear; }
   42%, 45%, 60%, 100% { transform: translateX(0); opacity: 0; animation-timing-function: linear; }
 }
@@ -136,8 +143,9 @@
   from { transform: translate3d(0,95%,0); opacity: .15; }
   to { transform: translate3d(0,0,0); opacity: 1; }
 }
+/* The outgoing line clears before the next one rises, 1.75% into each third. */
 @keyframes phrase {
-  0% { transform: translateY(110%); opacity: 0; }
-  5.5%, 33.333% { transform: translateY(0); opacity: 1; }
-  38.833%, 100% { transform: translateY(-110%); opacity: 0; }
+  0%, 1.75% { transform: translateY(.34em); opacity: 0; animation-timing-function: cubic-bezier(.17,.76,.19,1); }
+  5.8%, 33.333% { transform: translateY(0); opacity: 1; animation-timing-function: cubic-bezier(.38,0,.73,.58); }
+  35.08%, 100% { transform: translateY(-.23em); opacity: 0; }
 }

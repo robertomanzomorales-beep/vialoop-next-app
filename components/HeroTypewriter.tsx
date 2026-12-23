@@ -34,7 +34,7 @@ export default function HeroTypewriter() {
 
   return (
     <div ref={rootRef} className={styles.headline}>
-      <p data-scroll-reveal className={styles.eyebrow}>
+      <p className={styles.eyebrow}>
         <span className={styles.typing} style={{ "--letters": tagline.length } as CSSProperties}>
           <span>{tagline}</span>
         </span>
