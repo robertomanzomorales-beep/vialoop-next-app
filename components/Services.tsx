@@ -18,36 +18,41 @@ import styles from "./Services.module.css";
 const services = [
   {
     title: "Diseño web",
-    text: "Muestra tus servicios, publica tu catálogo o vende en línea. Incluimos hosting y dominio.",
-    href: "/diseno-web#portafolio-completo",
-    link: "Ver todos los sitios web",
+    benefit: "Tu web autoadministrable.",
+    text: "Actualiza fotos, productos y precios desde tu panel, sin programar. Incluimos hosting y dominio.",
+    href: "/diseno-web",
+    portfolio: { href: "/diseno-web#portafolio-completo", label: "Portafolio web" },
     Icon: PanelsTopLeftIcon,
     preview: {
       src: "/projects/sym-solar-portada.webp",
       alt: "Portada de SyM Solar Chile con kits solares para hogares y empresas",
       client: "SyM Solar Chile",
-      caption: "Web con multicotizador",
+      caption: "Catálogo y multicotizador",
       href: "/diseno-web?proyecto=symsolarchile.cl#portafolio-completo",
-      mobile: "/software/capturas/sym-solar-multicotizador.webp",
-      mobileAlt: "Selección de dos kits solares y subtotal de la cotización en SyM Solar Chile",
+      mobile: "/software/capturas/sym-solar-panel-movil.webp",
+      mobileAlt: "Acceso al panel de administración de SyM Solar desde el celular",
     },
   },
   {
     title: "Software a medida",
-    text: "Reúne cotizaciones, reservas y órdenes de trabajo. Cada persona ve lo que necesita para avanzar.",
+    benefit: "Tu software en el bolsillo.",
+    text: "Agenda servicios, revisa cotizaciones y gestiona órdenes de trabajo desde tu celular.",
     href: "/software-a-medida",
-    link: "Ver soluciones de software",
+    portfolio: { href: "/software-a-medida#soluciones", label: "Casos reales" },
     Icon: LayersIcon,
     preview: {
       src: "/software/capturas/gm-escritorio.webp",
       alt: "Panel del software de GM Especialistas, con recepción de equipos, órdenes y gestión del laboratorio",
       client: "GM Especialistas",
-      caption: "Gestión de laboratorio",
+      caption: "Agenda de servicios",
       href: "/software-a-medida#gm-especialistas",
-      mobile: "/software/capturas/gm-movil.webp",
-      mobileAlt: "Software de GM Especialistas en celular, con su navegación de operaciones y gestión comercial",
+      mobile: "/software/capturas/gm-agenda-movil.webp",
+      mobileAlt: "Agenda de GM Especialistas con los equipos por revisar cada día en el celular",
     },
   },
+];
+
+const complementary = [
   {
     title: "Google y visibilidad",
     text: "Haz que te encuentren cuando busquen tus servicios en Google o en el mapa de tu ciudad.",
@@ -80,15 +85,20 @@ export default function Services() {
         </header>
 
         <div className={styles.cardsGrid}>
-          {services.slice(0, 2).map((service, index) => (
+          {services.map((service, index) => (
             <article key={service.title} data-scroll-reveal data-scroll-delay={index * 70} className={styles.card}>
               <div className={styles.cardBody}>
                 <div className={styles.cardTop}>
                   <span className={styles.serviceIcon}><service.Icon aria-hidden="true" /></span>
                   <h3>{service.title}</h3>
                 </div>
-                <p className={styles.cardText}>{service.text}</p>
-                <Link href={service.href} className={styles.serviceLink}>{service.link}<ArrowRightIcon size={15} aria-hidden="true" /></Link>
+                <p className={styles.cardText}><strong>{service.benefit}</strong>{service.text}</p>
+                <div className={styles.serviceActions}>
+                  <Link href={service.href} className={styles.serviceLink} aria-label={`Ver servicio de ${service.title.toLowerCase()}`}>
+                    Ver servicio <ArrowRightIcon size={15} aria-hidden="true" />
+                  </Link>
+                  <Link href={service.portfolio.href} className={styles.portfolioLink}>{service.portfolio.label}</Link>
+                </div>
               </div>
               {service.preview && (
                 <HomeServiceMockup
@@ -114,7 +124,7 @@ export default function Services() {
           <Link href="/software-a-medida#seguridad">Ver qué revisamos <ArrowRightIcon size={16} aria-hidden="true" /></Link>
         </article>
         <div className={styles.complementaryGrid}>
-          {services.slice(2).map((service, index) => (
+          {complementary.map((service, index) => (
             <article key={service.title} data-scroll-reveal data-scroll-delay={index * 70} className={styles.complementary}>
               <span className={styles.serviceIcon}><service.Icon aria-hidden="true" /></span>
               <div>

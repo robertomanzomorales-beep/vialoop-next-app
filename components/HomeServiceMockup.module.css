@@ -7,8 +7,8 @@
   margin: 0;
   min-width: 0;
 }
-.web { --device-light: #668fd9; }
-.software { --device-light: #b87654; --device-delay: 155ms; --device-from: 22%; }
+.web { --screen-ratio: 500 / 909; }
+.software { --screen-ratio: 498 / 882; --device-light: #b87654; --device-delay: 155ms; --device-from: 22%; }
 .stage {
   position: relative;
   isolation: isolate;
@@ -81,8 +81,8 @@
   right: 0;
   bottom: 0;
   z-index: 1;
-  width: 26%;
-  max-width: 157px;
+  width: 30%;
+  max-width: 170px;
   padding: 5px;
   border: 1px solid #96a5b8;
   border-radius: 19px;
@@ -92,30 +92,11 @@
 .mobileScreen {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 650 / 1170;
+  aspect-ratio: var(--screen-ratio);
   border-radius: 13px;
   background: #f2f3f5;
 }
 .mobileImage { object-fit: contain; object-position: top center; }
-/* Frame the public quote's product column and collapse the desktop navigation. */
-.web .mobileScreen { aspect-ratio: 540 / 773; background: white; }
-.web .mobileImage { object-fit: cover; object-position: 8.5% top; }
-.web .mobileScreen::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 40%;
-  height: 9%;
-  background: linear-gradient(#081f33 20%, transparent 20% 40%, #081f33 40% 60%, transparent 60% 80%, #081f33 80%) right 10% center / 10% 32% no-repeat white;
-}
-.speaker {
-  position: absolute;
-  top: 5px;
-  left: 38%;
-  width: 24%;
-  height: 3px;
-  border-radius: 0 0 5px 5px;
-  background: #111a24;
-}
 .ground {
   position: absolute;
   z-index: -1;
@@ -162,7 +143,6 @@
   .camera { top: 2px; }
   .phone { padding: 4px; border-radius: 15px; }
   .mobileScreen { border-radius: 10px; }
-  .speaker { top: 4px; }
   .caption { margin: 0 24px 20px; font-size: 11px; }
 }
 @media (max-width: 700px) {
@@ -176,6 +156,5 @@
   .base { height: 6px; }
   .phone { padding: 3px; border-radius: 13px; }
   .mobileScreen { border-radius: 9px; }
-  .speaker { top: 3px; height: 2px; }
   .caption { margin-right: 22px; margin-left: 22px; font-size: 11px; }
 }
