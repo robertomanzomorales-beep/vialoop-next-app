@@ -29,6 +29,7 @@ export default function HomeServiceMockup({
               <div className={styles.desktopScreen} data-piece="screen">
                 <Image
                   src={desktop}
+                  unoptimized={variant === "software"}
                   alt={desktopAlt}
                   fill
                   sizes="(max-width: 700px) 72vw, (max-width: 1100px) 38vw, 470px"
@@ -44,6 +45,7 @@ export default function HomeServiceMockup({
             <div className={styles.mobileScreen}>
               <Image
                 src={mobile}
+                  unoptimized={variant === "software"}
                 alt={mobileAlt}
                 fill
                 sizes="(max-width: 700px) 24vw, (max-width: 1100px) 12vw, 136px"
