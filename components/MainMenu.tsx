@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ChevronDown, Mail, Phone } from "lucide-react";
+import { ArrowRight, ChevronDown, LayoutGrid, Mail, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -20,8 +20,11 @@ const portfolioLinks = [
   { href: "/#clientes", label: "Clientes" },
   { href: "/#testimonios", label: "Testimonios" },
 ];
-const contact = { href: "/contacto", label: "Contacto" };
-const navigation = [...mainLinks, ...portfolioLinks, contact];
+const pageLinks = [
+  { href: "/faq", label: "Preguntas frecuentes", shortLabel: "FAQ" },
+  { href: "/contacto", label: "Contacto" },
+];
+const navigation = [...mainLinks, ...portfolioLinks, ...pageLinks];
 
 function Brand() {
   return <Image src="/via loop - Diseño Web y Marketing Digital.webp" alt="Vialoop" width={360} height={72} loading="eager" className={styles.logo} />;
@@ -33,6 +36,17 @@ function ContactLinks() {
       <a href="mailto:dloayza@vialoop.cl"><Mail aria-hidden="true" size={14} />dloayza@vialoop.cl</a>
       <a href="tel:+56974330586"><Phone aria-hidden="true" size={13} />+56 9 7433 0586</a>
     </div>
+  );
+}
+
+function PortalLink({ onClick }: { onClick?: () => void }) {
+  return (
+    <a className={styles.portal} href="https://portal-vialoop.vercel.app/"
+      target="_blank" rel="noopener noreferrer" onClick={onClick}
+      aria-label="Portal Vialoop (se abre en una pestaña nueva)">
+      <LayoutGrid aria-hidden="true" size={16} />
+      <span>Portal<span className={styles.portalName}> Vialoop</span></span>
+    </a>
   );
 }
 
@@ -375,17 +389,19 @@ export default function MainMenu() {
     </ul>
   );
 
-  function desktopLink(item: typeof contact) {
+  function desktopLink(item: { href: string; label: string; shortLabel?: string }) {
     return <Link key={item.href} href={item.href} className={styles.navLink}
+      aria-label={item.shortLabel ? `${item.shortLabel} · ${item.label}` : undefined}
       onNavigate={event => followLink(event, item.href)}
       aria-current={isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>
-      {item.label}
+      {item.shortLabel ?? item.label}
     </Link>;
   }
 
   return <>
     <div ref={railRef} className={styles.rail}>
       <ContactLinks />
+      <PortalLink />
     </div>
     <header ref={headerRef} className={styles.header}>
       <div className={styles.bar}>
@@ -426,7 +442,7 @@ export default function MainMenu() {
               {portfolioList}
             </div>
           </div>
-          {desktopLink(contact)}
+          {pageLinks.map(desktopLink)}
         </nav>
         <div className={styles.actions}>
           {quote()}
@@ -461,7 +477,7 @@ export default function MainMenu() {
       <div className={styles.mobilePanel}>
         <nav aria-label="Menú móvil" className={styles.mobileNav}>
           <div className={styles.primary}>
-            {[...mainLinks, contact].map((item, index) => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)}
+            {[...mainLinks, ...pageLinks].map((item, index) => <Link key={item.href} href={item.href} onNavigate={event => followLink(event, item.href)}
               className={styles.mobileLink} style={{ "--link-index": index } as CSSProperties}
               aria-current={isActive(item.href) ? item.href.includes("#") ? "location" : "page" : undefined}>
               <span>{item.label}</span>
@@ -474,6 +490,7 @@ export default function MainMenu() {
         </nav>
         <div className={styles.mobileBottom}>
           {quote(true)}
+          <PortalLink onClick={requestClose} />
           <ContactLinks />
         </div>
       </div>
