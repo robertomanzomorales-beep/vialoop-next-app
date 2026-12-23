@@ -8,7 +8,9 @@
 .container { width: min(1192px, calc(100% - 80px)); margin: 0 auto; padding: 70px 0 64px; }
 .intro { max-width: 860px; margin: 0 auto; text-align: center; }
 .eyebrow { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 0 0 25px; color: #c3cfe3; font-family: var(--vl-label); font-size: 11px; font-weight: 500; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; }
-.eyebrow > span { width: 5px; height: 5px; border-radius: 50%; background: var(--vl-sun); }
+.eyebrow::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--vl-sun); }
+.typing { position: relative; white-space: nowrap; font-variant-ligatures: none; }
+.typing > span { display:block; }
 .title { margin: 0; font-size: clamp(36px, 3.9vw, 52px); font-weight: 530; letter-spacing: -.045em; line-height: 1.2; }
 .line { display: block; overflow: hidden; padding: 0 .08em .12em; margin-bottom: -.12em; }
 .line > span { display: block; }
@@ -96,15 +98,39 @@
   .reel > span { background: linear-gradient(105deg, #c2dcff, #8abaff 63%, #a9c0ff); background-clip: text; -webkit-text-fill-color: transparent; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .line > span, .reel { animation: headlineIn .88s cubic-bezier(.18,.78,.16,1) backwards; }
-  .reel { animation-delay: .12s; }
-  .reel > span { animation: phrase 15s cubic-bezier(.52,0,.22,1) -.75s infinite paused; }
-  .reel > span:nth-child(2) { animation-delay: 4.25s; }
-  .reel > span:nth-child(3) { animation-delay: 9.25s; }
-  .reel[data-playing] > span { animation-play-state: running; }
+  .line > span { animation: headlineIn .88s cubic-bezier(.18,.78,.16,1) backwards; }
   .serviceContent strong { transition: color .25s; }
   .serviceContent strong svg { transition: color .25s, transform .4s var(--entrance-ease); }
   .serviceLink:is(:hover,:focus-visible) strong svg { transform: translateX(5px); }
+}
+
+/* The heading, lettering and two contours use one clock. The text remains
+   intact in the DOM; clipping reveals whole monospaced characters. */
+@media screen and (prefers-reduced-motion:no-preference) and (scripting:enabled) {
+  main:has(.headline) { --hero-beat: 5s; --hero-play: running; }
+  main:has(.headline[data-paused]), body:has([data-cover],[data-uncover]) main:has(.headline) { --hero-play: paused; }
+  .typing > span { animation: typeLine var(--hero-beat) steps(var(--letters), end) infinite var(--hero-play); }
+  .typing::after {
+    content: "";
+    position: absolute;
+    inset: .13em -1px .13em 1px;
+    border-right: 1.5px solid var(--vl-sun);
+    pointer-events: none;
+    animation: typeCursor var(--hero-beat) steps(var(--letters), end) infinite var(--hero-play);
+  }
+  .reel > span { animation: phrase calc(3 * var(--hero-beat)) cubic-bezier(.52,0,.22,1) infinite both var(--hero-play); }
+  .reel > span:nth-child(2) { animation-delay: var(--hero-beat); }
+  .reel > span:nth-child(3) { animation-delay: calc(2 * var(--hero-beat)); }
+}
+@keyframes typeLine {
+  0% { clip-path: inset(0 100% 0 0); opacity: 1; }
+  31%, 93% { clip-path: inset(0); opacity: 1; animation-timing-function: linear; }
+  100% { clip-path: inset(0); opacity: 0; }
+}
+@keyframes typeCursor {
+  0% { transform: translateX(-100%); opacity: 1; }
+  31%, 37%, 49%, 53% { transform: translateX(0); opacity: 1; animation-timing-function: linear; }
+  42%, 45%, 60%, 100% { transform: translateX(0); opacity: 0; animation-timing-function: linear; }
 }
 @keyframes headlineIn {
   from { transform: translate3d(0,95%,0); opacity: .15; }

@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import useScrollReveal from "./useScrollReveal";
 import styles from "./Hero.module.css";
-import HeroPhrases from "./HeroTypewriter";
+import HeroTypewriter from "./HeroTypewriter";
 
 const services = [
   { title: "Diseño web", text: "Sitios, catálogos y tiendas en línea.", icon: "web", href: "/diseno-web" },
@@ -27,11 +27,7 @@ export default function Hero() {
     <section ref={sectionRef} id="inicio" aria-labelledby="hero-title" className={styles.hero}>
       <div className={styles.container}>
         <div className={styles.intro}>
-          <p data-scroll-reveal className={styles.eyebrow}><span aria-hidden="true" />Diseño, tecnología y personas</p>
-          <h1 data-scroll-reveal data-scroll-delay="60" id="hero-title" aria-label="Diseño web y software a medida de tu empresa." className={styles.title}>
-            <span className={styles.line}><span>Diseño web y software</span></span>{" "}
-            <span className={styles.line}><HeroPhrases /></span>
-          </h1>
+          <HeroTypewriter />
           <p data-scroll-reveal data-scroll-delay="120" className={styles.description}>Diseñamos sitios para que tus clientes te encuentren y sistemas para que tu equipo trabaje mejor. Te acompañamos desde la primera idea.</p>
           <div data-scroll-reveal data-scroll-delay="180" className={styles.actions}>
             <Link href="#contacto" className={styles.primaryButton}>Hablemos de tu proyecto</Link>

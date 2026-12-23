@@ -84,6 +84,19 @@ body:has(.atmosphere) {
     }
   }
 }
+/* Follow the home headline with a single travelling stroke on each ridge.
+   Service pages and Contact retain their one-off sunrise. */
+@media screen and (prefers-reduced-motion:no-preference) and (scripting:enabled) {
+  .atmosphere:has(+ :global(#inicio)) .trace {
+    animation: contourLight var(--hero-beat) ease-in-out infinite var(--hero-play);
+  }
+  .atmosphere:has(+ :global(#inicio)) .east .trace { animation-delay: .24s; }
+}
+@keyframes contourLight {
+  0%, 21% { stroke-dashoffset: .18; opacity: 0; }
+  34% { opacity: .76; }
+  63%, 100% { stroke-dashoffset: -.82; opacity: 0; }
+}
 @keyframes drift { from { translate: 0 0; } to { translate: 0 var(--drift, 52px); } }
 @keyframes glint {
   0% { stroke-dashoffset: .18; opacity: 0; }
