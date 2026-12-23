@@ -13,11 +13,10 @@
 .quotations { --tone: #d3dee8; --thread: #5e84a8; --desktop-ratio: 960 / 536; --phone-ratio: 739 / 928; }
 .vialoop { --desktop-ratio: 1600 / 891; --phone-ratio: 650 / 1072; --device-shadow: #0008; padding: 48px 0; }
 .stage:not(.vialoop) {
-  padding: 6% 5% 1.7%;
+  padding: 5% 5% 7%;
   background: radial-gradient(ellipse at 23% 5%, #ffffffb0, transparent 73%), var(--tone);
   box-shadow: inset 0 0 0 1px #16243b0c;
   border-radius: 13px;
-  row-gap: clamp(9px, 1.2vw, 18px);
 }
 .halo { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; border-radius: inherit; }
 .vialoop .halo { background: radial-gradient(ellipse at 50% 63%, #528dee42, transparent 68%); }
@@ -32,6 +31,9 @@
 }
 .devices {
   position: relative;
+  pointer-events: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   width: 100%;
   max-width: 690px;
   margin: auto;
@@ -80,10 +82,6 @@
 }
 .phoneScreen { position: relative; aspect-ratio: var(--phone-ratio); overflow: hidden; border-radius: 12px; background: #f4f6f8; }
 .quotations .phone { width: 25%; }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .devices { transition: transform .62s cubic-bezier(.25,.65,.25,1); }
-  .stage:has(>button:is(:hover,:focus-visible)) .devices { transform: translate3d(0,-4px,0); }
-}
 @media (max-width: 1100px) {
   .phone { padding: 3px; border-radius: 13px; }
   .phoneScreen { border-radius: 9px; }
@@ -93,7 +91,7 @@
   .vialoop { padding: 36px 0; }
 }
 @media (max-width: 850px) {
-  .stage:not(.vialoop) { padding: 7% 4% 2%; row-gap: 6px; }
+  .stage:not(.vialoop) { padding: 6% 4% 8%; }
   .vialoop { padding: 27px 0; }
 }
 @media (max-width: 380px), (min-width: 701px) and (max-width: 790px) {
