@@ -3,8 +3,8 @@
 .toolbar {
   justify-content: space-between;
   margin: 0 0 19px;
-  padding-top: 22px;
-  border-top: 1px solid #101e3833;
+  padding-top: 20px;
+  border-top: 1px solid #101e3821;
 }
 .buttons button {
   display: inline-flex;
@@ -14,7 +14,7 @@
   height: 44px;
   padding: 0;
   background: transparent;
-  border: 1px solid #7a8699;
+  border: 1px solid #101e3840;
   border-radius: 50%;
   color: var(--vl-ink);
   cursor: pointer;
@@ -28,9 +28,9 @@
   gap: 10px;
   min-height: 46px;
   padding: 10px 20px;
-  border-radius: 6px;
-  border: 1px solid var(--vl-blue);
-  background: var(--vl-blue);
+  border-radius: 7px;
+  border: 1px solid var(--action-border);
+  background: var(--action-background);
   color: white;
   font-size: 14px;
   font-weight: 540;
@@ -43,8 +43,19 @@
   top: var(--header-height);
   z-index: 2;
   padding-block: 12px;
-  border-bottom: 1px solid #101e3829;
+  border-bottom: 1px solid #101e3821;
   background: var(--vl-paper);
+}
+.pinned::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc((100% - 100vw) / 2);
+  background: inherit;
+  z-index: -1;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .pinned { background: transparent; }
+  .pinned::before { background: #f4f4f0eb; backdrop-filter: blur(14px); }
 }
 .filters { display: flex; gap: clamp(16px, 1.5vw, 24px); }
 .pinned .mode, .filters { flex-shrink: 0; }
@@ -56,11 +67,9 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding-left: 12px;
+  padding-left: 3px;
   color: var(--vl-copy);
-  border: 1px solid #152d5047;
-  border-radius: 7px;
-  background: #ffffff80;
+  border-bottom: 1px solid #152d5040;
 }
 .search > svg { flex: none; }
 .search input {
@@ -74,7 +83,7 @@
 }
 .search input::placeholder { color: var(--vl-copy); }
 .search input::-webkit-search-cancel-button { appearance: none; }
-.search:focus-within { border-color: var(--vl-blue); box-shadow: 0 0 0 3px #1b50bb14; }
+.search:focus-within { border-color: var(--vl-blue); color: var(--vl-blue); }
 .openSearch, .closeSearch, .search button {
   display: none;
   align-items: center;
@@ -124,10 +133,13 @@
 }
 @media (max-width: 700px) {
   .openSearch { display: inline-flex; margin-left: auto; }
-  .search, .pinned[data-search] :is(.filterSelect, .openSearch, .mode) { display: none; }
+  .search, .pinned[data-search] .openSearch { display: none; }
+  .toolbar.pinned[data-search] { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; }
+  .pinned[data-search] .mode { grid-row: 1; grid-column: 2; justify-self: end; }
   .pinned[data-search] .search { display: flex; max-width: none; }
   .search input { font-size: 16px; }
-  .pinned[data-search] .closeSearch { display: inline-flex; font-size: 14px; font-weight: 510; }
+  .pinned[data-search] .closeSearch { display: inline-flex; justify-self: end; font-size: 14px; font-weight: 510; }
+  .pinned[data-search] + .grid .slide, .pinned[data-search] + .grid .slide a { scroll-margin-top: 118px; }
 }
 @media (max-width: 540px) {
   .backLabel { display: none; }
@@ -144,6 +156,7 @@
   min-height: 44px;
   background: transparent;
   color: var(--vl-blue);
+  border-color: #1b50bb47;
 }
 @media (hover: hover) {
   .mode:hover, .return:hover, .buttons button:hover:not(:disabled) {

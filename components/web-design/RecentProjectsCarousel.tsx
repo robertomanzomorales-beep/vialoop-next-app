@@ -47,27 +47,28 @@ export default function RecentProjectsCarousel({ children, projects, sectors }: 
   const searchField = useRef<HTMLInputElement>(null);
   const searchButton = useRef<HTMLButtonElement>(null);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [typed, setTyped] = useState("");
+  const [typed, setTyped] = useState<string | null>(null);
   const params = useSyncExternalStore(subscribeToView, view, initialView);
   const expanded = params !== null;
   const filters = new URLSearchParams(params ?? "");
   const domain = filters.get("proyecto");
   const featured = domain && projects.find(item => new URL(item.href).hostname.replace(/^www\./, "") === domain);
   const selection = !featured && filters.get("rubro");
-  const query = featured ? featured.name : typed;
+  const query = featured ? featured.name : typed ?? filters.get("buscar") ?? "";
   const sector = selection && Object.hasOwn(sectors, selection) ? selection as Sector : "";
   const term = expanded ? normalized(query) : "";
   const words = term.split(/\s+/);
-  const visible = projects.flatMap((project, index) => {
+  const matches = projects.flatMap((project, index) => {
     if (!expanded && project.portfolioOnly) return [];
     if (featured && project !== featured) return [];
-    if (sector && project.sector !== sector) return [];
     if (term) {
       const text = normalized([project.name, sectors[project.sector], project.type, project.href, project.description].join(" "));
       if (!words.every(word => text.includes(word))) return [];
     }
-    return [{ name: project.name, card: children[index] }];
+    return [{ name: project.name, sector: project.sector, card: children[index] }];
   });
+  const visible = sector ? matches.filter(project => project.sector === sector) : matches;
+  const outsideSector = !!sector && !!term && !visible.length && matches.length > 0;
   useScrollReveal(trackRef, "[data-scroll-reveal]", expanded ? sector + ":" + term : "carousel");
 
   function showFirstResult() {
@@ -78,29 +79,39 @@ export default function RecentProjectsCarousel({ children, projects, sectors }: 
     }
   }
 
-  function filter(next: string) {
-    if (next === sector && !domain) return;
-    showFirstResult();
+  // Commit on blur or filter selection, not on every keystroke. Back from
+  // a quote restores the search without adding an entry for every letter.
+  function saveView(next: string, value: string) {
     const url = new URL(window.location.href);
+    if (url.pathname !== "/diseno-web" || url.hash !== "#portafolio-completo") return;
     url.searchParams.delete("proyecto");
-    if (featured) setTyped("");
     if (next) url.searchParams.set("rubro", next);
     else url.searchParams.delete("rubro");
+    if (value.trim()) url.searchParams.set("buscar", value);
+    else url.searchParams.delete("buscar");
+    setTyped(null);
+    if (url.href === window.location.href) return;
     window.history.replaceState(null, "", url);
     window.dispatchEvent(new Event("portfoliochange"));
   }
 
+  function filter(next: string) {
+    if (next === sector && !domain) return;
+    showFirstResult();
+    saveView(next, featured ? "" : query);
+  }
+
   function search(next: string) {
-    if (domain) filter("");
-    else showFirstResult();
-    setTyped(next);
+    showFirstResult();
+    if (domain || !next) saveView(sector, next);
+    else setTyped(next);
   }
 
   function resetView() {
     targetIndexRef.current = null;
     suppressClick.current = false;
     setSearchOpen(false);
-    setTyped("");
+    setTyped(null);
   }
 
   function clearSearch() {
@@ -110,8 +121,8 @@ export default function RecentProjectsCarousel({ children, projects, sectors }: 
   }
 
   function showAll() {
-    filter("");
-    setTyped("");
+    showFirstResult();
+    saveView("", "");
     setSearchOpen(false);
     requestAnimationFrame(() => {
       const toolbar = toolbarRef.current;
@@ -252,10 +263,17 @@ export default function RecentProjectsCarousel({ children, projects, sectors }: 
         </button>
         <div className={styles.search} role="search" aria-label="Portafolio">
           <Search size={16} aria-hidden="true" />
-          <input id="project-search" ref={searchField} type="search" value={query} autoComplete="off"
+          <input id="project-search" ref={searchField} type="search" value={query} autoComplete="off" enterKeyHint="search"
             placeholder="Buscar proyectos" aria-label="Buscar por empresa, rubro, dominio o tipo de sitio"
             aria-controls="web-projects-list" onChange={event => search(event.currentTarget.value)}
+            onFocus={() => setSearchOpen(true)}
+            onBlur={() => { if (typed !== null) saveView(sector, typed); }}
             onKeyDown={event => {
+              if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+                event.preventDefault();
+                event.currentTarget.blur();
+                return;
+              }
               if (event.key !== "Escape") return;
               event.preventDefault();
               if (query) clearSearch();
@@ -289,8 +307,13 @@ export default function RecentProjectsCarousel({ children, projects, sectors }: 
         aria-label={name}>{card}</li>)}
     </ul>
     {!visible.length ? <div className={styles.empty}>
-      <p>{sector ? `No encontramos sitios en ${sectors[sector]} para esta búsqueda.` : "No encontramos sitios para esta búsqueda."}</p>
-      <button type="button" className={styles.return} onClick={showAll}>Ver todos los sitios</button>
+      <p>{outsideSector ? "Hay coincidencias en otros rubros." : "No encontramos sitios para esta búsqueda."}</p>
+      {outsideSector ? (
+        <button type="button" className={styles.return} onClick={() => {
+          filter("");
+          searchField.current?.focus({ preventScroll: true });
+        }}>Buscar en todos los rubros</button>
+      ) : <button type="button" className={styles.return} onClick={showAll}>Ver todos los sitios</button>}
     </div> : expanded ? (
       term ? <button type="button" className={styles.return} onClick={showAll}>Ver todos los sitios</button>
       : sector ? <button type="button" className={styles.return} onClick={() => {

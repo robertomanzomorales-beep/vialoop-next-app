@@ -160,7 +160,10 @@ export function NavigationMotion({ children }: { children: ReactNode }) {
         // Retain campaign parameters or the pre-selected service on local jumps.
         url.search = here.search;
         if (here.pathname === "/diseno-web") {
-          if (webProject || url.hash !== "#portafolio-completo") url.searchParams.delete("rubro");
+          if (webProject || url.hash !== "#portafolio-completo") {
+            url.searchParams.delete("rubro");
+            url.searchParams.delete("buscar");
+          }
           if (webProject) url.searchParams.set("proyecto", webProject);
           else url.searchParams.delete("proyecto");
         }

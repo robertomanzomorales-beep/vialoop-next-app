@@ -19,8 +19,8 @@ const services = [
   {
     title: "Diseño web",
     text: "Muestra tus servicios, publica tu catálogo o vende en línea. Incluimos hosting y dominio.",
-    href: "/diseno-web",
-    link: "Ver sitios web",
+    href: "/diseno-web#portafolio-completo",
+    link: "Ver todos los sitios web",
     Icon: PanelsTopLeftIcon,
     preview: {
       src: "/projects/sym-solar-portada.webp",
