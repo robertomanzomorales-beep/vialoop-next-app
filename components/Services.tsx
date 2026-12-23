@@ -19,7 +19,7 @@ const services = [
   {
     title: "Diseño web",
     benefit: "Tu web autoadministrable.",
-    text: "Actualiza fotos, productos y precios desde tu panel, sin programar. Incluimos hosting y dominio.",
+    text: "Cambia fotos, productos y precios desde tu panel, sin programar. Hosting y dominio incluidos.",
     href: "/diseno-web",
     portfolio: { href: "/diseno-web#portafolio-completo", label: "Portafolio web" },
     Icon: PanelsTopLeftIcon,
@@ -36,7 +36,7 @@ const services = [
   {
     title: "Software a medida",
     benefit: "Tu software en el bolsillo.",
-    text: "Agenda servicios, revisa cotizaciones y gestiona órdenes de trabajo desde tu celular.",
+    text: "Agenda servicios, revisa cotizaciones y gestiona órdenes de trabajo desde tu celular, incluso en terreno.",
     href: "/software-a-medida",
     portfolio: { href: "/software-a-medida#soluciones", label: "Casos reales" },
     Icon: LayersIcon,
@@ -81,7 +81,7 @@ export default function Services() {
             <p className={styles.eyebrow}><span aria-hidden="true" />Cómo te ayudamos</p>
             <h2 id="servicios-title" className={styles.heading}><span><span>Una web para vender.</span></span>{" "}<em><span>Software para operar.</span></em></h2>
           </div>
-          <p data-scroll-reveal data-scroll-delay="90" className={styles.introText}>Un cliente cotiza en tu web. Tu equipo revisa la solicitud y la convierte en una orden de trabajo sin volver a escribir los datos.</p>
+          <p data-scroll-reveal data-scroll-delay="90" className={styles.introText}>Tu cliente cotiza en la web. Tu equipo recibe la solicitud y la convierte en una orden de trabajo sin volver a ingresar los datos.</p>
         </header>
 
         <div className={styles.cardsGrid}>
@@ -92,7 +92,8 @@ export default function Services() {
                   <span className={styles.serviceIcon}><service.Icon aria-hidden="true" /></span>
                   <h3>{service.title}</h3>
                 </div>
-                <p className={styles.cardText}><strong>{service.benefit}</strong>{service.text}</p>
+                <p className={styles.benefit}>{service.benefit}</p>
+                <p className={styles.cardText}>{service.text}</p>
                 <div className={styles.serviceActions}>
                   <Link href={service.href} className={styles.serviceLink} aria-label={`Ver servicio de ${service.title.toLowerCase()}`}>
                     Ver servicio <ArrowRightIcon size={15} aria-hidden="true" />

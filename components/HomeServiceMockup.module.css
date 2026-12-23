@@ -12,7 +12,8 @@
 .stage {
   position: relative;
   isolation: isolate;
-  padding: 12px 26px 23px;
+  /* The laptop base extends past the left edge of its display. */
+  padding: 10px 5.6% 24px 8.6%;
 }
 .light {
   position: absolute;
@@ -33,7 +34,6 @@
   left: 0;
   bottom: 8%;
   width: 90%;
-  filter: drop-shadow(0 17px 13px #121e3930);
 }
 .display {
   position: relative;
@@ -41,7 +41,7 @@
   border: 1px solid #8b99aa;
   border-radius: 11px 11px 4px 4px;
   background: linear-gradient(132deg, #485361, #151c25 30%, #25303c 83%, #4a5562);
-  box-shadow: inset 0 0 0 1px #080f19, 0 1px 0 #c4d0df24;
+  box-shadow: inset 0 0 0 1px #080f19, 0 1px 0 #c4d0df24, 0 14px 26px -12px #121e3930;
 }
 .camera {
   position: absolute;
@@ -66,7 +66,7 @@
   margin: 0 -4%;
   border-radius: 1px 1px 45% 45%;
   background: linear-gradient(#9da7b4, #64707e 30%, #293440 84%, #0c1420);
-  box-shadow: inset 0 1px 0 #d2dce7a3, 0 3px 3px #00000070;
+  box-shadow: inset 0 1px 0 #d2dce7a3, 0 2px 4px #0b182c42;
 }
 .base > span {
   display: block;
@@ -81,13 +81,13 @@
   right: 0;
   bottom: 0;
   z-index: 1;
-  width: 30%;
-  max-width: 170px;
+  width: 27%;
+  max-width: 146px;
   padding: 5px;
   border: 1px solid #96a5b8;
   border-radius: 19px;
   background: linear-gradient(135deg, #617081, #101823 19%, #1a2430 82%, #647184);
-  box-shadow: 0 13px 22px #00000066, inset 0 0 0 1px #070e19;
+  box-shadow: 0 14px 24px -10px #0c1d3952, 0 4px 8px -3px #0c1d392e, inset 0 0 0 1px #070e19;
 }
 .mobileScreen {
   position: relative;
@@ -100,13 +100,24 @@
 .ground {
   position: absolute;
   z-index: -1;
-  left: 9%;
-  right: 9%;
-  bottom: 12px;
-  height: 19px;
+  left: 6%;
+  right: 10%;
+  bottom: calc(14px + 4%);
+  height: 23px;
   border-radius: 50%;
-  background: radial-gradient(ellipse, #00000059, transparent 70%);
+  background: radial-gradient(ellipse, #14233a38, transparent 70%);
   pointer-events: none;
+}
+/* Keep the hit area still. Entrance keyframes own the individual devices;
+   the pointer lifts their common parent, even during the entrance. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .devices {
+    transform: translate3d(0,0,0);
+    transition: transform .62s cubic-bezier(.25,.65,.25,1);
+  }
+  .ground { transition: opacity .62s ease; }
+  .mockup:is(:hover,:has(a:focus-visible)) .devices { transform: translate3d(0,-4px,0); }
+  .mockup:is(:hover,:has(a:focus-visible)) .ground { opacity: .72; }
 }
 .caption {
   display: flex;
@@ -133,12 +144,8 @@
   .caption svg { transition: transform .35s var(--entrance-ease); }
   .caption a:is(:hover,:focus-visible) svg { transform:translateX(4px); }
 }
-@media (max-width: 375px), (min-width: 701px) and (max-width: 740px) {
-  .caption { gap:0; margin-bottom:10px; }
-  .caption > span { flex-basis:100%; }
-}
 @media (max-width: 1100px) and (min-width: 701px) {
-  .stage { padding: 10px 22px 20px; }
+  .stage { padding-block: 10px 20px; }
   .display { padding: 7px 5px 5px; border-radius: 8px 8px 3px 3px; }
   .camera { top: 2px; }
   .phone { padding: 4px; border-radius: 15px; }
@@ -146,15 +153,19 @@
   .caption { margin: 0 24px 20px; font-size: 11px; }
 }
 @media (max-width: 700px) {
-  .stage { padding: 5px 22px 22px; }
+  .stage { padding-block: 8px 22px; }
   .caption { margin: 0 23px 20px; }
 }
 @media (max-width: 420px) {
-  .stage { padding-right: 17px; padding-left: 17px; }
   .display { padding: 7px 5px 5px; border-radius: 8px 8px 3px 3px; }
   .camera { top: 2px; }
   .base { height: 6px; }
   .phone { padding: 3px; border-radius: 13px; }
   .mobileScreen { border-radius: 9px; }
   .caption { margin-right: 22px; margin-left: 22px; font-size: 11px; }
+}
+@media (max-width: 350px) {
+  .caption { margin-inline:18px; gap:0 6px; }
+  .caption a { font-size:12px; gap:5px; }
+  .caption svg { width:13px; }
 }
