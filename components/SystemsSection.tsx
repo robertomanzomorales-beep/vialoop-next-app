@@ -5,6 +5,7 @@ import {
   RefreshCwIcon, SheetIcon, UsersRoundIcon,
 } from "lucide-react";
 import Link from "@/components/NavigationMotion";
+import { softwareProjects } from "@/lib/software-projects";
 import { useRef, useState } from "react";
 import MotionRegion from "./MotionRegion";
 import useScrollReveal from "./useScrollReveal";
@@ -12,44 +13,58 @@ import styles from "./SystemsSection.module.css";
 
 const challenges = [
   {
-    id: "ordenes", label: "Planillas que no dan abasto", Icon: SheetIcon,
-    category: "Gestión comercial",
-    title: "De la cotización", result: "a la orden de trabajo.",
-    text: "Cuando el cliente aprueba una cotización, el equipo abre la orden con los mismos datos, precios y plazos.",
-  },
-  {
-    id: "equipos", label: "Datos en distintos lugares", Icon: LayersIcon,
+    id: "equipos", label: "Historial disperso", Icon: LayersIcon,
     category: "Historial técnico",
     title: "Cada equipo", result: "con su historial.",
-    text: "Al recibir un instrumento en el taller, el técnico busca su número de serie y encuentra las revisiones y los certificados anteriores.",
+    text: "Busca un instrumento por su número de serie y encuentra sus revisiones y certificados en una sola ficha.",
+    steps: ["Recepción", "Calibración", "Certificado"],
+    project: "gm-especialistas",
   },
   {
-    id: "despachos", label: "Tareas manuales repetidas", Icon: RefreshCwIcon,
-    category: "Documentos",
-    title: "Un solo registro", result: "para cada entrega.",
-    text: "Al cerrar un despacho, el sistema prepara el comprobante con los datos del cliente, los materiales y las cantidades registradas en bodega.",
-  },
-  {
-    id: "terreno", label: "Equipos desconectados", Icon: UsersRoundIcon,
-    category: "Coordinación en terreno",
-    title: "Del terreno", result: "a la oficina.",
-    text: "El supervisor marca el trabajo como terminado desde su celular. Administración ve el aviso y puede iniciar la facturación.",
-  },
-  {
-    id: "ventas", label: "Seguimientos por mensajes", Icon: MessagesSquareIcon,
+    id: "ventas", label: "Ventas por chat", Icon: MessagesSquareIcon,
     category: "Seguimiento de ventas",
-    title: "Cada solicitud", result: "con un responsable.",
-    text: "El vendedor abre la solicitud de cotización y ve qué pidió el cliente, quién lo atendió y cuándo corresponde volver a llamarlo.",
+    title: "Cada solicitud", result: "en un solo lugar.",
+    text: "Revisa qué productos pidió el cliente por WhatsApp o correo y actualiza el estado de la cotización desde el panel.",
+    steps: ["Solicitud", "Cotización", "Seguimiento"],
+    project: "sym-solar",
   },
   {
-    id: "reportes", label: "Decisiones sin datos claros", Icon: ChartLineIcon,
-    category: "Control de gestión",
-    title: "Qué está pendiente", result: "y desde cuándo.",
-    text: "Antes de la reunión, revisa las órdenes atrasadas por área, los servicios terminados y los montos pendientes de facturación.",
+    id: "despachos", label: "Guías de despacho", Icon: RefreshCwIcon,
+    category: "Control de bodega",
+    title: "Del registro en bodega", result: "al despacho.",
+    text: "Prepara el comprobante de entrega con los materiales y las cantidades que tu equipo ya registró en bodega.",
+    steps: ["Bodega", "Despacho", "Guía"],
+    project: "rerchar",
   },
-];
+  {
+    id: "ordenes", label: "Datos duplicados", Icon: SheetIcon,
+    category: "Gestión comercial",
+    title: "De la cotización", result: "a la orden de trabajo.",
+    text: "Cuando el cliente aprueba la cotización, abre la orden con los mismos datos, precios y plazos.",
+    steps: ["Cotización", "Aprobación", "Orden"],
+    project: "gm-especialistas",
+  },
+  {
+    id: "terreno", label: "Trabajo en terreno", Icon: UsersRoundIcon,
+    category: "Coordinación de equipos",
+    title: "Del terreno", result: "a la oficina.",
+    text: "El supervisor cierra el servicio desde su celular. Administración recibe el aviso y puede iniciar la facturación.",
+    steps: ["Servicio", "Cierre", "Facturación"],
+    project: "rerchar",
+  },
+  {
+    id: "reportes", label: "Cobros pendientes", Icon: ChartLineIcon,
+    category: "Control de gestión",
+    title: "Lo que falta por cobrar,", result: "a la vista.",
+    text: "Cruza las órdenes terminadas con los estados de pago para saber qué falta por facturar y a quién cobrar.",
+    steps: ["Orden", "Factura", "Pago"],
+    project: "gm-especialistas",
+  },
+] as const;
 
 function Connections({ selected }: { selected: number }) {
+  const start = 28 + selected * 68;
+  const route = `M0 ${start} C128 ${start} 138 198 232 198H300`;
   return (
     <MotionRegion className={styles.connector} scene="flow">
       <svg className={styles.connections} viewBox="0 0 300 396" preserveAspectRatio="none" fill="none" aria-hidden="true">
@@ -58,17 +73,20 @@ function Connections({ selected }: { selected: number }) {
           const curve = `M0 ${y} C128 ${y} 138 198 232 198`;
           return <g key={label}>
             <path className={styles.wire} d={curve} />
-            <path className={styles.packet} pathLength="100" d={curve}
-              data-active={selected === i || undefined} style={{ animationDelay: `${i * -.61}s` }} />
           </g>;
         })}
-        <path className={styles.route} key={selected} pathLength="1"
-          d={`M0 ${28 + selected * 68} C128 ${28 + selected * 68} 138 198 232 198H300`} />
-        <path className={styles.delivery} d="M232 198H300" pathLength="100" />
+        <g key={selected}>
+          {[-2, -1, 1, 2].map(offset => (
+            <path key={offset} className={styles.ribbon} pathLength="1"
+              d={`M0 ${start} C128 ${start + offset * 16} 138 ${198 - offset * 13} 232 198`} />
+          ))}
+          <path className={styles.route} pathLength="1" d={route} />
+          <path className={styles.delivery} pathLength="100" d={route} />
+        </g>
       </svg>
-      <svg className={styles.mobileConnections} viewBox="0 0 500 80" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        <path className={styles.route} key={selected} pathLength="1" d="M250 0V80" />
-        <path className={styles.delivery} d="M250 0V80" pathLength="100" />
+      <svg className={styles.mobileConnections} viewBox="0 0 500 38" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path className={styles.route} key={selected} pathLength="1" d="M250 0V38" />
+        <path className={styles.delivery} d="M250 0V38" pathLength="100" />
       </svg>
     </MotionRegion>
   );
@@ -76,9 +94,10 @@ function Connections({ selected }: { selected: number }) {
 
 export default function SystemsSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [choice, setChoice] = useState<number | null>(null);
-  const selected = choice ?? 0;
-  const quoteLink = "/contacto?servicio=sistema" + (choice === null ? "" : "&proceso=" + challenges[choice].id) + "#cotizar";
+  const [selected, setSelected] = useState(0);
+  const current = challenges[selected];
+  const project = softwareProjects.find(item => item.id === current.project);
+  const quoteLink = `/contacto?servicio=sistema&proceso=${current.id}#cotizar`;
   useScrollReveal(sectionRef);
 
   return (
@@ -94,14 +113,14 @@ export default function SystemsSection() {
               <span className={styles.answer}>el mismo dato?</span>
             </em>
           </h2>
-          <p className={styles.hint}>Elige un problema para ver cómo lo resolveríamos.</p>
+          <p className={styles.hint}>Elige qué quieres simplificar.</p>
         </header>
 
         <div className={styles.flow}>
-          <div className={styles.challenges} role="group" aria-label="Problemas de tu operación">
+          <div className={styles.challenges} role="group" aria-label="Procesos de tu empresa">
             {challenges.map(({ label, Icon }, index) => (
               <button type="button" key={label} data-scroll-reveal data-scroll-delay={index * 30}
-                className={styles.challenge} onClick={() => setChoice(index)}
+                className={styles.challenge} onClick={() => setSelected(index)}
                 aria-controls="software-solution" aria-pressed={selected === index}>
                 <span className={styles.icon}><Icon aria-hidden="true" /></span>
                 <span>{label}</span>
@@ -118,11 +137,21 @@ export default function SystemsSection() {
                     <p className={styles.solutionEyebrow}>{item.category}</p>
                     <h3>{item.title}<br /><em>{item.result}</em></h3>
                     <p className={styles.solutionText}>{item.text}</p>
+                    <ol className={styles.steps} aria-label="Etapas del proceso">
+                      {item.steps.map(step => <li key={step}>{step}</li>)}
+                    </ol>
                   </div>
                 ))}
               </div>
-              <Link href={quoteLink} className={styles.cta}>Cotizar mi software</Link>
-              <span className={styles.solutionNote}>Partimos por conocer tu proceso actual.</span>
+              <div className={styles.actions}>
+                <Link href={quoteLink} className={styles.cta}>Cotizar mi software</Link>
+                {project && (
+                  <Link href={`/software-a-medida#${project.id}`} className={styles.caseLink}>
+                    <span>Ver caso<span className="sr-only"> relacionado</span>: {project.name}</span>
+                    <ArrowRightIcon size={15} aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
             </article>
           </div>
         </div>
