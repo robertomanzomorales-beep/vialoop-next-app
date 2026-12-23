@@ -184,7 +184,7 @@ export default function Testimonials() {
       ref={sectionRef}
       id="testimonios"
       aria-labelledby="testimonios-title"
-      className="relative overflow-hidden bg-[var(--vl-paper)] px-5 py-[var(--section-space)] text-[var(--vl-ink)] min-[701px]:px-7 min-[1101px]:px-10"
+      className="relative overflow-hidden bg-[var(--vl-paper)] px-[18px] py-[var(--section-space)] text-[var(--vl-ink)] min-[384px]:px-5 min-[681px]:px-7 min-[1100px]:px-10"
     >
       <div
         className="mx-auto w-full max-w-[1192px]"

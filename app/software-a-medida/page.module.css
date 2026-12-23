@@ -127,7 +127,7 @@
   border-top: 1px solid #101e3830;
 }
 .caseWrap:last-child .case { padding-bottom: 0; }
-.caseVisual { min-width: 0; overflow: clip; border-radius: 5px; }
+.caseVisual { min-width: 0; overflow: clip; border-radius: 13px; }
 .caseBody { min-width: 0; padding-top: 9px; }
 .caseCategory {
   display: flex;

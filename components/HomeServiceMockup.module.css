@@ -60,6 +60,9 @@
   background: #e9edf1;
 }
 .desktopImage { object-fit: cover; object-position: top left; }
+.software .desktopScreen { aspect-ratio: 1920 / 958; }
+.software .desktopImage { object-fit: contain; }
+.software .laptop { bottom: 11%; }
 .base {
   position: relative;
   height: 7px;

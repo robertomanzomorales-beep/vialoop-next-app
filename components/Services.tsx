@@ -41,8 +41,8 @@ const services = [
     portfolio: { href: "/software-a-medida#soluciones", label: "Casos reales" },
     Icon: LayersIcon,
     preview: {
-      src: "/software/capturas/gm-escritorio.webp",
-      alt: "Panel del software de GM Especialistas, con recepción de equipos, órdenes y gestión del laboratorio",
+      src: "/software/capturas/gm-agenda.webp",
+      alt: "Agenda de GM Especialistas con el calendario mensual de revisiones por equipo",
       client: "GM Especialistas",
       caption: "Agenda de servicios",
       href: "/software-a-medida#gm-especialistas",

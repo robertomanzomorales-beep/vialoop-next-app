@@ -13,11 +13,11 @@ export const softwareProjects: SoftwareProject[] = [
     variant: "operations",
     name: "RERCHAR",
     category: "Economía circular y gestión de materiales",
-    title: "Seguimiento de materiales y despachos.",
+    title: "Trazabilidad de materiales y despachos.",
     description:
       "Una plataforma a medida para relacionar la gestión comercial con la operación de RERCHAR. Reúne clientes, cotizaciones, servicios, guías y materiales en un mismo entorno de trabajo.",
     focus:
-      "Desde una solicitud, el equipo puede revisar la cotización, las guías de despacho y los movimientos de material asociados al servicio.",
+      "El equipo ve qué cotizaciones siguen abiertas y qué ventas faltan por cerrar. Desde cada solicitud puede consultar las guías y los movimientos de material.",
     capabilities: [
       "Clientes, documentos y cotizaciones",
       "Solicitudes, agenda y despachos",
@@ -34,11 +34,11 @@ export const softwareProjects: SoftwareProject[] = [
     variant: "laboratory",
     name: "GM Especialistas",
     category: "Calibración y servicios técnicos",
-    title: "Historial de calibración por equipo.",
+    title: "Agenda de servicios e historial de calibración.",
     description:
       "Software de gestión para vincular la recepción de equipos, las órdenes de trabajo, los registros técnicos y los certificados. La información del laboratorio y la gestión comercial se organizan alrededor de cada servicio.",
     focus:
-      "Cuando un instrumento vuelve al taller, el técnico puede consultar las órdenes de trabajo anteriores, los registros de calibración y sus certificados.",
+      "En el computador, el taller planifica las revisiones del mes. Desde el celular, el equipo consulta qué instrumentos corresponden a cada fecha.",
     capabilities: [
       "Recepción de equipos y órdenes de trabajo",
       "Historial de equipos y registros técnicos",
