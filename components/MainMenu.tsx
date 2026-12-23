@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ChevronDown, LayoutGrid, Mail, Phone } from "lucide-react";
+import { ArrowRight, ChevronDown, Mail, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -36,17 +36,6 @@ function ContactLinks() {
       <a href="mailto:dloayza@vialoop.cl"><Mail aria-hidden="true" size={14} />dloayza@vialoop.cl</a>
       <a href="tel:+56974330586"><Phone aria-hidden="true" size={13} />+56 9 7433 0586</a>
     </div>
-  );
-}
-
-function PortalLink({ onClick }: { onClick?: () => void }) {
-  return (
-    <a className={styles.portal} href="https://portal-vialoop.vercel.app/"
-      target="_blank" rel="noopener noreferrer" onClick={onClick}
-      aria-label="Portal Vialoop (se abre en una pestaña nueva)">
-      <LayoutGrid aria-hidden="true" size={16} />
-      <span>Portal<span className={styles.portalName}> Vialoop</span></span>
-    </a>
   );
 }
 
@@ -401,7 +390,6 @@ export default function MainMenu() {
   return <>
     <div ref={railRef} className={styles.rail}>
       <ContactLinks />
-      <PortalLink />
     </div>
     <header ref={headerRef} className={styles.header}>
       <div className={styles.bar}>
@@ -490,7 +478,6 @@ export default function MainMenu() {
         </nav>
         <div className={styles.mobileBottom}>
           {quote(true)}
-          <PortalLink onClick={requestClose} />
           <ContactLinks />
         </div>
       </div>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link, { QuoteLink } from "@/components/NavigationMotion";
-import { ArrowRight, ArrowUp, Instagram, Mail, Phone } from "lucide-react";
+import { ArrowRight, ArrowUp, Instagram, LayoutGrid, Mail, Phone } from "lucide-react";
 import CookieSettingsButton from "@/components/privacy/CookieSettingsButton";
 import { RevealGroup } from "./Reveal";
 import styles from "./Footer.module.css";
@@ -89,6 +89,11 @@ export default function Footer() {
             {policies.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
           </nav>
           <CookieSettingsButton />
+          <a className={styles.portal} href="https://portal-vialoop.vercel.app/"
+            target="_blank" rel="noopener noreferrer" aria-label="Portal Vialoop (se abre en una pestaña nueva)">
+            <LayoutGrid size={15} aria-hidden="true" />
+            Portal Vialoop
+          </a>
           <Link className={styles.top} href="#main-content">Volver arriba <ArrowUp size={15} aria-hidden="true" /></Link>
         </div>
       </div>
